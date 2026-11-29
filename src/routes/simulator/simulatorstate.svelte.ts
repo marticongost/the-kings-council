@@ -34,6 +34,7 @@ import {
 import {
 	deckIdForType,
 	isOfficeTypeKey,
+	matchesType,
 	officeCardId,
 	typeLabel,
 	type ConcreteTypeKey
@@ -76,7 +77,10 @@ import {
 
 export const simulatorStorageKey = 'the-kings-council:simulator:v1';
 
-const snapshotVersion = 9;
+const snapshotVersion = 10;
+
+/** Snapshot version in which the crisis token set last changed. */
+const crisisTokensVersion = 9;
 
 /** Oldest snapshot version that can still be migrated to the current schema. */
 const oldestSnapshotVersion = 1;
@@ -398,6 +402,14 @@ function shuffle<T>(items: Array<T>): void {
 	}
 }
 
+/**
+ * Visible and hidden assets share a deck, so acquiring one of them takes the first
+ * matching card from that deck rather than whichever card happens to be on top.
+ */
+function acquisitionFilter(type: ConcreteTypeKey): ((card: Card) => boolean) | undefined {
+	return type === 'v' || type === 'h' ? (card) => matchesType(card, type) : undefined;
+}
+
 /** Names an amount of things, e.g. "1 carta" or "3 cartes". */
 function countOf(count: number, singular: string, plural: string): string {
 	return `${count} ${count === 1 ? singular : plural}`;
@@ -422,7 +434,7 @@ function normalizeRefs(
 	return refs;
 }
 
-/** Builds one pile per deck, migrating the single asset pile of old snapshots. */
+/** Builds one pile per deck, merging the split asset piles of older snapshots. */
 function normalizeDeckRefs(value: unknown): Record<DeckId, Array<CardRef>> {
 	const record = asObject(value);
 	const decks = emptyDeckRecord(() => [] as Array<CardRef>);
@@ -435,15 +447,15 @@ function normalizeDeckRefs(value: unknown): Record<DeckId, Array<CardRef>> {
 		);
 	}
 
-	// Snapshot version 1 kept visible and hidden assets in the same pile.
-	const hasSplitAssetPiles =
-		Array.isArray(record?.['visible-asset']) || Array.isArray(record?.['hidden-asset']);
-	if (!hasSplitAssetPiles && Array.isArray(record?.asset)) {
-		for (const ref of normalizeRefs(record.asset, 'asset')) {
-			const card = cardsCatalog.byId(ref.cardId);
-			if (card) decks[deckIdOf(card)].push(ref);
-		}
+	// Snapshots before version 10 kept visible and hidden assets in separate piles.
+	const hasSplitAssetPiles = ['visible-asset', 'hidden-asset'].some((deckId) =>
+		Array.isArray(record?.[deckId])
+	);
+	for (const legacyDeckId of ['visible-asset', 'hidden-asset']) {
+		decks.asset.push(...normalizeRefs(record?.[legacyDeckId], 'asset'));
 	}
+	// The merged pile would otherwise hold one visibility on top of the other.
+	if (hasSplitAssetPiles) shuffle(decks.asset);
 
 	// Snapshot versions before 3 kept collective and personal goals in the same pile.
 	const hasSplitGoalPiles =
@@ -979,22 +991,44 @@ export class SimulatorState {
 
 	/**
 	 * Draws up to `count` cards off a deck, reshuffling its discards first when the
-	 * deck runs out so removed players' cards come back into play.
+	 * deck runs out so removed players' cards come back into play. When `accepts` is
+	 * given, only cards it accepts are drawn, e.g. to pick a visible or hidden asset
+	 * from the shared asset pile.
 	 */
-	private drawFromDeck(deckId: DeckId, count: number): Array<CardRef> {
+	private drawFromDeck(
+		deckId: DeckId,
+		count: number,
+		accepts?: (card: Card) => boolean
+	): Array<CardRef> {
 		const drawn: Array<CardRef> = [];
 		for (let index = 0; index < count; index += 1) {
-			if (this.decks[deckId].length === 0) {
-				const discards = this.discards[deckId];
-				if (discards.length === 0) break;
-				this.decks[deckId].push(...discards.splice(0));
-				shuffle(this.decks[deckId]);
-			}
-
-			const ref = this.decks[deckId].pop();
-			if (ref) drawn.push(ref);
+			const ref = this.takeFromDeck(deckId, accepts);
+			if (!ref) break;
+			drawn.push(ref);
 		}
 		return drawn;
+	}
+
+	/** Takes one card off a deck, reshuffling its discards when no accepted card is left. */
+	private takeFromDeck(deckId: DeckId, accepts?: (card: Card) => boolean): CardRef | undefined {
+		const takeTopAccepted = (): CardRef | undefined => {
+			const deck = this.decks[deckId];
+			for (let index = deck.length - 1; index >= 0; index -= 1) {
+				const ref = deck[index];
+				const card = this.cardOf(ref);
+				if (card && (!accepts || accepts(card))) return deck.splice(index, 1)[0];
+			}
+			return undefined;
+		};
+
+		const top = takeTopAccepted();
+		if (top) return top;
+
+		const discards = this.discards[deckId];
+		if (discards.length === 0) return undefined;
+		this.decks[deckId].push(...discards.splice(0));
+		shuffle(this.decks[deckId]);
+		return takeTopAccepted();
 	}
 
 	removePlayer(playerId: string): void {
@@ -2416,7 +2450,7 @@ export class SimulatorState {
 
 		const deckId = deckIdForType(type);
 		if (!deckId) return;
-		const [ref] = this.drawFromDeck(deckId, 1);
+		const [ref] = this.drawFromDeck(deckId, 1, acquisitionFilter(type));
 		if (ref) player.hand.push(ref);
 	}
 
@@ -2434,7 +2468,7 @@ export class SimulatorState {
 
 		const deckId = deckIdForType(type);
 		if (!deckId) return;
-		const [ref] = this.drawFromDeck(deckId, 1);
+		const [ref] = this.drawFromDeck(deckId, 1, acquisitionFilter(type));
 		if (ref) kingdom.cards.push(ref);
 	}
 
@@ -2503,14 +2537,12 @@ export class SimulatorState {
 	}
 
 	/**
-	 * Prepares a market row as the rules describe: one asset per player, half
-	 * drawn from the visible assets (rounded up) and half from the hidden ones
-	 * (rounded down). Cards already on the market are discarded, as they are at
-	 * the start of a turn.
+	 * Prepares a market row as the rules describe: one asset per player, drawn
+	 * from the shared asset deck. Cards already on the market are discarded, as
+	 * they are at the start of a turn.
 	 */
 	refillMarket(): void {
 		const rowSize = this.players.length;
-		const visibleCount = Math.ceil(rowSize / 2);
 
 		this.transaction('Reomple el mercat', () => {
 			for (const ref of this.market) {
@@ -2519,8 +2551,7 @@ export class SimulatorState {
 			}
 			this.market = [];
 
-			this.dealToMarket('visible-asset', visibleCount);
-			this.dealToMarket('hidden-asset', rowSize - visibleCount);
+			this.dealToMarket('asset', rowSize);
 		});
 	}
 
@@ -2794,8 +2825,8 @@ export class SimulatorState {
 		if (!snapshot || version < oldestSnapshotVersion || version > snapshotVersion) return;
 
 		this.turn = clamp(asNumber(snapshot.turn, minTurn), minTurn, maxTurn);
-		/** Snapshots older than the current version hold tokens that no longer exist. */
-		const legacyTokens = version < snapshotVersion;
+		/** Snapshots older than the crisis token rework hold tokens that no longer exist. */
+		const legacyTokens = version < crisisTokensVersion;
 
 		const usedKingdomIds = new SvelteSet<string>();
 		const kingdoms: Array<KingdomState> = [];

@@ -180,9 +180,11 @@ a → 3 → t    acquire 3 tactics
 a → v        acquire 1 visible asset
 ```
 
-Cards come from the matching face-down deck. When that deck runs out, its discard pile is
-shuffled back into it, and the amount is reduced to what is available. Selected players
-receive the cards in their hand; selected kingdoms receive them in their card area.
+Cards come from the matching face-down deck. Visible and hidden assets share a single
+asset deck, so acquiring one of them draws the first card of that visibility from it.
+When that deck runs out, its discard pile is shuffled back into it, and the amount is
+reduced to what is available. Selected players receive the cards in their hand; selected
+kingdoms receive them in their card area.
 
 Offices are unique to each kingdom. Acquiring an office for a player assigns that
 kingdom's copy to them, and acquiring it for a kingdom returns it to the kingdom's

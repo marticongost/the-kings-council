@@ -113,8 +113,8 @@ export interface CardRef {
 }
 
 /**
- * A face-down pile: one per card type, except assets, which split by visibility,
- * and goals, which split between collective and personal objectives.
+ * A face-down pile: one per card type, except goals, which split between collective and
+ * personal objectives. Visible and hidden assets share a single pile.
  */
 export const deckIds = [
 	'common',
@@ -125,8 +125,7 @@ export const deckIds = [
 	'crisis',
 	'law',
 	'tactic',
-	'visible-asset',
-	'hidden-asset',
+	'asset',
 	'house'
 ] as const;
 
@@ -157,7 +156,7 @@ export type Zone =
 
 /** The deck a card belongs to when it is face down. */
 export function deckIdOf(card: Card): DeckId {
-	if (card.type === 'asset') return card.hidden ? 'hidden-asset' : 'visible-asset';
+	if (card.type === 'asset') return 'asset';
 	if (card.type === 'goal') return `${card.goalType}-goal`;
 	return card.type;
 }
@@ -198,9 +197,8 @@ export function compareCards(a: Card, b: Card): number {
 	return rankA - rankB;
 }
 
-/** The card type a deck holds. Split asset and goal decks hold their base card type. */
+/** The card type a deck holds. Split goal decks hold their base card type. */
 export function deckCardType(deckId: DeckId): CardType {
-	if (deckId === 'visible-asset' || deckId === 'hidden-asset') return 'asset';
 	if (deckId === 'collective-goal' || deckId === 'personal-goal') return 'goal';
 	return deckId;
 }

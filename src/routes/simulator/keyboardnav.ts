@@ -278,8 +278,9 @@ const officeTypeByKey: Record<OfficeTypeKey, OfficeType> = {
 
 const deckByType: Record<Exclude<ConcreteTypeKey, OfficeTypeKey>, DeckId> = {
 	t: 'tactic',
-	v: 'visible-asset',
-	h: 'hidden-asset',
+	// Visible and hidden assets share a deck; the type key only filters the draw.
+	v: 'asset',
+	h: 'asset',
 	p: 'personal-goal',
 	c: 'collective-goal'
 };

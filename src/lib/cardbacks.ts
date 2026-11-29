@@ -2,15 +2,15 @@ import { getCardSheetLayout, type CardSheetLayout } from '#lib/cardsheets';
 import { mini, standard, tarot, type CardSize } from '#lib/styles/cards';
 
 /**
- * The names of the card back artwork in `static/svg/card-back-backgrounds`, one per card type
- * and sub-type. Keep this list in sync with the files in that directory.
+ * The names of the card back artwork in `static/svg/card-back-backgrounds`, one per card
+ * type and sub-type. Visible and hidden assets share the `asset` back. Keep this list in
+ * sync with the files in that directory.
  */
 export const cardBackTypes = [
 	'asset',
 	'capability',
 	'collective-goal',
 	'fate',
-	'hidden-asset',
 	'house',
 	'law',
 	'office',
@@ -22,11 +22,10 @@ export type CardBackType = (typeof cardBackTypes)[number];
 
 /** Human-readable title of every card back type, for menus and headings. */
 export const cardBackTypeTitles: Record<CardBackType, string> = {
-	asset: 'Actiu visible',
+	asset: 'Actiu',
 	capability: 'Targeta de capacitat',
 	'collective-goal': 'Objectiu col·lectiu',
 	fate: 'Destí',
-	'hidden-asset': 'Actiu ocult',
 	house: 'Casa',
 	law: 'Llei',
 	office: 'Càrrec',

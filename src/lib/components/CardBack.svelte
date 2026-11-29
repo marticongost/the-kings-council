@@ -17,9 +17,7 @@
 	});
 
 	function getBackgroundImage(card: Card): string | undefined {
-		if (card.type === 'asset' && card.hidden) {
-			return 'url(/svg/card-back-backgrounds/hidden-asset.svg)';
-		} else if (card.type === 'goal') {
+		if (card.type === 'goal') {
 			return `url(/svg/card-back-backgrounds/${card.goalType}-goal.svg)`;
 		} else if (card.type === 'common') {
 			// Common action cards have no dedicated back artwork.

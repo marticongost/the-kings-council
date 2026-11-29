@@ -116,9 +116,9 @@ corresponents.
 
 ## 9. Preparar el mercat d'actius
 
-Reunir les cartes d'{asset} en dos pilons ({visible} visible i {hidden} no visible).
-Remenar els dos pilons. Seguir les indicacions de la secció [](#prepare-market) per
-preparar el mercat d'actius, robant dels dos pilons.
+Reunir totes les cartes d'{asset} (tant les {visible} visibles com les {hidden} ocultes)
+en un sol piló i remenar-lo. Seguir les indicacions de la secció [](#prepare-market) per
+preparar el mercat d'actius, robant d'aquest piló.
 
 ## 10. Preparar la fila de lleis
 
@@ -352,7 +352,9 @@ les seves capacitats un cop cada torn.
 
 Els actius poden ser tant {visible} visibles com {hidden} ocults, tal i com s'indica a
 la seva carta (tant a la icona inferior esquerra, com pel color diferenciat de la
-carta - més clara en el cas d'actius visibles, més fosca pels ocults).
+carta - més clara en el cas d'actius visibles, més fosca pels ocults). Tots dos tipus
+comparteixen el mateix revers, de manera que no es poden distingir mentre estan girades
+cap avall.
 
 La forma principal d'adquirir actius és la {assets-bid}, que es descriu a una secció
 posterior.
@@ -872,15 +874,12 @@ cada torn), cal seguir les següents indicacions:
 
 - La fila ha de contenir tantes cartes d'{asset} com {players} (excloent el director de
   joc)
-- La meitat de les cartes de la fila s'han de robar de la pila d'{assets} {visible}
-  (arrodonint amunt)
-- La meitat de les cartes de la fila s'han de robar de la pila d'{assets} {hidden}
-  (arrodonint avall)
+- Les cartes de la fila es roben del piló comú d'{assets}, que barreja actius {visible}
+  i {hidden}. Per tant, cada fila pot contenir qualsevol combinació dels dos tipus
 
 ```example
 En una partida de 6 jugadors cada fila del mercat hauria de contenir 5 cartes (6, -1 ja
-que el director de joc no es compta). D'aquestes, 3 seran {visible} (5 / 2 arrodonint
-amunt) i 2 seran {hidden} (5 / 2 arrodonint avall).
+que el director de joc no es compta), robades a l'atzar del piló comú d'{assets}.
 ```
 
 ### Declarant l'aposta
