@@ -5,9 +5,9 @@ export default {
 	title: getOfficeName('bishop'),
 	capabilities: [
 		{
-			type: 'reaction',
-			trigger: 'turnStart',
-			effects: 'Guanyar {faith 2}.'
+			title: 'Pastor del regne',
+			type: 'constant',
+			effects: 'Reparteixes la {faith-label} produida pel regne.'
 		},
 		{
 			title: 'Sermó',

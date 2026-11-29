@@ -5,9 +5,9 @@ export default {
 	title: getOfficeName('spy-master'),
 	capabilities: [
 		{
-			type: 'reaction',
-			trigger: 'turnStart',
-			effects: 'Guanyar {intrigue 3}, robar carta ({machination}).'
+			title: 'Ulls del regne',
+			type: 'constant',
+			effects: 'Reparteixes la {intrigue-label} produida pel regne.'
 		},
 		{
 			title: 'Contraespionatge',

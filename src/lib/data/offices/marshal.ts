@@ -5,9 +5,9 @@ export default {
 	title: getOfficeName('marshal'),
 	capabilities: [
 		{
-			type: 'reaction',
-			trigger: 'turnStart',
-			effects: 'Guanya {strength 2}.'
+			title: 'Guardià del regne',
+			type: 'constant',
+			effects: 'Reparteixes la {strength-label} produida pel regne.'
 		},
 		{
 			title: 'Preparacions de guerra',

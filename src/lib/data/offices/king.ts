@@ -10,17 +10,28 @@ export default {
 			effects: 'Reparteix {favour} igual a {kingdom-members} - 2 entre els teus súbdits.'
 		},
 		{
-			title: 'Reorganitzar el consell',
-			type: 'action',
-			cost: { power: 3 },
-			effects: 'Assigna, reassigna o retira qualsevol número de {offices}.'
-		},
-		{
 			title: 'Tirania',
 			type: 'action',
 			cost: { power: 1 },
-			effects:
-				'{input kingdom-members} han de donar-te una {card} o un {resource} de la seva el·lecció.'
+			effects: '{input kingdom-members} et donen una {card} o un {resource} de la seva el·lecció.'
+		},
+		{
+			title: 'Reorganitzar el consell',
+			type: 'action',
+			cost: { power: 2 },
+			effects: 'Assigna, reassigna o retira qualsevol número de {offices}.'
+		},
+		{
+			title: "Sentenciar a l'exili",
+			type: 'action',
+			cost: { power: 3 },
+			effects: '{exile} {input kingdom-members}'
+		},
+		{
+			title: 'Sentenciar a mort',
+			type: 'action',
+			cost: { power: 4 },
+			effects: '{execute} {input kingdom-members}'
 		}
 	]
 } satisfies OfficeData;

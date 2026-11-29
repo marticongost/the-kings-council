@@ -100,7 +100,7 @@
 			width: '5em'
 		},
 		playerListInput: {
-			width: '100%'
+			width: '13.5em'
 		},
 		resourceInput: {
 			width: '2.5em'

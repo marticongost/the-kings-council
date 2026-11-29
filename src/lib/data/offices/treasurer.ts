@@ -5,9 +5,9 @@ export default {
 	title: getOfficeName('treasurer'),
 	capabilities: [
 		{
-			type: 'reaction',
-			trigger: 'turnStart',
-			effects: 'Guanyar {gold 2}.'
+			title: 'Comptable del regne',
+			type: 'constant',
+			effects: 'Reparteixes els {gold-label} produits pel regne.'
 		},
 		{
 			title: 'Augmentar els ingressos',

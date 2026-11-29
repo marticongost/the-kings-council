@@ -5,9 +5,9 @@ export default {
 	title: getOfficeName('chancellor'),
 	capabilities: [
 		{
-			type: 'reaction',
-			trigger: 'turnStart',
-			effects: 'Guanya {power 2}.'
+			title: 'Administrador del regne',
+			type: 'constant',
+			effects: 'Reparteixes el {power-label} produit pel regne.'
 		},
 		{
 			title: 'Govern',
