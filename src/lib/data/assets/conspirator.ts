@@ -8,7 +8,7 @@ export default {
 	capabilities: [
 		productionPerProperty('illicit', 'intrigue'),
 		{
-			type: 'action',
+			type: 'secret',
 			title: 'Xarxa criminal',
 			effects: 'Canviar fins a 3 {intrigue} per {power}.'
 		}
