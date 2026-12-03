@@ -44,11 +44,15 @@
 		markBox: {
 			flexShrink: 0,
 			boxSizing: 'border-box',
-			width: '0.6em',
-			height: '0.6em',
+			'--size': '0.6em',
+			width: 'var(--size)',
+			height: 'var(--size)',
 			border: '1px dashed currentColor',
 			borderRadius: '0.25em',
-			backgroundColor: css.palette.white
+			backgroundColor: css.palette.white,
+			[is('secret')]: {
+				'--size': '1em'
+			}
 		},
 		body: {
 			padding: css.spacing.sm,
@@ -82,7 +86,7 @@
 	}
 
 	const { capability, editable = false, inputKey, markBox = true, ...attributes }: Props = $props();
-	const styles = $derived(getStyles(capability.type === 'reaction' ? 'reaction' : 'regular'));
+	const styles = $derived(getStyles({ [capability.type]: true }));
 	const title = $derived(getCapabilityTitle(capability));
 
 	/** Whether the owner marks the capability by hand, so its icon needs a box to be written on. */
