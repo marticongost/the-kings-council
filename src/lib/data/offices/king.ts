@@ -13,25 +13,26 @@ export default {
 			title: 'Tirania',
 			type: 'action',
 			cost: { power: 1 },
-			effects: '{input kingdom-members} et donen una {card} o un {resource} de la seva el·lecció.'
+			effects:
+				'1+ {kingdom-members} que escullis et donen una {card} o un {resource} de la seva el·lecció.'
 		},
 		{
 			title: 'Reorganitzar el consell',
 			type: 'action',
 			cost: { power: 2 },
-			effects: 'Assigna, reassigna o retira qualsevol número de {offices}.'
+			effects: 'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members}.'
 		},
 		{
 			title: "Sentenciar a l'exili",
 			type: 'action',
 			cost: { power: 3 },
-			effects: '{exile} {input kingdom-members}'
+			effects: '{exile} 1+ {kingdom-members}.'
 		},
 		{
 			title: 'Sentenciar a mort',
 			type: 'action',
 			cost: { power: 4 },
-			effects: '{execute} {input kingdom-members}'
+			effects: '{execute} 1+ {kingdom-members}.'
 		}
 	]
 } satisfies OfficeData;

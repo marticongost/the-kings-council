@@ -1,5 +1,5 @@
 import { getCardSheetLayout, type CardSheetLayout } from '#lib/cardsheets';
-import { standard, tarot, type CardSize } from '#lib/styles/cards';
+import { tall, tarot, type CardSize } from '#lib/styles/cards';
 
 /**
  * The names of the card back artwork in `static/svg/card-back-backgrounds`, one per card
@@ -39,7 +39,7 @@ export function isCardBackType(value: string): value is CardBackType {
 
 /** Fate cards are tarot-sized, and every other card is standard. */
 export function getCardBackSize(type: CardBackType): CardSize {
-	return type === 'fate' ? tarot : standard;
+	return type === 'fate' ? tarot : tall;
 }
 
 /** The way the backs of a card type are laid out on a single A4 sheet. */

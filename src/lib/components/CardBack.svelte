@@ -11,7 +11,7 @@
 
 	const getStyles = css.declare({
 		cardBack: {
-			...css.cards.standard.dimensions(),
+			...css.cards.tall.dimensions(),
 			...fateCard
 		}
 	});

@@ -26,19 +26,19 @@
 	const columnWidth = $derived(
 		cards.reduce(
 			(widest, card) => Math.max(widest, getCardSize(card.type).width),
-			css.cards.standard.width
+			css.cards.tall.width
 		)
 	);
 	const columnEmWidth = $derived(
 		cards.reduce(
 			(widest, card) => Math.max(widest, getCardSize(card.type).widthEm),
-			css.cards.standard.widthEm
+			css.cards.tall.widthEm
 		)
 	);
 	const rowHeight = $derived(
 		cards.reduce(
 			(tallest, card) => Math.max(tallest, getCardSize(card.type).height),
-			css.cards.standard.height
+			css.cards.tall.height
 		)
 	);
 	const listingStyle = $derived(

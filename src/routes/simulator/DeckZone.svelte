@@ -5,8 +5,8 @@
 	import { deckIdOf, type DeckId } from './types';
 
 	const backScale = 0.4;
-	const backWidth = css.cards.standard.width * backScale;
-	const backHeight = css.cards.standard.height * backScale;
+	const backWidth = css.cards.tall.width * backScale;
+	const backHeight = css.cards.tall.height * backScale;
 	const layerOffset = 2;
 	const stackWidth = backWidth + layerOffset * 2;
 	const stackHeight = backHeight + layerOffset * 2;

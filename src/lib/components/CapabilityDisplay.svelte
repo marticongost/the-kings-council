@@ -6,10 +6,11 @@
 
 	const getStyles = css.declare({
 		capabilityDisplay: {
-			lineHeight: '1em'
-		},
-		entry: {
-			...css.column()
+			lineHeight: '1em',
+			...css.column(),
+			border: `2px solid ${css.palette.moonMist}`,
+			borderRadius: '0.25em',
+			boxShadow: `inset 0 0 0.5em ${css.palette.haze}`
 		},
 		icon: {
 			flexShrink: 0,
@@ -18,15 +19,14 @@
 		},
 		header: {
 			...css.row('xs'),
-			backgroundColor: css.palette.haze,
 			'--svg-color': css.palette.dawn,
 			color: css.palette.wood,
 			padding: css.spacing.xs,
-			borderRadius: '0.25em',
-			marginBottom: '0.25em'
+			borderTopLeftRadius: '0.25em',
+			borderTopRightRadius: '0.25em'
 		},
 		title: {
-			fontSize: '0.85em',
+			fontSize: '0.8em',
 			fontFamily: css.fonts.heading,
 			margin: 0,
 			marginRight: 'auto',
@@ -37,7 +37,7 @@
 			}
 		},
 		cost: {
-			fontSize: '0.75em',
+			fontSize: '0.8em',
 			color: css.palette.wood,
 			'--svg-color': css.palette.wood
 		},
@@ -51,7 +51,9 @@
 			backgroundColor: css.palette.white
 		},
 		body: {
-			fontSize: '0.8em'
+			padding: css.spacing.sm,
+			paddingTop: css.spacing.xs,
+			fontSize: '0.75em'
 		},
 		restrictions: {
 			display: 'block',
@@ -94,30 +96,28 @@
 </script>
 
 <div {...standardAttributes(attributes, styles.capabilityDisplay)}>
-	<div class={styles.entry}>
-		<div class={styles.header}>
-			<InlineSvg class={styles.icon} src={getCapabilityIcon(capability)} />
-			<div class={styles.title}>
-				{title}
+	<div class={styles.header}>
+		<InlineSvg class={styles.icon} src={getCapabilityIcon(capability)} />
+		<div class={styles.title}>
+			{title}
+		</div>
+		{#if capability instanceof ConcreteCapability && !capability.cost.empty()}
+			<CostDisplay class={styles.cost} cost={capability.cost} />
+		{/if}
+		{#if markBox && isMarked(capability)}
+			<span class={styles.markBox} aria-hidden="true"></span>
+		{/if}
+	</div>
+	<div class={styles.body}>
+		{#if capability instanceof ConcreteCapability && capability.restrictions}
+			<div class={styles.restrictions}>
+				<EffectsText
+					effects={capability.restrictions}
+					{editable}
+					inputKey={inputKeyFor('restrictions')}
+				/>
 			</div>
-			{#if capability instanceof ConcreteCapability && !capability.cost.empty()}
-				<CostDisplay class={styles.cost} cost={capability.cost} />
-			{/if}
-			{#if markBox && isMarked(capability)}
-				<span class={styles.markBox} aria-hidden="true"></span>
-			{/if}
-		</div>
-		<div class={styles.body}>
-			{#if capability instanceof ConcreteCapability && capability.restrictions}
-				<div class={styles.restrictions}>
-					<EffectsText
-						effects={capability.restrictions}
-						{editable}
-						inputKey={inputKeyFor('restrictions')}
-					/>
-				</div>
-			{/if}
-			<EffectsText effects={capability.effects} {editable} inputKey={inputKeyFor('effects')} />
-		</div>
+		{/if}
+		<EffectsText effects={capability.effects} {editable} inputKey={inputKeyFor('effects')} />
 	</div>
 </div>

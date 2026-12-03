@@ -2,7 +2,7 @@
 	import * as css from '#lib/styles';
 	import { getCardBackgroundName } from '#lib/cardattributes';
 
-	const cardSize = css.cards.standard;
+	const cardSize = css.cards.tall;
 	const fateCardSize = css.cards.tarot;
 
 	const { is } = css.traits<CardType>(...cardTypes);

@@ -14,12 +14,12 @@ export default {
 			title: 'Ocultar',
 			type: 'secret',
 			effects:
-				'Resol un {plot} {input intrigue} contra el jugador designat. Si té èxit, roba-li {prestige 1} i marca la casella "Ocult".'
+				'Resol un {plot} {input intrigue} contra el {player} designat. Si té èxit, robar-li {prestige 1} i marcar "Ocult".'
 		},
 		{
 			type: 'reaction',
 			trigger: 'turnEnd',
-			effects: `Ocult: {input check}. Si la casella està marcada, esborra-la. Si no, {reveal} i {discard} aquest actiu.`
+			effects: `Ocult: {input check}. Si la casella està marcada, esborrar-la. Si no, {reveal} i {discard} aquest actiu.`
 		}
 	]
 } satisfies AssetData;

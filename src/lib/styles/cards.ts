@@ -42,14 +42,14 @@ export class CardSize {
 	}
 }
 
-export const standard = new CardSize(63, 88);
+export const tall = new CardSize(65, 100);
 export const mini = new CardSize(63, 41);
 /** Fate cards (crises and events) need more room, so they use a tarot-sized card. */
 export const tarot = new CardSize(70, 120);
 
 /** The size of a card's front and back. */
 export function getCardSize(type: CardType): CardSize {
-	return isFateCardType(type) ? tarot : standard;
+	return isFateCardType(type) ? tarot : tall;
 }
 
 /** CSS custom property holding the width of the column that holds a card in a listing. */
@@ -101,7 +101,7 @@ export const listing: CSSObject = {
 		maxWidth: 'none',
 		gridTemplateColumns: 'minmax(0, 1fr)',
 		'& > *': {
-			fontSize: `calc((100vw - var(--scrollbar-width, 0px) - 2 * ${spacing.md}) / var(${listingEmWidth}, ${standard.widthEm}))`
+			fontSize: `calc((100vw - var(--scrollbar-width, 0px) - 2 * ${spacing.md}) / var(${listingEmWidth}, ${tall.widthEm}))`
 		}
 	}),
 	...viewport.sm.orLarger().then({

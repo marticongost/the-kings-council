@@ -51,8 +51,8 @@
 		},
 		lawCard: {
 			flexShrink: 0,
-			width: `${css.cards.standard.width}mm`,
-			height: `${css.cards.standard.height}mm`,
+			width: `${css.cards.tall.width}mm`,
+			height: `${css.cards.tall.height}mm`,
 			borderRadius: '1mm',
 			overflow: 'hidden',
 			boxShadow: `0 0 0 0.2mm ${css.palette.gurkha}, 0 1mm 3mm rgba(0, 0, 0, 0.35)`
