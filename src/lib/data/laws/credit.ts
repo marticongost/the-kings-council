@@ -13,8 +13,7 @@ export default {
 			type: 'action',
 			title: 'Demanar crèdit',
 			cost: { favour: 1 },
-			effects:
-				'Augmentar Deute en X {input number} i guanyar X {gold}. Deute no pot superar {wealth}.'
+			effects: 'Augmentar Deute en X i guanyar X {gold}. Deute no pot superar {wealth}.'
 		},
 		{
 			type: 'reaction',

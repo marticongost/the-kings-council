@@ -14,7 +14,7 @@ export default {
 			title: 'Inspeccionar',
 			cost: { favour: 1 },
 			effects:
-				'El director de joc et revela en secret els {input check} {assets} {hidden} o {input check} un dels {objectives} de {input kingdom-member}.'
+				"El director de joc et revela en secret els {assets} {hidden} o un dels {objectives} d'un {kingdom-member}."
 		}
 	]
 } satisfies LawData;

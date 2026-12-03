@@ -20,7 +20,7 @@ export default {
 			title: 'Ridiculitzar',
 			type: 'action',
 			effects:
-				'{duel} {power} + {intrigue} contra {input kingdom-member}. El perdedor dona {prestige 1} al vencedor. Si el bufó guanya el duel per 2 o més, roba una {tactic} aleatòria al rival.'
+				'{duel} {power} + {intrigue} contra un {kingdom-member}. El perdedor dona {prestige 1} al vencedor. Si el bufó guanya el duel per 2 o més, roba una {tactic} aleatòria al rival.'
 		}
 	]
 } satisfies OfficeData;

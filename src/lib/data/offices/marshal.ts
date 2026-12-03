@@ -19,7 +19,7 @@ export default {
 			title: 'Intimidació',
 			type: 'action',
 			effects:
-				'{duel} {strength} contra {input kingdom-member}. El perdedor dona tot el seu {favour} al vencedor.'
+				'{duel} {strength} contra un {kingdom-member}. El perdedor dona tot el seu {favour} al vencedor.'
 		}
 	]
 } satisfies OfficeData;

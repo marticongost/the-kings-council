@@ -38,6 +38,11 @@ function describeCapability(cardId: string, index: number, type: CapabilityType)
 	return `${cardId} (capability #${index + 1}, ${type})`;
 }
 
+/** Whether the capability text contains an `{input …}` mark. */
+function usesInputMark(text: string): boolean {
+	return /\{\s*input(?:\s|\})/.test(text);
+}
+
 describe('cards catalogue', () => {
 	it('has an icon for every card', () => {
 		const missing = cards.flatMap((card) => (svgs.has(getCardIcon(card)) ? [] : [card.id]));
@@ -124,6 +129,22 @@ describe('actions', () => {
 		expect(
 			offenders,
 			'Plots are resolved in secret, so the capability that resolves one must be a secret.'
+		).toEqual([]);
+	});
+
+	it('do not use input marks', () => {
+		const offenders = cards.flatMap((card) =>
+			card.capabilities.flatMap((capability, index) =>
+				capability.type === 'action' &&
+				(usesInputMark(capability.effects) || usesInputMark(capability.restrictions ?? ''))
+					? [describeCapability(card.id, index, capability.type)]
+					: []
+			)
+		);
+
+		expect(
+			offenders,
+			'Only secrets and indications hold blanks, so an action cannot use input marks.'
 		).toEqual([]);
 	});
 });
