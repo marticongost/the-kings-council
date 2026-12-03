@@ -15,10 +15,12 @@ export const styleVariants = <T>(values: ReadonlyArray<T>): ((value: T) => symbo
 	};
 };
 
+// The mapped type must stay inline (rather than `Record<keyof R & string, string>`)
+// so that "Go to Definition" on `styles.somePart` jumps to the key in the rules literal.
 export const styles = <R extends Record<string, CSSObject>>(
 	rules: R
-): Record<keyof R & string, string> => {
-	const classNames = {} as Record<keyof R & string, string>;
+): { [K in keyof R]: string } => {
+	const classNames = {} as { [K in keyof R]: string };
 	for (const partName of Object.keys(rules)) {
 		const partStyles = rules[partName as keyof R] as CSSObject;
 		classNames[partName as keyof R & string] = css({ label: partName, ...partStyles });
@@ -26,9 +28,10 @@ export const styles = <R extends Record<string, CSSObject>>(
 	return classNames;
 };
 
+// Same as `styles`: keep the inline mapped type so "Go to Definition" works on parts.
 export const multipleStyles = <R extends Record<string, CSSObject>>(
 	rules: R
-): ((variant: string) => Record<keyof R & string, string>) => {
+): ((variant: string) => { [K in keyof R]: string }) => {
 	const baseClassNames = {} as Record<string, string>;
 	const partVariants = {} as Record<string, Record<symbol, string>>;
 	const variantsByDescription = new Map<string, symbol>();
@@ -54,9 +57,9 @@ export const multipleStyles = <R extends Record<string, CSSObject>>(
 		baseClassNames[partName] = css({ label: partName, ...partStyles });
 	}
 
-	return (variant: string): Record<keyof R & string, string> => {
+	return (variant: string): { [K in keyof R]: string } => {
 		const variantSymbol = variantsByDescription.get(variant);
-		const classNames = {} as Record<keyof R & string, string>;
+		const classNames = {} as { [K in keyof R]: string };
 		for (const partName of Object.keys(baseClassNames)) {
 			const variantClassName = variantSymbol ? partVariants[partName][variantSymbol] : undefined;
 			classNames[partName as keyof R & string] = variantClassName
