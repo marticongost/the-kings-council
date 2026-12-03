@@ -5,7 +5,8 @@
 
 	const cards = cardsCatalog
 		.all()
-		.filter((card) => card.type !== 'tactic' && card.type !== 'common' && !isFateCard(card));
+		// Common actions are a single reference card, not part of the browsable catalogue.
+		.filter((card) => card.type !== 'common' && !isFateCard(card));
 </script>
 
 <CardBrowser {cards} />

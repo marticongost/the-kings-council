@@ -12,7 +12,8 @@ export default {
 		{
 			type: 'indication',
 			title: 'Vigilar',
-			effects: 'Paga {input intrigue} per establir la teva {vigilance} a aquesta mateixa quantitat.'
+			effects:
+				'Paga {input intrigue} per establir la teva {vigilance} a aquesta mateixa quantitat. Si ets el {spy-master}, pots excloure {input kingdom-members} de la teva protecció.'
 		},
 		{
 			type: 'indication',

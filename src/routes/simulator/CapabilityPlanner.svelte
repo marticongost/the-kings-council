@@ -84,7 +84,7 @@
 <script lang="ts">
 	import { cx } from '@emotion/css';
 	import { tick } from 'svelte';
-	import CardCapabilityFront from '#lib/components/CardCapabilityFront.svelte';
+	import CapabilityEntry from '#lib/components/CapabilityEntry.svelte';
 	import IconButton from '#lib/components/IconButton.svelte';
 	import InlineSvg from '#lib/components/InlineSvg.svelte';
 	import PanelSection from './PanelSection.svelte';
@@ -328,7 +328,7 @@
 			ondragover={(event) => onCardDragOver(event, index)}
 			onauxclick={(event) => onCardAuxClick(event, capability)}
 		>
-			<CardCapabilityFront
+			<CapabilityEntry
 				cardCapability={capability.cardCapability}
 				editable
 				inputKey={capability.key}
@@ -365,7 +365,7 @@
 							aria-label={capability.cardCapability.card.title}
 							onclick={() => add(capability)}
 						>
-							<CardCapabilityFront cardCapability={capability.cardCapability} />
+							<CapabilityEntry cardCapability={capability.cardCapability} />
 						</button>
 					{:else}
 						<p class={styles.empty}>No queda cap capacitat per planificar.</p>

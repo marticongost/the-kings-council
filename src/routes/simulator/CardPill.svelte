@@ -138,7 +138,7 @@
 		getCardIcon,
 		getCrisisTokenIcon
 	} from '#lib/cardattributes';
-	import CardCapabilityFront from '#lib/components/CardCapabilityFront.svelte';
+	import CapabilityEntry from '#lib/components/CapabilityEntry.svelte';
 	import CardFront from '#lib/components/CardFront.svelte';
 	import InlineSvg from '#lib/components/InlineSvg.svelte';
 	import type { CardCapability } from '#lib/models/cardcapabilities';
@@ -372,7 +372,7 @@
 				{#if card}
 					<CardFront {card} />
 				{:else if cardCapability}
-					<CardCapabilityFront {cardCapability} />
+					<CapabilityEntry {cardCapability} />
 				{/if}
 			</div>
 		{/if}

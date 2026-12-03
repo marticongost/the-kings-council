@@ -97,11 +97,6 @@ export const entries = [
 		children: [
 			new NavigationEntry({ id: '/cards', title: 'Cartes', icon: 'nav/cards.svg' }),
 			new NavigationEntry({
-				id: '/capabilities',
-				title: 'Capacitats',
-				icon: 'nav/capabilities.svg'
-			}),
-			new NavigationEntry({
 				id: '/fate-cards',
 				title: 'Cartes de destí',
 				icon: 'nav/fate-cards.svg'

@@ -70,7 +70,7 @@
 
 <script lang="ts">
 	import { cx } from '@emotion/css';
-	import CardCapabilityFront from '#lib/components/CardCapabilityFront.svelte';
+	import CapabilityEntry from '#lib/components/CapabilityEntry.svelte';
 	import {
 		provideCapabilityInputValues,
 		type CapabilityInputValues
@@ -310,7 +310,7 @@
 			<div class={styles.slideshow} aria-live="polite">
 				{#if capabilityEntry}
 					<div class={styles.slide}>
-						<CardCapabilityFront
+						<CapabilityEntry
 							cardCapability={capabilityEntry.capability.cardCapability}
 							inputKey={capabilityEntry.capability.key}
 						/>

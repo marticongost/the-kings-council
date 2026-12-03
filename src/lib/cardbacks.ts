@@ -1,5 +1,5 @@
 import { getCardSheetLayout, type CardSheetLayout } from '#lib/cardsheets';
-import { mini, standard, tarot, type CardSize } from '#lib/styles/cards';
+import { standard, tarot, type CardSize } from '#lib/styles/cards';
 
 /**
  * The names of the card back artwork in `static/svg/card-back-backgrounds`, one per card
@@ -8,7 +8,6 @@ import { mini, standard, tarot, type CardSize } from '#lib/styles/cards';
  */
 export const cardBackTypes = [
 	'asset',
-	'capability',
 	'collective-goal',
 	'fate',
 	'house',
@@ -23,7 +22,6 @@ export type CardBackType = (typeof cardBackTypes)[number];
 /** Human-readable title of every card back type, for menus and headings. */
 export const cardBackTypeTitles: Record<CardBackType, string> = {
 	asset: 'Actiu',
-	capability: 'Targeta de capacitat',
 	'collective-goal': 'Objectiu col·lectiu',
 	fate: 'Destí',
 	house: 'Casa',
@@ -39,16 +37,9 @@ export function isCardBackType(value: string): value is CardBackType {
 	return cardBackTypeSet.has(value);
 }
 
-/** Capability cards are mini, fate cards are tarot-sized, and everything else is standard. */
+/** Fate cards are tarot-sized, and every other card is standard. */
 export function getCardBackSize(type: CardBackType): CardSize {
-	switch (type) {
-		case 'capability':
-			return mini;
-		case 'fate':
-			return tarot;
-		default:
-			return standard;
-	}
+	return type === 'fate' ? tarot : standard;
 }
 
 /** The way the backs of a card type are laid out on a single A4 sheet. */

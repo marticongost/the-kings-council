@@ -25,10 +25,10 @@ diverses cases, cada una amb el seu emblema i habilitat especial; per determinar
 casa s'assigna a cada jugador, reunir les _cartes de casa_ en un piló, barrejar-lo, i
 repartir una carta a cada jugador (exceptuant el director de joc).
 
-Els jugadors posen la carta davant seu, a la vista de la resta dels jugadors, i roben
-les _targetes de capacitat_ corresponents a la carta (com s'explica en les seccions
-posteriors que detallen el funcionament de les cartes i les targetes). Les targetes es
-mantenen darrere la seva pantalla.
+Els jugadors posen la carta davant seu, a la vista de la resta dels jugadors, i miren
+les capacitats que els permet activar (com s'explica en les seccions posteriors que
+detallen el funcionament de les cartes i les capacitats). Les cartes que el joc indiqui
+com a {hidden} es mantenen darrere la seva pantalla.
 
 Per acabar, roben també un _emblema_ de la seva casa, l'insereixen dins del seu penjoll
 i se'l pengen al coll.
@@ -92,7 +92,7 @@ Un cop tornats tots els objectius, remenar les dues baralles i deixar-les a part
 
 ## 6. Repartir cartes inicials
 
-Reunir les targetes d'**Accions comunes** i donar-ne una de cada a cada jugador.
+Reunir les cartes d'**Accions comunes** i donar-ne una a cada jugador.
 
 Remenar la baralla de **cartes de tàctica**, i repartir-ne 3 a cada jugador.
 
@@ -110,9 +110,8 @@ càrrecs a membres del seu regne.
 Cada càrrec proporciona poder i responsabilitats addicionals al jugador que el rep. El
 {king} haurà de considerar curosament com distribuir aquestes potestats, equilibrant el
 poder i ambicions personals dels membres del consell amb les necessitats del seu regne.
-
-En rebre una carta de càrrec es reben també totes les targetes de capacitat
-corresponents.
+Les capacitats del càrrec són les que figuren a la seva carta, que el jugador manté a la
+vista dels demés.
 
 ## 9. Preparar el mercat d'actius
 
@@ -284,7 +283,10 @@ Siguin del tipus que siguin, les cartes compten amb un seguit de trets comuns:
   efecte sobre el joc
 - **Capacitats:** Les capacitats representen diferents efectes sobre el joc que el
   propietari de la carta pot activar en diferents moments. S'expliquen amb més detall
-  a una secció posterior. Es presenten al cos central de la carta.
+  a una secció posterior. Es presenten al cos central de la carta. Cada capacitat
+  {action} i {secret} inclou una casella amb la icona del seu tipus: la dels secrets és
+  on s'anota el número d'ordre amb què s'ha de resoldre, i la de les accions es ratlla
+  quan s'executen. La resta de capacitats no la tenen.
 - **Visibilitat:** La cantonada inferior esquerra de les cartes conté una icona
   {visible} o {hidden}, per indicar si la carta és visible o oculta, respectivament.
   Les cartes ocultes s'han de mantenir en secret sense que la resta dels jugadors pugui
@@ -304,9 +306,8 @@ Siguin del tipus que siguin, les cartes compten amb un seguit de trets comuns:
 #### Accions comunes
 
 Aquestes cartes representen accions habituals disponibles per a tots els jugadors. Cada
-jugador compta amb la seva pila de cartes d'accions comunes, i pot utilitzar cada una
-d'elles un cop per torn. Al final del torn, el director de joc tornarà les cartes
-utilitzades al seu propietari.
+jugador compta amb la seva carta d'accions comunes, i pot activar cada una de les seves
+capacitats un cop per torn, marcant-les tal com s'explica a [](#marking-capabilities).
 
 #### Esdeveniments
 
@@ -342,19 +343,24 @@ Cada objectiu estableix una o més condicions a complir, i un número de punts d
 
 Les tàctiques són cartes d'un sol ús, que concedeixen al jugador diferents efectes i es
 descarten. Els jugadors comencen el joc amb 3 cartes de tàctica, i cada torn en roben
-una addicional.
+una addicional. Es mantenen en secret fins que es juguen, moment en què es revelen, es
+resolen i es descarten.
 
 #### Actius
 
 Els actius representen les possessions, bens i aliats dels jugadors. A diferència de les
 tàctiques, un cop adquirits els actius es queden en joc, i el seu propietari pot activar
-les seves capacitats un cop cada torn.
+cadascuna de les seves capacitats un cop cada torn, marcant-les tal com s'explica a
+[](#marking-capabilities).
 
 Els actius poden ser tant {visible} visibles com {hidden} ocults, tal i com s'indica a
 la seva carta (tant a la icona inferior esquerra, com pel color diferenciat de la
 carta - més clara en el cas d'actius visibles, més fosca pels ocults). Tots dos tipus
 comparteixen el mateix revers, de manera que no es poden distingir mentre estan girades
 cap avall.
+
+Els actius {hidden} només poden tenir secrets, reaccions i constants: cap de les seves
+capacitats no es declara en veu alta, així que no poden ser {actions}.
 
 La forma principal d'adquirir actius és la {assets-bid}, que es descriu a una secció
 posterior.
@@ -379,16 +385,27 @@ Moltes capacitats tenen un cost associat. Per tal d'executar una d'aquestes capa
 caldrà retornar recursos suficients del cofre del jugador a la reserva general.
 
 Cal tenir present que el pagament no es durà a terme fins al mateix punt en que la capacitat
-sigui executada; planificar accions i secrets no té cap cost, i els jugadors poden fer-ho fins
+sigui executada; planificar els secrets no té cap cost, i els jugadors poden fer-ho fins
 i tot si no disposen dels fons necessaris per l'execució de la capacitat en aquell moment
 (amb l'expectativa de guanyar-los durant el torn).
 
 Arribat el moment d'executar la capacitat, si el jugador no disposa dels recursos necessaris
-la capacitat no podrà ser executada. Si es tractava d'una capacitat ja planificada, la capacitat
-és cancel·lada i es prossegueix amb l'acció del següent jugador.
+la capacitat no podrà ser executada. En el cas de les accions, la capacitat simplement no
+es declara i el jugador passa el torn. Si es tractava d'un secret, la capacitat és
+cancel·lada i es prossegueix amb el següent secret.
 
-A diferència de les accions i els secrets, les reaccions no es planifiquen, així que s'han de
+A diferència dels secrets, les accions i les reaccions no es planifiquen, així que s'han de
 pagar al mateix moment en que es declaren.
+
+### Marcar les capacitats utilitzades #marking-capabilities
+
+Les capacitats dels càrrecs, de les cases, dels actius i de les accions comunes només es
+poden activar un cop per torn. Per recordar-ho, quan una d'aquestes capacitats s'executa
+el seu propietari ratlla sencerament la casella que acompanya el seu títol.
+
+Les marques es fan amb el mateix rotulador que les dades de les caselles, i s'esborren en
+començar el torn següent. Les indicacions no es marquen: només s'omplen. Les reaccions es
+regeixen pel seu disparador, i els secrets s'esborren quan s'executen o s'aborten.
 
 ### Tipus de capacitats
 
@@ -398,15 +415,18 @@ executar els seus efectes, i la visibilitat dels mateixos.
 #### Accions {action}
 
 Representen iniciatives i empreses iniciades voluntàriament pels jugadors durant el seu
-torn. Les accions són de caràcter públic: els seus resultats i efectes són visibles a tots els
-jugadors.
+torn. Les accions són de caràcter públic: el jugador les anuncia a la [](#actions-phase),
+i els seus resultats i efectes són visibles a tots els jugadors.
+
+Un actiu {hidden} no pot tenir accions, ja que la seva carta no es pot ensenyar en el moment
+de declarar-les.
 
 #### Secrets {secret}
 
 Representen subterfugis, maniobres secretes i conspiracions que els jugadors declaren i
-executen en secret, d'amagat dels demés jugadors. Només el director de joc sabrà quins secrets
-han estat declarat durant el torn per cada jugador, i en resoldrà els efectes en privat,
-darrere la seva pantalla, a la [](#secrets-phase).
+executen en secret, d'amagat dels demés jugadors. Els secrets es declaren a la
+[](#planning-phase), i només el director de joc sabrà quins ha declarat cada jugador. En
+resoldrà els efectes en privat, darrere la seva pantalla, a la [](#secrets-phase).
 
 La majoria de secrets tenen caselles habilitades perquè els jugadors especifiquin diferents
 paràmetres per la seva execució. Els jugadors utilitzen un rotulador per introduir els valors
@@ -456,7 +476,11 @@ robat.
 
 Representen indicacions que els jugadors donen al director de joc sobre les seves
 preferències per la resolució de diferents accions durant el torn. No són accions per
-sí mateixes, si no modificadors que afecten diferents punts de la seqüència del torn.
+sí mateixes, si no modificadors que afecten diferents punts de la seqüència del torn,
+i no s'executen: només cal tenir-les en compte en el moment corresponent.
+
+Les indicacions s'escriuen a les caselles de la carta que les proporciona durant la
+[](#planning-phase), de manera que viatgen amb el cofre fins al director de joc.
 
 Exmples d'indicacions inclouen especificar quanta {intrigue-label} es vol dedicar a la
 {vigilance} per oposar-se a {plots} contra el jugador, o quant {gold-label} es vol
@@ -473,8 +497,7 @@ Cada jugador té una pantalla que ha d'utilitzar per mantenir en secret la major
 les seves possessions, incloent:
 
 - Tots els recursos (incloent els punts de victòria)
-- Totes les cartes amb la icona {hidden} (objectius, tàctiques, actius amb fons fosc,
-  targetes de capacitat)
+- Totes les cartes amb la icona {hidden} (objectius, tàctiques, actius amb fons fosc)
 
 Únicament aquelles cartes marcades amb la icona {visible} han de romandre a la vista
 dels demés jugadors en tot moment, incloent les cartes de casa, els càrrecs i els actius
@@ -489,6 +512,22 @@ components designats com a no visibles.
 
 Les cartes descartades es mantenen també en secret - els jugadors han de donar-les al
 director de joc, que s'encarrega de la seva gestió.
+
+### Anotacions #annotations
+
+Les anotacions escrites sobre una carta no en canvien la visibilitat: una carta {visible}
+segueix a la vista de tothom encara que s'hi hagi ratllat una capacitat utilitzada. Per
+això, les indicacions i els secrets només s'anoten a les cartes que es poden mantenir
+amagades.
+
+Si una carta ha de canviar de propietari, per un intercanvi, un robatori o qualsevol
+altre efecte, cal esborrar-ne abans totes les anotacions: la planificació pertany al seu
+propietari i no viatja amb la carta. Un secret que encara no s'ha resolt deixa
+d'executar-se en el moment en què la seva carta surt del cofre del seu propietari.
+
+En canvi, quan una capacitat permet a un jugador mirar les cartes d'un altre, no cal
+esborrar res: qui mira hi pot veure també les anotacions, i això forma part de la
+informació que obté.
 
 ## Intercanvis
 
@@ -514,11 +553,19 @@ intercanvi:
 - Cartes de casa
 - Cartes d'objectiu
 
-### Quan es pot fer un intercanvi
+### Quan es pot fer un intercanvi #trading-timing
 
 Els jugadors són lliures de discutir possibles tractes en qualsevol moment. Tanmateix,
-només està permès intercanviar components físics (cartes i marcadors de recurs) durant
-la [](#planning-phase), o si una carta ho permet, específicament.
+només està permès intercanviar components físics (cartes i marcadors de recurs) en dos
+moments:
+
+- Durant la [](#planning-phase), entre qualsevol parell de jugadors
+- Durant la [](#actions-phase), quan li arriba el torn a un jugador: només abans de
+  declarar la seva acció, i únicament amb el jugador actiu
+
+En qualsevol altre moment, els intercanvis només són permesos si una carta ho indica
+específicament. Si una carta canvia de mans, cal esborrar-ne abans les anotacions, tal com
+s'explica a [](#annotations).
 
 ```example
 El Ricard decreta un duel de {strength} contra el Tomàs: el vencedor haurà de donar
@@ -545,16 +592,16 @@ puguin pensar d'ells...
 ## Ordre de joc #playing-order
 
 Tot i que algunes fases del joc permeten als jugadors actuar a la vegada (per exemple,
-la [](#planning-phase), a la major part del joc els jugadors s'alternen en ordre per
+la [](#planning-phase)), a la major part del joc els jugadors s'alternen en ordre per
 resoldre les seves accions i efectes. La seqüència en que els jugadors actuen es
 coneix com a {playing-order}.
 
 ## Com s'estableix? #setting-player-order
 
 Excepcionalment, al principi de la partida l'ordre de joc s'estableix aleatòriament.
-A partir de la primera [](#planning-phase), els jugadors determinen la seva posició
-a l'ordre de joc segons quant s'afanyin a entregar el seu cofre de jugador al director
-de joc, tal com s'explica a la secció [](#setting-player-order).
+A partir del primer torn, l'ordre de joc és l'ordre en que els jugadors han passat
+durant la [](#actions-phase) del torn anterior, tal com s'explica a la secció
+[](#passing-action).
 
 ## Ordre de joc pels regnes #kingdom-playing-order
 
@@ -602,9 +649,8 @@ per decidir si una {law} concreta entra en vigor.
 ### Sotmetre una llei a votació
 
 Diferents capacitats i efectes del joc permeten "sotmetre una llei a {vote}" - incloent la
-capacitat comú _Proposar llei_. Els jugadors poden utilitzar qualsevol d'aquestes capacitats
-per planificar la votació d'una llei. La votació en sí es resoldrà durant la {execution-phase},
-quan s'executi la capacitat.
+capacitat comuna _Proposar llei_. La votació es resol en el mateix moment en què s'executa
+la capacitat que la sotmet a votació.
 
 ### Votar una llei
 
@@ -649,18 +695,19 @@ Un complot implicarà sempre a múltiples actors:
 
 - El jugador que inicia el complot, a qui anomenarem el **conspirador**
 - El **destinatari** del complot, que pot ser el regne o un o més jugadors concrets, tal
-  i com s'indicarà a la targeta
+  i com s'indicarà a la carta
 - El **{spy-master}**, que pot intercedir en complots contra el seu regne o altres
   membres del seu mateix regne
 
 ### Declarar un complot
 
-Per decretar un complot cal afegir una capacitat amb la paraula clau {plot} a la cua
-d'accions del jugador, indicant:
+Per decretar un complot cal anotar una capacitat amb la paraula clau {plot} a la carta
+que la proporciona, durant la [](#planning-phase), i indicar-li un número d'ordre com
+a qualsevol altre secret. Cal indicar-hi:
 
 - El destinatari o destinataris del complot (normalment indicat per caselles {player},
   {kingdom-member}, {players} o {kingdom-members}, segons el complot es pugui dirigir
-  a un o múltiples destinataris i a jugadors del )
+  a un o múltiples destinataris i a jugadors del regne)
 - La {intrigue-label} que es vol destinar al complot, a la casella {input intrigue} (mínim 1)
 
 ### Vigilància
@@ -670,10 +717,10 @@ l'objectiu. Per tant, cal que es defensin preventivament, dedicant recursos per
 defensar-se contra aquestes maniobres encobertes. Això representa els esforços de la
 casa per contractar vigilants, anar amb cura al compartir informació sensible, etc.
 
-Per representar-ho, els jugadors compten amb una targeta d'acció comuna que els permet
-indicar al director de joc la quantitat d'{intrigue-label} que volen destinar a la
-{vigilance} durant el torn vigent. Com més alt sigui aquest valor, més probable serà
-que els complots dirigits contra ells fallin i/o siguin detectats.
+Per representar-ho, els jugadors compten amb una indicació a la carta d'accions comunes
+que els permet indicar al director de joc la quantitat d'{intrigue-label} que volen
+destinar a la {vigilance} durant el torn vigent. Com més alt sigui aquest valor, més
+probable serà que els complots dirigits contra ells fallin i/o siguin detectats.
 
 ### Contraespionatge #countersurveillance
 
@@ -683,9 +730,9 @@ duguin a terme al seu regne - no només els que es dirigeixin contra ell.
 
 Tanmateix, el _mestre d'espies_ té la potestat de decidir a quins jugadors vol protegir
 i amb quins farà la vista grossa (_ex. Per què hauria de protegir al Jordi, si va
-guanyant?_). Per fer-ho, compta amb una targeta on annotar un seguit de destinaris
-(el regne en conjunt, o un o més membres del seu regne) que quedaran exempts de la seva
-protecció.
+guanyant?_). Per fer-ho, annota la llista de destinaris (el regne en conjunt, o un o més
+membres del seu regne) a la mateixa indicació de {vigilance}, a la casella
+{input kingdom-members}: aquests jugadors quedaran exempts de la seva protecció.
 
 ### Determinar el resultat d'un complot
 
@@ -771,8 +818,9 @@ fins a la [](#crisis-resolution-phase), després que els jugadors hagin actuat.
 ### Contribuint a la crisi
 
 Cada crisi indica els tipus de recursos que els jugadors podran gastar per contribuir a
-superar la crisi. Durant la ()[#planning-phase], els jugadors poden anotar la seva
-contribució a la crisi /utilitzant l'acció comuna _Contribuir a la crisi_.
+superar la crisi. Durant la [](#planning-phase), els jugadors poden anotar la seva
+contribució a la crisi utilitzant la indicació _Contribuir a la crisi_ de la carta
+d'accions comunes.
 
 Cal tenir present:
 
@@ -827,7 +875,7 @@ roba 4 fitxes de crisi de la bossa del regne. Les dues primeres fitxes mostren
 {danger 1} i {danger 2}. La tercera és una fitxa de {crisis-retribution-label}, així que
 consulta la {grace-label} del regne, creuant el seu valor de 3 a la taula per obtenir un
 altre {danger 1}. Finalment, la última fitxa és una fitxa de {crisis-challenge-label}.
-Consultant la targeta la crisi, veu que cal afegir {danger 3} al total. El
+Consultant la carta de la crisi, veu que cal afegir {danger 3} al total. El
 {danger-label} final serà de 7 ({danger 1} + {danger 2} + {danger 1} + {danger 3}).
 ```
 
@@ -884,8 +932,8 @@ que el director de joc no es compta), robades a l'atzar del piló comú d'{asset
 
 ### Declarant l'aposta
 
-Els jugadors compten amb una targeta d'acció comuna on poden annotar les seves apostes
-pel torn:
+Els jugadors compten amb una indicació a la carta d'accions comunes on poden annotar les
+seves apostes pel torn:
 
 - Cada aposta ha de referenciar clarament un actiu de la primera fila del mercat
 - Cada aposta ha d'indicar la quantitat de {gold} que es vol apostar, amb un mínim de 1
@@ -940,8 +988,9 @@ Donada la presència d'actius {hidden} a la subhasta, és important que els juga
 sàpiguen quines apostes s'han fet, i quines han resultat guanyadores. Per tant, tots els
 passos relatius a la {assets-bid} s'han de realitzar en el més estricte secret:
 
-- Els jugadors han d'anotar les apostes al seu full de torn, sense revelar-lo a la resta
-  de jugadors en cap moment
+- Els jugadors han d'anotar les apostes a la indicació d'adquisicions de la carta
+  d'accions comunes, que viatja amb el cofre, sense revelar-la a la resta de jugadors en
+  cap moment
 - El director de joc ha de resoldre les apostes en secret, darrere la seva pantalla
 
 Naturalment, els jugadors sí que sabran quin jugador ha guanyat l'aposta pels actius
@@ -1069,8 +1118,8 @@ Una partida estàndard dura 8 torns. Un cop conclòs l'últim torn es resol el
 Els torns es divideixen en una sèrie de fases:
 
 1. Destí
-2. Planificació
-3. Accions
+2. Accions
+3. Planificació
 4. Secrets
 5. Adquisició
 6. Resolució de crisis
@@ -1106,126 +1155,154 @@ per un o més torns.
 
 ## Fase de planificació #planning-phase
 
-Durant aquesta fase, els jugadors decideixen en secret quines capacitats de les seves
-cartes activaran, i en quin ordre.
+Durant aquesta fase, els jugadors decideixen en secret quins {secrets} activaran i en
+quin ordre, i anoten les seves [](#indicacions). Les accions no es planifiquen: ja s'han
+resolt a la fase anterior.
 
-### Piles de capacitats
+### Planificar els secrets
 
-Els jugadors planifiquen el seu torn formant tres piles diferenciades amb les seves
-targetes de capacitat:
+Els secrets s'anoten directament sobre la carta que els proporciona, amb el mateix
+rotulador amb què s'omplen les [](#card-parameters). Per cada secret que es vulgui
+activar cal:
 
-- Una pila amb totes les [](#indicacions) pel torn
-- Una pila ordenada amb les [](#accions) a executar
-- Una pila ordenada amb els [](#secrets) a executar
+1. Escriure un número d'ordre dins de la casella de la capacitat
+2. Emplenar les caselles de paràmetres que el secret requereixi ([card-parameters])
 
-Els jugadors fan aquesta selecció simultàniament, en secret, darrere la seva pantalla
-de jugador. Quan estiguin satisfets amb la seva tria, desen les piles al seu cofre
-de jugador i entreguen el cofre al director de joc. Un cop entregat, no poden fer
-més modificacions.
+Els números no cal que siguin consecutius: només indiquen l'ordre relatiu entre els
+secrets del mateix jugador. Un secret sense número no s'executa.
 
-### Ordre de la pila
+Si una carta té més d'un secret marcat amb el mateix número, es resolen en l'ordre en
+què apareixen impresos a la carta.
 
-En el cas de les accions i els secrets, l'ordre de les piles és important. El director
-de joc posarà les piles cap per amunt i robarà les cartes d'una en una, començant per
-la primera carta visible i acabant amb la carta al fons de la pila.
-
-```notice
-Aquest pot ser un punt de confusió habitual - al principi de la partida el director de
-joc hauria de clarificar amb tots els jugadors l'ordre en que les cartes haurien de
-posicionar-se a la pila.
+```example
+La Dària té tres secrets: el de la seva tàctica _Espiar_, el del seu actiu _Alquimista_
+i el d'una segona tàctica. Vol resoldre primer l'Alquimista i després les dues tàctiques,
+així que anota un 1 a l'Alquimista, un 2 a l'_Espiar_ i un 3 a l'altra tàctica.
 ```
+
+### Anotar les indicacions
+
+Les indicacions no s'executen: només cal omplir-ne les caselles perquè el director de
+joc les tingui en compte en el moment corresponent (la {vigilance} en resoldre
+{plots}, les apostes a la {assets-bid}, la contribució a la crisi...). S'anoten sobre la
+carta que les proporciona.
 
 ### Descartar tàctiques per guanyar recursos
 
 Durant aquesta fase els jugadors poden decidir sacrificar qualsevol nombre de cartes
-de tàctica, donant-les al director de joc cap per aball perquè les descarti. A canvi,
-el director de joc els donarà la bonificació per descart indicada a cada targeta.
+de tàctica, donant-les al director de joc cap per avall perquè les descarti. A canvi,
+el director de joc els donarà la bonificació per descart indicada a cada carta.
 
-### Cartes amb paràmetres #card-parameters
+### Cartes amb paràmetres #card-parameters
 
 Algunes cartes comptaran amb caselles habilitades per tal que els jugadors indiquin
 aspectes de la capacitat que cal determinar amb antel·lació. Per exemple, una carta
 que permeti agredir a un rival pot comptar amb una casella per tal que el propietari
 de la mateixa especifiqui quin jugador serà el destinatari de l'atac.
 
-Els jugadors escriuen amb rotuladors sobre la superfície de plàstic de les targetes,
+Els jugadors escriuen amb rotuladors sobre la superfície de plàstic de les cartes,
 dins d'aquests espais habilitats. Cal que indiquin valors per totes aquestes caselles,
-a menys que el text de la targeta indiqui que alguns d'ells són opcionals o mútuament
+a menys que el text de la carta indiqui que alguns d'ells són opcionals o mútuament
 excloents.
 
-### Determinant l'ordre de joc #establishing-playing-order
+### Entregar el cofre
 
-L'ordre en que els jugadors entreguen el seu cofre de jugador al director de joc és
-important, ja que s'utilitza per establir l'[](#playing-order).
-
-```example
-El Joan, la Verònica, el Jordi i la Marta estan ocupats planificant les seves
-capacitats pel torn. El Jordi acaba el primer i entrega el seu cofre al director de
-joc. El director de joc situa la fitxa de la seva casa a la primera posició de
-l'ordre de joc. La Verònica és la segona en entregar el cofre, així que la seva fitxa
-es situa en segona posició. El Joan s'avança a la Marta per poc, així que ell ocupa la
-3a posició i ella queda relegada a la última plaça. Durant la resta del torn, les
-capacitats dels jugadors es resoldran alternant entre Jordi, Verònica, Joan i Marta.
-```
+Quan un jugador hagi acabat de planificar, desa les seves cartes i recursos al cofre i
+l'entrega al director de joc. També ho fa si no ha planificat cap secret, perquè el
+director de joc necessita les seves cartes i les seves indicacions per resoldre la resta
+del torn. Un cop entregat, no pot fer més modificacions ni prendre part en cap intercanvi
+fins que li tornin el cofre.
 
 ### Final de la fase
 
 Un cop tots els jugadors han entregat el seu cofre al director de joc, la fase conclou
-i es procedeix a la fase següent.
+i es procedeix a la fase de secrets.
 
 ## Fase d'accions #actions-phase
 
-En aquesta fase, el director de joc resol les {actions} planificades pels jugadors.
+En aquesta fase els jugadors executen les seves {actions}, una a una i per torn. Les
+accions no es planifiquen: cada jugador tria la seva quan li arriba el torn.
 
-Seguint l'[](#playing-order), el director de joc agafa la següent targeta de capacitat
-de la pila d'accions del jugador actiu, i:
+Seguint l'[](#playing-order), el jugador actiu pot executar una acció d'entre les seves
+cartes, o passar.
 
-1. La mostra als demés jugadors
-2. Valida els [](#card-parameters) de la targeta
-3. Paga el [cost de la capacitat](#capability-cost)
-4. Executa els efectes de la capacitat
-5. Neteja la carta i la retorna al cofre del seu propietari
+Per executar una acció, seguir els passos següents:
 
-A continuació, el torn passa al següent jugador en l'{playing-order} que encara tingui
-accions a la seva pila. Quan s'hagin buidat les piles de tots els jugadors, la fase
-conclou.
+1. Si vol, intercanviar cartes o recursos amb els demés jugadors ([Quan es pot fer un
+   intercanvi](#trading-timing))
+2. Anunciar la capacitat als demés jugadors, i ensenyar-los la carta si és una tàctica
+   o un actiu {visible}
+3. Validar que les [](#card-parameters) necessàries estiguin emplenades amb valors vàlids
+4. Pagar el [cost de la capacitat](#capability-cost)
+5. Executar els efectes de la capacitat
+6. Marcar la capacitat com a utilitzada ([](#marking-capabilities))
+7. Descartar la carta si és una tàctica
 
-### Validar les targetes
+A continuació, el torn passa al següent jugador en l'{playing-order}.
 
-Per cada targeta, el director de joc verifica que s'hagin emplenat totes les caselles
-necessàries per la seva execució (exceptuant caselles opcionals o mútuament excloents).
+### Passar #passing-action
 
-Si una o més de les caselles requerides han estat omeses, o algun dels valors indicats
-és invàlid, s'abortarà l'execució de la capacitat (veure a continuació).
+Un jugador també pot passar, sense executar cap acció. Quan ho fa, ja no pot tornar a
+actuar fins al torn següent.
+
+El director de joc anota l'ordre en què els jugadors passen: aquest serà
+l'[](#playing-order) del torn següent (veure [](#setting-player-order)).
+
+La fase conclou quan tots els jugadors han passat.
+
+```example
+L'ordre de joc és Jordi, Verònica, Joan i Marta. El Jordi executa una acció i la
+Verònica passa. El Joan executa dues accions seguides, perquè la Verònica ja no juga
+aquest torn. Finalment el Jordi passa, el Joan passa i la Marta passa: com que tots han
+passat, el torn passa a la planificació. L'ordre de joc del torn següent serà el de les
+passades: Verònica, Jordi, Joan i Marta.
+```
+
+### Validar les accions
+
+Abans de pagar el cost, el jugador actiu comprova que les caselles necessàries per
+executar la capacitat estiguin emplenades amb valors vàlids (exceptuant caselles
+opcionals o mútuament excloents). Si no ho estan, la capacitat no es pot declarar: el
+jugador ha de triar-ne una altra o passar. Com que l'error es detecta abans de pagar,
+no hi ha cap penalització.
 
 ### Pagar el cost de la capacitat
 
-El director de joc retorna el conjunt necessari de recursos del cofre del jugador actiu
-a la reserva general. Si el jugador no disposa de fons suficients, abortar l'execució
-de la capacitat (veure a continuació).
+El jugador actiu retorna el conjunt necessari de recursos del seu cofre a la reserva
+general. Si no disposa de fons suficients, no pot declarar la capacitat.
 
 A l'hora de pagar el cost de la capacitat, utilitzar {favour-label} únicament com a
 últim recurs.
 
-### Abortar capacitats
-
-Si una capacitat planificada és invàlida o no se'n pot pagar el cost, el director de
-joc n'abortarà l'execució. En tots els casos, això implicarà:
-
-1. Netejar totes les marques de la targeta
-2. Tornar-la al cofre del seu propietari
-3. Explicar el motiu pel qual la capacitat ha estat abortada al seu propietari
-
-En aquests casos, no es cobrarà el cost en recursos de la capacitat.
-
 ## Fase de secrets #secrets-phase
 
-A continuació, el director de joc procedeix a resoldre els {secrets} planificats
-pels jugadors. El procés és exactament igual que l'utilitzat a la [](#actions-phase),
-amb les següents diferències:
+A continuació, el director de joc resol els {secrets} planificats pels jugadors, darrere
+la seva pantalla i sense ensenyar cap carta als demés jugadors.
 
-- Utilitzar les piles de {secrets} en comptes de les piles d'{actions}
-- Mantenir en secret quines capacitats s'han executat o abortat
+Els secrets es resolen per números d'ordre: primer tots els secrets marcats amb el número
+més baix, en ordre de joc; després els marcats amb el número següent, i així
+successivament. Un jugador que no tingui cap secret amb el número actual s'hi salta.
+
+```example
+El Jordi ha planificat dos secrets (#1 i #2) i la Marta un de sol (#1). Primer es resol
+el #1 de cada jugador, en ordre de joc: el del Jordi i el de la Marta. A continuació es
+resol el #2 del Jordi; com que la Marta no en té cap, s'hi salta. La fase conclou quan no
+queda cap secret per resoldre.
+```
+
+Per resoldre cada secret, el director de joc:
+
+1. Comprova que les caselles de [](#card-parameters) necessàries estiguin emplenades
+2. Retorna a la reserva general els recursos que costi la capacitat, trets del cofre del
+   seu propietari
+3. Executa els efectes de la capacitat
+4. Esborra totes les marques del secret, inclòs el seu número d'ordre
+
+### Validació dels secrets
+
+Un secret sense número, o amb un número que no sigui un enter positiu (_ex. #0, #-1,
+#0.5), no s'executa: es tracta com un secret avortat. El director de joc n'esborra les
+marques i ho indica al seu propietari tal com s'explica a continuació.
 
 ### Abortar secrets
 
@@ -1354,11 +1431,13 @@ Jordi, per la seva banda, escull guanyar {power 2} i {faith 1}.
 
 ## Final del torn
 
-Si el torn actual és l'últim, la partida continua:
+Si el torn actual no és l'últim, la partida continua:
 
 - El director de joc retorna els cofres als jugadors, amb totes les seves cartes i
   recursos a dins, més qualsevol nota de paper que s'hagi afegit durant la resolució
   de les capacitats
+- Els jugadors esborren les marques de les capacitats utilitzades, tal com s'explica a
+  [](#marking-capabilities)
 - Es comença un nou torn
 
 Per contra, si el torn actual era l'últim, la partida conclou i es determina el
