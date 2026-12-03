@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		section: {
 			...css.column('xs'),
 			minWidth: 0
@@ -33,6 +33,8 @@
 			backgroundColor: css.palette.wheat
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

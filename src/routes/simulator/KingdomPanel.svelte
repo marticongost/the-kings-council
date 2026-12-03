@@ -2,7 +2,7 @@
 	import * as css from '#lib/styles';
 	import { cardsPerPlayerColumn, playerColumnWidth } from './playerlayout';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		title: {
 			...css.row('xs'),
 			minWidth: 0
@@ -49,6 +49,8 @@
 			outlineOffset: '-2px'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

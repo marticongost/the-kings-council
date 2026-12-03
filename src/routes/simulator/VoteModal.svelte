@@ -4,7 +4,7 @@
 	/** Grid columns of a vote row: player, power, favour and vote side. */
 	const voteColumns = 'minmax(0, 1fr) auto auto auto';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		overlay: {
 			position: 'fixed',
 			inset: 0,
@@ -159,6 +159,8 @@
 			justifyContent: 'flex-end'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

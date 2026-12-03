@@ -5,13 +5,15 @@
 	import EffectsText from './EffectsText.svelte';
 	import InlineSvg from './InlineSvg.svelte';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		resourceDisplay: {},
 		icon: {
 			color: css.palette.wood
 		},
 		amount: {}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

@@ -1,72 +1,121 @@
 import { css, cx } from '@emotion/css';
 import type { CSSObject } from '@emotion/css/create-instance';
 
-export const styleVariants = <T>(values: ReadonlyArray<T>): ((value: T) => symbol) => {
-	const variants = new Map<T, symbol>();
-	for (const value of values) {
-		variants.set(value, Symbol(String(value)));
+/** The traits that are switched on when styles are requested. */
+export type TraitState = Readonly<Record<string, boolean>>;
+export type EnabledTraits = TraitState | string;
+
+interface TraitCondition {
+	readonly names: ReadonlyArray<string>;
+	readonly mode: 'any' | 'all';
+}
+
+/** Conditions are symbols because they are used as keys, next to the part's CSS properties. */
+const traitConditions = new Map<symbol, TraitCondition>();
+
+const condition = (
+	mode: TraitCondition['mode'],
+	kind: string,
+	names: ReadonlyArray<string>
+): symbol => {
+	// The label ends up in the class name, so it must be a valid CSS identifier.
+	const label = `${kind}-${names.join('-').replace(/[^\w-]+/g, '-')}`;
+	const key = Symbol(label);
+	traitConditions.set(key, { names, mode });
+	return key;
+};
+
+export interface Traits<T extends string = string> {
+	/** The styles apply when the trait is on. */
+	is(name: T): symbol;
+	/** The styles apply when at least one of the traits is on. */
+	either(...names: T[]): symbol;
+	/** The styles apply when all the traits are on. */
+	all(...names: T[]): symbol;
+}
+
+/** Declares the traits a set of styles can be conditioned on, so that `is` and friends are typed. */
+export const traits = <T extends string>(..._: ReadonlyArray<T>): Traits<T> => ({
+	is: (name) => condition('any', 'is', [name]),
+	either: (...either) => condition('any', 'either', either),
+	all: (...every) => condition('all', 'all', every)
+});
+
+const applies = ({ names, mode }: TraitCondition, enabled: ReadonlySet<string>): boolean =>
+	mode === 'all'
+		? names.every((name) => enabled.has(name))
+		: names.some((name) => enabled.has(name));
+
+const enabledTraits = (enabled: EnabledTraits | undefined): ReadonlySet<string> => {
+	if (enabled === undefined) {
+		return new Set();
 	}
-	return (value: T) => {
-		const variant = variants.get(value);
-		if (!variant) {
-			throw new Error(`Unknown variant: ${value}`);
-		}
-		return variant;
-	};
+	if (typeof enabled === 'string') {
+		return new Set([enabled]);
+	}
+	return new Set(Object.keys(enabled).filter((name) => enabled[name]));
 };
 
 // The mapped type must stay inline (rather than `Record<keyof R & string, string>`)
-// so that "Go to Definition" on `styles.somePart` jumps to the key in the rules literal.
-export const styles = <R extends Record<string, CSSObject>>(
+// so that "Go to Definition" on `getStyles().somePart` jumps to the key in the rules literal.
+export const declare = <R extends Record<string, CSSObject>>(
 	rules: R
-): { [K in keyof R]: string } => {
-	const classNames = {} as { [K in keyof R]: string };
-	for (const partName of Object.keys(rules)) {
-		const partStyles = rules[partName as keyof R] as CSSObject;
-		classNames[partName as keyof R & string] = css({ label: partName, ...partStyles });
-	}
-	return classNames;
-};
+): ((enabled?: EnabledTraits) => { [K in keyof R]: string }) => {
+	const baseClasses: Record<string, string> = {};
+	const conditionedClasses: Record<
+		string,
+		Array<{ condition: TraitCondition; className: string }>
+	> = {};
+	const declaredTraits = new Set<string>();
 
-// Same as `styles`: keep the inline mapped type so "Go to Definition" works on parts.
-export const multipleStyles = <R extends Record<string, CSSObject>>(
-	rules: R
-): ((variant: string) => { [K in keyof R]: string }) => {
-	const baseClassNames = {} as Record<string, string>;
-	const partVariants = {} as Record<string, Record<symbol, string>>;
-	const variantsByDescription = new Map<string, symbol>();
-
-	for (const partName of Object.keys(rules)) {
-		const partRecord = rules[partName as keyof R] as unknown as Record<PropertyKey, unknown>;
-		const partStyles: CSSObject = {};
-		const variantStyles: Record<symbol, string> = {};
-		partVariants[partName] = variantStyles;
-
-		for (const [key, value] of Object.entries(partRecord)) {
-			(partStyles as Record<string, unknown>)[key] = value;
-		}
-
-		for (const variant of Object.getOwnPropertySymbols(partRecord)) {
-			variantStyles[variant] = css({
-				label: `${partName}--${variant.description ?? 'variant'}`,
-				...(partRecord[variant] as CSSObject)
-			});
-			variantsByDescription.set(variant.description ?? 'variant', variant);
-		}
-
-		baseClassNames[partName] = css({ label: partName, ...partStyles });
+	if (Object.getOwnPropertySymbols(rules).length > 0) {
+		throw new Error('Trait conditions belong inside a part, not next to the parts.');
 	}
 
-	return (variant: string): { [K in keyof R]: string } => {
-		const variantSymbol = variantsByDescription.get(variant);
-		const classNames = {} as { [K in keyof R]: string };
-		for (const partName of Object.keys(baseClassNames)) {
-			const variantClassName = variantSymbol ? partVariants[partName][variantSymbol] : undefined;
-			classNames[partName as keyof R & string] = variantClassName
-				? cx(baseClassNames[partName], variantClassName)
-				: baseClassNames[partName];
+	for (const partName of Object.keys(rules)) {
+		const part = rules[partName as keyof R] as unknown as CSSObject & Record<symbol, CSSObject>;
+		const base: CSSObject = {};
+		for (const [key, value] of Object.entries(part)) {
+			(base as Record<string, unknown>)[key] = value;
 		}
-		return classNames;
+		baseClasses[partName] = css({ label: partName, ...base });
+
+		conditionedClasses[partName] = Object.getOwnPropertySymbols(part).map((trait) => {
+			const traitCondition = traitConditions.get(trait);
+			if (!traitCondition) {
+				throw new Error(`Unknown trait on "${partName}": ${String(trait)}`);
+			}
+			for (const name of traitCondition.names) {
+				declaredTraits.add(name);
+			}
+			return {
+				condition: traitCondition,
+				className: css({ label: `${partName}--${String(trait.description)}`, ...part[trait] })
+			};
+		});
+	}
+
+	const cache = new Map<string, { [K in keyof R]: string }>();
+
+	return (enabled) => {
+		const on = new Set([...enabledTraits(enabled)].filter((name) => declaredTraits.has(name)));
+		const cacheKey = [...on].sort().join('\u0000');
+		const cached = cache.get(cacheKey);
+		if (cached) {
+			return cached;
+		}
+
+		const styles = {} as { [K in keyof R]: string };
+		for (const partName of Object.keys(baseClasses)) {
+			const matched = conditionedClasses[partName]
+				.filter(({ condition }) => applies(condition, on))
+				.map(({ className }) => className);
+			styles[partName as keyof R] = matched.length
+				? cx(baseClasses[partName], ...matched)
+				: baseClasses[partName];
+		}
+		cache.set(cacheKey, styles);
+		return styles;
 	};
 };
 

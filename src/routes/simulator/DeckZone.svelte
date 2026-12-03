@@ -13,7 +13,7 @@
 
 	const mm = (value: number) => `${value}mm`;
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		deck: {
 			...css.column('xs'),
 			minWidth: 0
@@ -67,6 +67,8 @@
 			transformOrigin: 'top left'
 		}
 	});
+
+	const styles = getStyles();
 
 	/** Face-down decks still render a back when empty, using any card of the deck. */
 	function representativeCard(deckId: DeckId): Card | undefined {

@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		productionStep: {
 			...css.column('sm'),
 			minWidth: 0
@@ -128,6 +128,8 @@
 			opacity: 0.35
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

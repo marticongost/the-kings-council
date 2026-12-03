@@ -1,12 +1,14 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		list: {
 			...css.grid('xs'),
 			minWidth: 0
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

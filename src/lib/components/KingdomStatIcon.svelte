@@ -3,7 +3,7 @@
 	import * as css from '#lib/styles';
 	import InlineSvg from './InlineSvg.svelte';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		kingdomStatIcon: {
 			height: '1.2em',
 			backgroundColor: css.palette.wood,
@@ -12,6 +12,8 @@
 			borderRadius: '0.4em'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

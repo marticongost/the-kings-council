@@ -2,14 +2,14 @@
 	import * as css from '#lib/styles';
 	import { cardTypes, type Card, type CardType } from '#lib/models/cards';
 
-	const variant = css.styleVariants<CardType>(cardTypes);
+	const { is } = css.traits<CardType>(...cardTypes);
 
 	const fateCard = {
-		[variant('crisis')]: css.cards.tarot.dimensions(),
-		[variant('event')]: css.cards.tarot.dimensions()
+		[is('crisis')]: css.cards.tarot.dimensions(),
+		[is('event')]: css.cards.tarot.dimensions()
 	};
 
-	const stylesFor = css.multipleStyles({
+	const getStyles = css.declare({
 		cardBack: {
 			...css.cards.standard.dimensions(),
 			...fateCard
@@ -35,7 +35,7 @@
 	}
 
 	const { card, ...attributes }: Props = $props();
-	const styles = $derived(stylesFor(card.type));
+	const styles = $derived(getStyles(card.type));
 </script>
 
 <div

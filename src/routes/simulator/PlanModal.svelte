@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		overlay: {
 			position: 'fixed',
 			inset: 0,
@@ -66,6 +66,8 @@
 			cursor: 'pointer'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

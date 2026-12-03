@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		headerActions: {
 			marginLeft: 'auto'
 		},
@@ -10,6 +10,8 @@
 			outlineOffset: '-2px'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

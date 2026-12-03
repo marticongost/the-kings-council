@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		entry: {
 			...css.column('xs'),
 			padding: css.spacing.sm,
@@ -29,6 +29,8 @@
 			color: css.text.subtleColor
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

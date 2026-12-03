@@ -3,10 +3,12 @@
 	import type { ResourceType } from '#lib/models/resources';
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		resourceKingdomStatTable: {},
 		indicator: {}
 	});
+
+	const styles = getStyles();
 
 	const rows: Array<{ resource: ResourceType; indicator: string }> = [
 		{ resource: 'gold', indicator: '{wealth-label}' },

@@ -7,13 +7,15 @@
 	 */
 	const bleedBand = 0.5;
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		sheet: {
 			display: 'block',
 			margin: '0 auto',
 			backgroundColor: css.palette.white
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

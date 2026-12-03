@@ -1,6 +1,6 @@
 <script lang="typescript" module>
 	import * as css from '#lib/styles';
-	const styles = css.styles({
+	const getStyles = css.declare({
 		rules: {
 			margin: 'auto',
 			...css.document.surface,
@@ -22,6 +22,8 @@
 			textAlign: 'justify'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="typescript">

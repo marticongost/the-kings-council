@@ -5,7 +5,7 @@
 	/** Height a column keeps even when the viewport leaves less room for it. */
 	const minimumColumnHeight = 320;
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		group: {
 			display: 'flex',
 			flexDirection: 'column',
@@ -30,6 +30,8 @@
 			color: css.text.subtleColor
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

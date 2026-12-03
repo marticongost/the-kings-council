@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		table: {
 			borderCollapse: 'collapse',
 			width: '100%',
@@ -18,6 +18,8 @@
 			}
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

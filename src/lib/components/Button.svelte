@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		button: {
 			height: css.forms.controlHeight,
 			...css.hpadding('sm'),
@@ -23,6 +23,8 @@
 			}
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

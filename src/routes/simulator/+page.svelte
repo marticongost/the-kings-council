@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		page: {
 			...css.column('lg'),
 			paddingTop: css.spacing.md
@@ -142,6 +142,8 @@
 			opacity: 0
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

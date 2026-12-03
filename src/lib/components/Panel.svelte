@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		panel: {
 			...css.column('md'),
 			transition: 'border-color 0.15s, background-color 0.15s',
@@ -34,6 +34,8 @@
 			minWidth: 0
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

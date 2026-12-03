@@ -2,7 +2,7 @@
 	import IconButton from '#lib/components/IconButton.svelte';
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		counter: {
 			...css.row('xs'),
 			flexShrink: 0,
@@ -47,6 +47,8 @@
 			fontSize: '0.7em'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

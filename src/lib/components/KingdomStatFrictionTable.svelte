@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		kingdomStatFrictionTable: {
 			'th, td': {
 				width: '50%',
@@ -9,6 +9,8 @@
 			}
 		}
 	});
+
+	const styles = getStyles();
 
 	const rows = [
 		{ value: 5, friction: 2 },

@@ -34,7 +34,7 @@
 		left: number;
 	}
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		wrapper: {
 			position: 'relative',
 			display: 'flex',
@@ -128,6 +128,8 @@
 			boxShadow: `0 0 0 0.2mm ${css.palette.gurkha}, 0 1mm 3mm rgba(0, 0, 0, 0.35)`
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

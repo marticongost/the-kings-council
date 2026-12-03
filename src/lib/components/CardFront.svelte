@@ -5,7 +5,7 @@
 	const cardSize = css.cards.standard;
 	const fateCardSize = css.cards.tarot;
 
-	const variant = css.styleVariants<CardType>(cardTypes);
+	const { is } = css.traits<CardType>(...cardTypes);
 
 	// The header is 30mm tall on the standard card; it scales with the card width.
 	const headerHeight = (size: css.cards.CardSize) => size.cwEm((30 / cardSize.width) * 100);
@@ -28,15 +28,15 @@
 		backgroundPosition: `0 0, 0 ${fateArtworkOffset}`
 	};
 	const fateCard = {
-		[variant('crisis')]: fateCardBackground,
-		[variant('event')]: fateCardBackground
+		[is('crisis')]: fateCardBackground,
+		[is('event')]: fateCardBackground
 	};
 	const fateHeader = {
-		[variant('crisis')]: { height: `calc(${fateArtworkHeight} + ${fateArtworkOffset})` },
-		[variant('event')]: { height: `calc(${fateArtworkHeight} + ${fateArtworkOffset})` }
+		[is('crisis')]: { height: `calc(${fateArtworkHeight} + ${fateArtworkOffset})` },
+		[is('event')]: { height: `calc(${fateArtworkHeight} + ${fateArtworkOffset})` }
 	};
 
-	const stylesFor = css.multipleStyles({
+	const getStyles = css.declare({
 		card: {
 			...css.column(),
 			position: 'relative',
@@ -54,7 +54,7 @@
 			color: css.palette.white,
 			height: headerHeight(cardSize),
 			...fateHeader,
-			[variant('office')]: {
+			[is('office')]: {
 				height: titleHeight,
 				justifyContent: 'center'
 			}
@@ -78,7 +78,7 @@
 			// Span the card so the icon's percentage width resolves against the card width
 			// instead of the icon's intrinsic size, which would cap it on scaled-up cards.
 			width: '100%',
-			[variant('office')]: {
+			[is('office')]: {
 				position: 'absolute',
 				left: 0,
 				top: 0,
@@ -93,11 +93,11 @@
 			zIndex: 2,
 			color: css.palette.white,
 			filter: 'drop-shadow(0 0 0.2em rgba(0,0,0,0.3))',
-			[variant('office')]: {
+			[is('office')]: {
 				width: '60%',
 				top: '-10%'
 			},
-			[variant('house')]: {
+			[is('house')]: {
 				width: '25%'
 			}
 		},
@@ -105,7 +105,7 @@
 			...css.column('sm'),
 			padding: css.spacing.sm,
 			flex: '1 1 auto',
-			[variant('office')]: {
+			[is('office')]: {
 				paddingTop: css.spacing.md
 			}
 		},
@@ -160,7 +160,7 @@
 
 	const { card, ...attributes }: Props = $props();
 	const icon = $derived(getCardIcon(card));
-	const styles = $derived(stylesFor(card.type));
+	const styles = $derived(getStyles(card.type));
 	const artwork = $derived(isFateCard(card) ? getCardImage(card.id) : undefined);
 </script>
 

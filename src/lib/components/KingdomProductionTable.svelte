@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		kingdomProductionTable: {},
 		indicator: {
 			textAlign: 'center'
@@ -10,6 +10,8 @@
 			textAlign: 'center'
 		}
 	});
+
+	const styles = getStyles();
 
 	const indicatorValues = [1, 2, 3, 4, 5] as const;
 </script>

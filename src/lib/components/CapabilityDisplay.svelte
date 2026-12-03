@@ -1,10 +1,10 @@
 <script lang="ts" module>
-	import { ConcreteCapability, type Capability } from '#lib/models/capabilities';
+	import { capabilityTypes, ConcreteCapability, type Capability } from '#lib/models/capabilities';
 	import * as css from '#lib/styles';
 
-	const variants = css.styleVariants(['regular', 'reaction']);
+	const { is } = css.traits(...capabilityTypes);
 
-	const stylesFor = css.multipleStyles({
+	const getStyles = css.declare({
 		capabilityDisplay: {
 			lineHeight: '1em'
 		},
@@ -30,11 +30,9 @@
 			fontFamily: css.fonts.heading,
 			margin: 0,
 			marginRight: 'auto',
-			fontWeight: 600,
-			[variants('regular')]: {
-				fontWeight: 900
-			},
-			[variants('reaction')]: {
+			fontWeight: 900,
+			[is('reaction')]: {
+				fontWeight: 600,
 				fontStyle: 'italic'
 			}
 		},
@@ -82,7 +80,7 @@
 	}
 
 	const { capability, editable = false, inputKey, markBox = true, ...attributes }: Props = $props();
-	const styles = $derived(stylesFor(capability.type === 'reaction' ? 'reaction' : 'regular'));
+	const styles = $derived(getStyles(capability.type === 'reaction' ? 'reaction' : 'regular'));
 	const title = $derived(getCapabilityTitle(capability));
 
 	/** Whether the owner marks the capability by hand, so its icon needs a box to be written on. */

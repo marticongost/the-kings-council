@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		crisisStep: {
 			...css.column('sm'),
 			minWidth: 0
@@ -97,6 +97,8 @@
 			color: css.text.regularColor
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

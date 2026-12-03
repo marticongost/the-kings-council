@@ -4,7 +4,7 @@
 	import * as css from '#lib/styles';
 	import InlineSvg from './InlineSvg.svelte';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		crisisTokenLabel: {},
 		icon: {
 			color: css.palette.petal
@@ -13,6 +13,8 @@
 			fontWeight: 'bold'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

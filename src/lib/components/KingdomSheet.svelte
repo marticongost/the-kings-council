@@ -15,7 +15,7 @@
 	const cellGap = '1.5mm';
 	const rowGap = '1.2mm';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		sheet: {
 			position: 'relative',
 			display: 'flex',
@@ -130,6 +130,8 @@
 			color: css.palette.gurkha
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

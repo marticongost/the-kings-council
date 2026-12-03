@@ -5,7 +5,7 @@
 	const intermediateParagraphSpacing = '1.2em';
 	const doubleParagraphSpacing = '1.5em';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		root: {
 			color: css.text.regularColor,
 			lineHeight: '1.2em',
@@ -113,6 +113,8 @@
 			margin: `${css.spacing.lg} 0`
 		}
 	});
+
+	const styles = getStyles();
 
 	/** Concatenates the plain text of inline tokens (used to derive heading ids). */
 	function inlineText(tokens: Token[]): string {

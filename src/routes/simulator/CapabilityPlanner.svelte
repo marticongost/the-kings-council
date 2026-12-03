@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		cards: {
 			...css.grid('sm'),
 			alignContent: 'flex-start',
@@ -79,6 +79,8 @@
 			color: css.text.subtleColor
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

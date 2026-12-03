@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		entries: {
 			...css.column('xs'),
 			minHeight: '2em'
@@ -66,6 +66,8 @@
 			color: css.palette.wood
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

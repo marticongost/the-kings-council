@@ -2,7 +2,7 @@
 	import * as css from '#lib/styles';
 	import logoUrl from '#lib/assets/img/logo.png?url';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		layout: {
 			...css.column(),
 			height: '100vh',
@@ -139,6 +139,8 @@
 			})
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

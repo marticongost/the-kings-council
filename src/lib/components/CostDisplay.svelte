@@ -2,13 +2,15 @@
 	import type { ResourceSet } from '#lib/models/resourcesets';
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		cost: {
 			display: 'inline-flex',
 			alignItems: 'center',
 			gap: css.spacing.sm
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

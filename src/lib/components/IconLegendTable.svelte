@@ -2,7 +2,7 @@
 	import { parse } from '#lib/models/effects';
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		iconLegendTable: {},
 		icon: {
 			textAlign: 'center',
@@ -10,6 +10,8 @@
 			whiteSpace: 'nowrap'
 		}
 	});
+
+	const styles = getStyles();
 
 	const rows: Array<{ icon: string; description: string }> = [
 		{ icon: 'visible', description: 'Carta visible als altres jugadors' },

@@ -2,7 +2,7 @@
 	import { keywords } from '#lib/models/keywords';
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		invalid: {
 			backgroundColor: css.text.negativeColor,
 			color: css.palette.white
@@ -13,6 +13,8 @@
 		},
 		keywordIcon: {}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

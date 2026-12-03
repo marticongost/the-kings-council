@@ -10,7 +10,7 @@
 	/** Left padding of a menu entry, so each level starts under its parent's label. */
 	const menuIndent = (depth: number) => `calc(${css.spacing.sm} + ${depth} * ${menuIndentStep})`;
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		navigation: {
 			display: 'flex',
 			alignItems: 'stretch',
@@ -221,6 +221,8 @@
 			}
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

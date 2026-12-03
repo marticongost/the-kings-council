@@ -15,7 +15,7 @@
 		sheetWidth
 	} from '#lib/cardsheets';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		sheet: {
 			// On screen the cards belong to the listing, so the sheet is not part of its layout.
 			display: 'contents',
@@ -57,6 +57,8 @@
 			}
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

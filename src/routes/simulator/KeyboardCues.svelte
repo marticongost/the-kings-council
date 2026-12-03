@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		panel: {
 			position: 'fixed',
 			right: css.spacing.md,
@@ -69,6 +69,8 @@
 			fontWeight: 700
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

@@ -5,7 +5,7 @@ export * as fonts from './fonts';
 export * as forms from './forms';
 export { globalStyles } from './global';
 export * as palette from './palette';
-export { multipleStyles, styles, styleVariants } from './processor';
+export { declare, traits, type EnabledTraits, type TraitState, type Traits } from './processor';
 export * as reset from './reset';
 export * as separators from './separators';
 export * as site from './site';

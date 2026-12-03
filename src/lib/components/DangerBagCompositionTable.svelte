@@ -12,7 +12,7 @@
 	const tokens = getCrisisTokens();
 	const bags = new Map(turns.map((turn) => [turn, crisisBagForTurn(turn)] as const));
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		// Fixed layout, so every turn column gets the same width.
 		dangerBagComposition: {
 			tableLayout: 'fixed'
@@ -53,6 +53,8 @@
 			color: css.palette.red
 		}
 	});
+
+	const styles = getStyles();
 
 	/** How many tokens of a kind a turn adds to the bag, or takes from it. */
 	function deltaOf(token: CrisisToken, turn: number): number {

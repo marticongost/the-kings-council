@@ -2,8 +2,9 @@ import { assertNever } from '#lib/components/utils';
 import { type ResourceSetProps, ResourceSet } from './resourcesets';
 import { getTrigger, type Trigger, type TriggerType } from './triggers';
 
-export type CapabilityType =
-	'indication' | 'action' | 'secret' | 'reaction' | 'constant' | 'crisis';
+export const capabilityTypes = ['indication', 'action', 'secret', 'reaction', 'constant'] as const;
+
+export type CapabilityType = (typeof capabilityTypes)[number];
 
 export interface CapabilityCostFields {
 	cost?: ResourceSetProps;

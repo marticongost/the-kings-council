@@ -3,11 +3,13 @@
 	import * as css from '#lib/styles';
 	import KingdomStatIcon from './KingdomStatIcon.svelte';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		kingdomStatDisplay: {},
 		icon: {},
 		amount: {}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

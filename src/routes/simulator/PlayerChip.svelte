@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		chip: {
 			...css.row('xs'),
 			minWidth: 0,
@@ -47,6 +47,8 @@
 			backgroundColor: css.palette.blush
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

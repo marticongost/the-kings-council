@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		controls: {
 			display: 'flex',
 			flexDirection: 'column',
@@ -167,6 +167,8 @@
 			})
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

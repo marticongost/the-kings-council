@@ -4,10 +4,12 @@
 	import type { ResourceType } from '#lib/models/resources';
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		resourceResponsibleTable: {},
 		responsible: {}
 	});
+
+	const styles = getStyles();
 
 	const rows: Array<{ resource: ResourceType; office: OfficeType }> = [
 		{ resource: 'gold', office: 'treasurer' },

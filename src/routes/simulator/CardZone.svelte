@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		cards: {
 			...css.grid('xs'),
 			minHeight: '1.5em'
@@ -35,6 +35,8 @@
 			color: css.palette.moonMist
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

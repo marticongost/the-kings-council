@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		inlineSvg: {
 			display: 'inline-block',
 			width: 'var(--svg-width, auto)',
@@ -13,6 +13,8 @@
 			outline: '2px solid red'
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

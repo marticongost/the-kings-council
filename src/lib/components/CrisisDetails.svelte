@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		crisis: {
 			...css.column('sm'),
 			fontSize: '0.8em',
@@ -48,6 +48,8 @@
 			marginLeft: css.spacing.sm
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">

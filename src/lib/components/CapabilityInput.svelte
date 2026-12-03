@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const styles = css.styles({
+	const getStyles = css.declare({
 		input: {
 			display: 'inline-block',
 			border: `1px dashed ${css.palette.dawn}`,
@@ -226,6 +226,8 @@
 			color: css.text.subtleColor
 		}
 	});
+
+	const styles = getStyles();
 </script>
 
 <script lang="ts">
