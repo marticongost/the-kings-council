@@ -16,6 +16,8 @@
 		"prepare": "svelte-kit sync || echo '' && husky",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"watch:svg": "node scripts/watch-svg.mjs",
@@ -50,7 +52,8 @@
 		"svgo": "^4.0.2",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.60.1",
-		"vite": "^8.0.16"
+		"vite": "^8.0.16",
+		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
 		"*.{ts,svelte,js,json,mjs,md,html}": "prettier --write"

@@ -1,0 +1,129 @@
+import { describe, expect, it } from 'vitest';
+import type { CardType } from '#lib/models/cards';
+import type { CapabilityType } from '#lib/models/capabilities';
+import { getCardIcon } from '#lib/cardattributes';
+import { svgs } from '#lib/assets/svg';
+import { cardsCatalog } from '#lib/data/catalog';
+
+/**
+ * Card types whose actions are announced as they are used: either the card is public, or it
+ * is revealed at the moment it is played. Actions are declared live, so a card that stays
+ * secret while it is played cannot carry one.
+ */
+const announcedWhenPlayed: ReadonlySet<CardType> = new Set(['common', 'tactic', 'law', 'event']);
+
+function declaresActionsInPrivate(type: CardType, hidden: boolean): boolean {
+	return hidden && !announcedWhenPlayed.has(type);
+}
+
+/** Capability types a hidden asset may hold: those the game director resolves, or passive ones. */
+const hiddenAssetCapabilityTypes: ReadonlySet<CapabilityType> = new Set([
+	'secret',
+	'reaction',
+	'constant'
+]);
+
+const cards = cardsCatalog.all();
+
+/** Card data files, whose names become the ids of the cards they define. */
+const cardDataFiles = Object.keys(import.meta.glob('/src/lib/data/**/*.ts')).filter(
+	(path) => !path.endsWith('/catalog.ts') && !path.endsWith('/reusable-definitions.ts')
+);
+
+function cardIdOf(path: string): string {
+	return path.slice(path.lastIndexOf('/') + 1, -'.ts'.length);
+}
+
+function describeCapability(cardId: string, index: number, type: CapabilityType): string {
+	return `${cardId} (capability #${index + 1}, ${type})`;
+}
+
+describe('cards catalogue', () => {
+	it('has an icon for every card', () => {
+		const missing = cards.flatMap((card) => (svgs.has(getCardIcon(card)) ? [] : [card.id]));
+		expect(
+			missing,
+			'The icon of a card is named after it, so renaming a card requires renaming its icon'
+		).toEqual([]);
+	});
+
+	it('has no duplicate ids', () => {
+		const counts = new Map<string, number>();
+		for (const path of cardDataFiles) {
+			const id = cardIdOf(path);
+			counts.set(id, (counts.get(id) ?? 0) + 1);
+		}
+
+		const duplicates = [...counts].filter(([, count]) => count > 1).map(([id]) => id);
+		expect(
+			duplicates,
+			'The id of a card is its file name, so two cards named alike silently overwrite each other'
+		).toEqual([]);
+	});
+});
+
+describe('hidden assets', () => {
+	const hiddenAssets = cards.filter((card) => card.type === 'asset' && card.hidden);
+
+	it('do not declare actions', () => {
+		const offenders = hiddenAssets.flatMap((card) =>
+			card.capabilities.flatMap((capability, index) =>
+				capability.type === 'action' ? [describeCapability(card.id, index, capability.type)] : []
+			)
+		);
+
+		expect(
+			offenders,
+			'Actions are announced by their player, so a hidden asset cannot hold one. Use a secret instead.'
+		).toEqual([]);
+	});
+
+	it('only hold secrets, reactions and constants', () => {
+		const offenders = hiddenAssets.flatMap((card) =>
+			card.capabilities.flatMap((capability, index) =>
+				hiddenAssetCapabilityTypes.has(capability.type)
+					? []
+					: [describeCapability(card.id, index, capability.type)]
+			)
+		);
+
+		expect(
+			offenders,
+			'Hidden assets stay secret while they are used, so they only carry capabilities that the game director resolves.'
+		).toEqual([]);
+	});
+});
+
+describe('actions', () => {
+	it('are only declared from cards the table can see', () => {
+		const offenders = cards.flatMap((card) =>
+			declaresActionsInPrivate(card.type, card.hidden)
+				? card.capabilities.flatMap((capability, index) =>
+						capability.type === 'action'
+							? [describeCapability(card.id, index, capability.type)]
+							: []
+					)
+				: []
+		);
+
+		expect(
+			offenders,
+			'An action on a card that stays secret cannot be announced to the table. Move it to a secret.'
+		).toEqual([]);
+	});
+
+	it('never resolve a plot, which is always declared as a secret', () => {
+		const offenders = cards.flatMap((card) =>
+			card.capabilities.flatMap((capability, index) =>
+				capability.type === 'action' && capability.effects.includes('{plot}')
+					? [describeCapability(card.id, index, capability.type)]
+					: []
+			)
+		);
+
+		expect(
+			offenders,
+			'Plots are resolved in secret, so the capability that resolves one must be a secret.'
+		).toEqual([]);
+	});
+});
