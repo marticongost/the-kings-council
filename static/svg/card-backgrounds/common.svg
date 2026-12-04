@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="63mm"
+   height="88mm"
+   viewBox="0 0 63.000006 87.999876"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="common.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3">
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#7a939d;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#495b62;stop-opacity:1;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="radialGradient2"
+       cx="31.500004"
+       cy="14.359456"
+       fx="31.500004"
+       fy="14.359456"
+       r="29.663969"
+       gradientTransform="matrix(1.0584604,-0.66362661,0.49085736,0.7828997,-8.889947,24.021683)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.35355339"
+     inkscape:cx="-627.91082"
+     inkscape:cy="588.31284"
+     inkscape:window-width="3072"
+     inkscape:window-height="1227"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3"
+     inkscape:document-units="mm" />
+  <path
+     id="rect1"
+     style="fill:#39484d;fill-opacity:1;stroke-width:0.264583"
+     d="M 0 -6.6639056e-05 L 0 19.262843 L 21.071585 19.262843 A 11.310939 11.310939 0 0 0 31.49989 26.193687 A 11.310939 11.310939 0 0 0 41.928195 19.262843 L 62.99978 19.262843 L 62.99978 -6.6639056e-05 L 0 -6.6639056e-05 z " />
+  <path
+     id="path28"
+     style="fill:#6b838c;fill-opacity:1;stroke-width:0.258399"
+     d="M 1.4552085 1.5874336 L 1.4552085 17.939926 L 21.922179 17.939926 A 10.054168 10.054168 0 0 0 31.49989 24.936916 A 10.054168 10.054168 0 0 0 41.078118 17.939926 L 61.544571 17.939926 L 61.544571 1.5874336 L 1.4552085 1.5874336 z " />
+  <path
+     id="path29"
+     style="fill:url(#radialGradient2);fill-opacity:1;stroke-width:0.255539"
+     d="M 1.8360639 1.5869168 L 1.8360639 17.613847 L 22.098912 17.613847 A 9.7895851 9.7895851 0 0 0 31.49989 24.672332 A 9.7895851 9.7895851 0 0 0 40.900868 17.613847 L 61.163716 17.613847 L 61.163716 1.5869168 L 1.8360639 1.5869168 z " />
+</svg>

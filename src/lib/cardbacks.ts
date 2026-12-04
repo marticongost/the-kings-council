@@ -9,6 +9,8 @@ import { tall, tarot, type CardSize } from '#lib/styles/cards';
 export const cardBackTypes = [
 	'asset',
 	'collective-goal',
+	'common-actions',
+	'common-indications',
 	'fate',
 	'house',
 	'law',
@@ -23,6 +25,8 @@ export type CardBackType = (typeof cardBackTypes)[number];
 export const cardBackTypeTitles: Record<CardBackType, string> = {
 	asset: 'Actiu',
 	'collective-goal': 'Objectiu col·lectiu',
+	'common-actions': 'Accions comunes',
+	'common-indications': 'Indicacions',
 	fate: 'Destí',
 	house: 'Casa',
 	law: 'Llei',

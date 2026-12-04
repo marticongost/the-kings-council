@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="63mm"
+   height="88mm"
+   viewBox="0 0 63.000006 87.999876"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="common-indications.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <style
+     id="grenze-font">
+    @font-face {
+      font-family: 'Grenze';
+      src: url('/fonts/grenze.woff2') format('woff2');
+      font-weight: 100 900;
+    }
+
+    /* Inkscape encodes the weight via `font-variation-settings`, which is ignored when the file
+       is loaded as an external image, so the text falls back to 400. Pin the intended 800. */
+    text,
+    tspan {
+      font-weight: 800 !important;
+      font-variation-settings: normal !important;
+    }
+  </style>
+  <defs
+     id="defs3">
+    <filter
+       style="color-interpolation-filters:sRGB;"
+       inkscape:label="Drop Shadow"
+       id="filter2"
+       x="-0.032258509"
+       y="-0.032259252"
+       width="1.064517"
+       height="1.1182839">
+      <feFlood
+         result="flood"
+         in="SourceGraphic"
+         flood-opacity="0.498039"
+         flood-color="rgb(0,0,0)"
+         id="feFlood1" />
+      <feGaussianBlur
+         result="blur"
+         in="SourceGraphic"
+         stdDeviation="0.500000"
+         id="feGaussianBlur1" />
+      <feOffset
+         result="offset"
+         in="blur"
+         dx="0.000000"
+         dy="2.000000"
+         id="feOffset1" />
+      <feComposite
+         result="comp1"
+         operator="in"
+         in="flood"
+         in2="offset"
+         id="feComposite1" />
+      <feComposite
+         result="comp2"
+         operator="over"
+         in="SourceGraphic"
+         in2="comp1"
+         id="feComposite2" />
+    </filter>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient2"
+       id="radialGradient4"
+       cx="31.500004"
+       cy="43.999939"
+       fx="31.500004"
+       fy="43.999939"
+       r="31.500004"
+       gradientTransform="matrix(1,0,0,1.3968254,-1.0990388e-7,-17.460293)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       id="linearGradient2"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#608189;stop-opacity:1;"
+         offset="0"
+         id="stop3" />
+      <stop
+         style="stop-color:#39484d;stop-opacity:1;"
+         offset="1"
+         id="stop4" />
+    </linearGradient>
+    <filter
+       style="color-interpolation-filters:sRGB;"
+       inkscape:label="Drop Shadow"
+       id="filter4"
+       x="-0.037513992"
+       y="-0.033250568"
+       width="1.075028"
+       height="1.1219187">
+      <feFlood
+         result="flood"
+         in="SourceGraphic"
+         flood-opacity="0.498039"
+         flood-color="rgb(0,0,0)"
+         id="feFlood2" />
+      <feGaussianBlur
+         result="blur"
+         in="SourceGraphic"
+         stdDeviation="0.500000"
+         id="feGaussianBlur2" />
+      <feOffset
+         result="offset"
+         in="blur"
+         dx="0.000000"
+         dy="2.000000"
+         id="feOffset2" />
+      <feComposite
+         result="comp1"
+         operator="in"
+         in="flood"
+         in2="offset"
+         id="feComposite3" />
+      <feComposite
+         result="comp2"
+         operator="over"
+         in="SourceGraphic"
+         in2="comp1"
+         id="feComposite4" />
+    </filter>
+    <filter
+       style="color-interpolation-filters:sRGB;"
+       inkscape:label="Drop Shadow"
+       id="filter6"
+       x="-0.033728966"
+       y="-0.032462519"
+       width="1.0674579"
+       height="1.1190292">
+      <feFlood
+         result="flood"
+         in="SourceGraphic"
+         flood-opacity="0.498039"
+         flood-color="rgb(0,0,0)"
+         id="feFlood4" />
+      <feGaussianBlur
+         result="blur"
+         in="SourceGraphic"
+         stdDeviation="0.500000"
+         id="feGaussianBlur4" />
+      <feOffset
+         result="offset"
+         in="blur"
+         dx="0.000000"
+         dy="2.000000"
+         id="feOffset4" />
+      <feComposite
+         result="comp1"
+         operator="in"
+         in="flood"
+         in2="offset"
+         id="feComposite5" />
+      <feComposite
+         result="comp2"
+         operator="over"
+         in="SourceGraphic"
+         in2="comp1"
+         id="feComposite6" />
+    </filter>
+  </defs>
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="1"
+     inkscape:cx="-202"
+     inkscape:cy="158"
+     inkscape:window-width="3072"
+     inkscape:window-height="1227"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3"
+     inkscape:document-units="mm" />
+  <path
+     id="rect1"
+     style="fill:url(#radialGradient4);fill-opacity:1;stroke-width:0.52924"
+     d="M -1.0990388e-7,-6.6681486e-5 V 87.999944 H 63.000008 V -6.6681486e-5 Z"
+     sodipodi:nodetypes="ccccc" />
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-stretch:normal;font-size:6.95609px;font-family:Grenze;-inkscape-font-specification:'Grenze, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#91acb2;fill-opacity:1;stroke-width:0.772707"
+     x="15.542716"
+     y="64.632698"
+     id="text1"><tspan
+       sodipodi:role="line"
+       id="tspan1"
+       style="font-style:normal;font-variant:normal;font-stretch:normal;font-size:6.95609px;font-family:Grenze;-inkscape-font-specification:'Grenze, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#91acb2;fill-opacity:1;stroke-width:0.772707"
+       x="15.542716"
+       y="64.632698">Indicacions</tspan></text>
+  <path
+     id="path1-3"
+     d="m 43.451979,13.963728 c -0.07606,0.0029 -0.144884,0.03657 -0.192788,0.09645 -3.503765,4.167658 -7.178743,8.280224 -10.942371,12.221963 0.910176,0.44483 1.929808,1.04018 2.942615,1.875061 3.832244,-3.811805 7.64405,-7.616667 11.441988,-11.414239 v -1.03e-4 c 0.02738,-0.04106 0.06843,-0.08211 0.109491,-0.109492 0.246358,-0.2532 0.485855,-0.492752 0.739076,-0.745972 0.08211,-0.08895 0.08897,-0.177925 0.08211,-0.232672 0,-0.0479 -0.02054,-0.130016 -0.109491,-0.198455 -0.636444,-0.444832 -1.334405,-0.800684 -2.059831,-1.053867 -0.64327,-0.218985 -1.300208,-0.369538 -1.977712,-0.437971 -0.01116,-8.28e-4 -0.02217,-0.0011 -0.03303,-6.22e-4 z m 3.798243,4.079083 c -3.647494,3.661071 -7.315535,7.329107 -11.010912,10.990543 0.307947,0.294262 0.615878,0.629548 0.910158,0.978537 0.554326,0.663818 1.053866,1.382345 1.478151,2.135106 3.360038,-3.079481 6.898054,-6.138508 10.545622,-9.080941 0.06843,-0.05475 0.10265,-0.130016 0.109492,-0.212143 0.03422,-0.752761 -0.07527,-1.505541 -0.314794,-2.210383 v -2.59e-4 c -0.410596,-1.19073 -1.094943,-2.046122 -1.717666,-2.600447 z m -16.622146,8.944452 c -0.08211,0 -0.150552,0.03422 -0.212142,0.09581 l -1.888749,1.984555 c -0.08895,0.08895 -0.08895,0.198456 -0.08211,0.253201 0.01374,0.05475 0.0479,0.150552 0.164238,0.205299 0.875942,0.383224 2.217227,1.142777 3.626945,2.566182 l 0.04106,0.04106 c 0.978572,0.99912 1.984555,2.306244 2.88787,4.044331 0.05474,0.109492 0.150553,0.14371 0.198456,0.150553 0.05475,0.0069 0.150551,0.01374 0.246357,-0.07527 l 1.081241,-0.985434 0.06159,-0.06159 c 0.02052,-0.02054 0.0479,-0.03422 0.06843,-0.05475 l 1.122302,-1.026494 c 0.06159,-0.06159 0.09581,-0.136872 0.09581,-0.218985 0,-0.04106 -0.0069,-0.07527 -0.02738,-0.109491 -0.04106,-0.08211 -0.08211,-0.157396 -0.123174,-0.239515 l -1.05e-4,1.13e-4 c -0.472212,-0.971769 -1.060717,-1.875066 -1.745047,-2.689436 -0.424284,-0.499578 -0.862254,-0.951199 -1.313912,-1.354971 -1.341284,-1.183908 -2.723615,-1.929791 -3.825293,-2.38831 -0.02738,-0.01374 -0.0616,-0.02052 -0.08897,-0.04106 -0.06843,-0.02052 -0.123174,-0.0479 -0.191613,-0.07527 -0.03422,-0.01374 -0.06843,-0.02054 -0.09581,-0.02054 z m -2.634828,3.695751 -0.273732,0.280575 c -3.531139,3.503766 -7.199487,6.939298 -10.935742,10.244517 0.95806,0 1.799767,0.239552 2.504644,0.554361 0.472207,0.205299 0.875925,0.451658 1.211264,0.68433 l 1.14e-4,-2.08e-4 c 0.102651,0.07527 0.253202,0.05475 0.349008,-0.04106 3.31901,-3.264317 6.652057,-6.556089 9.970781,-9.84744 -1.081241,-0.985434 -2.06671,-1.532915 -2.744215,-1.827159 -0.02738,-0.01374 -0.05475,-0.02738 -0.08211,-0.0479 z m 3.763758,2.812167 c -3.332666,3.298468 -6.658585,6.58305 -9.977307,9.847392 -0.547464,0.540601 -1.396051,0.622721 -2.018772,0.191611 -0.171082,-0.116333 -0.362676,-0.239514 -0.58168,-0.35585 l -1.019704,1.012806 c 0.410597,0.10265 0.786961,0.280576 1.067554,0.465345 0.232672,0.143709 0.609089,0.444815 0.978591,0.828039 0.09581,0.09581 0.184769,0.191611 0.260044,0.273731 0.937551,1.012807 1.546584,2.094048 1.792943,3.175289 0.01374,0.06159 0.02738,0.116333 0.03422,0.177926 0.294262,-0.355852 0.622704,-0.739044 0.964906,-1.142781 2.662058,-3.141051 5.693619,-6.412292 9.033146,-9.737949 0.01374,-0.01374 0.02738,-0.02738 0.0479,-0.04106 0.506402,-0.526953 1.040181,-1.047042 1.573957,-1.573957 h -2.07e-4 c -0.691144,-1.28654 -1.430239,-2.306209 -2.155591,-3.120543 z m 4.776992,3.709599 -0.03422,0.02738 c -0.307948,0.273731 -0.684329,0.424283 -1.081241,0.424283 v -5.37e-4 c -0.09581,0 -0.191612,-0.01374 -0.280575,-0.02738 -0.09581,-0.02052 -0.198456,-0.04791 -0.287417,-0.08211 -0.479031,0.465344 -0.958061,0.937549 -1.423406,1.396031 v 8.034186 l 0.164239,-0.246359 c 0.09581,-0.143709 0.260045,-0.246359 0.437971,-0.273732 0.177926,-0.03422 0.355833,0.01374 0.499561,0.116333 l 0.437971,0.321635 0.403755,-0.780136 c 0.08211,-0.150553 0.22581,-0.273732 0.390066,-0.321635 0.171083,-0.05474 0.355869,-0.03422 0.513248,0.05475 l 0.260045,0.143709 z m -19.758992,5.329268 c -0.12296,-4.14e-4 -0.247856,0.0043 -0.374457,0.01454 -0.355851,0.03422 -1.088065,0.136871 -1.724509,0.506403 -0.253202,0.136872 -0.479031,0.321634 -0.670642,0.56115 -0.01374,0.01374 -0.02738,0.03422 -0.02738,0.0479 -0.56115,0.745937 -0.157361,1.676625 0.472241,2.901555 0.677468,1.3276 1.553374,2.087224 2.018717,2.49096 1.163361,1.012806 2.210401,1.423404 2.607349,1.560272 0.567974,0.184769 1.238654,0.410598 1.68345,0.266887 0.506403,-0.171081 0.287418,-1.300243 0.212141,-1.635547 -0.09581,-0.410598 -0.253201,-0.814314 -0.47903,-1.211262 h -3.5e-5 l -0.903315,0.786979 c -0.622722,0.533776 -1.546586,0.506403 -2.148795,-0.05475 -0.376362,-0.342165 -0.622703,-0.643287 -0.855412,-0.923846 l -0.08895,-0.09581 c -0.602208,-0.725388 -1.252302,-1.765569 -0.944373,-2.655197 0.04791,-0.123175 0.116333,-0.273697 0.239515,-0.403702 0.0069,-0.01374 0.01374,-0.02738 0.03422,-0.04106 0.02738,-0.04106 0.06844,-0.08211 0.10265,-0.109492 l 1.895592,-1.875062 c -0.328478,-0.08211 -0.680052,-0.129601 -1.048949,-0.130875 z m 0.549655,2.861941 c -0.08211,0 -0.157396,0.0069 -0.232672,0.02052 -0.150551,0.02738 -0.239514,0.06843 -0.273732,0.09581 -0.01374,0.0069 -0.02052,0.02052 -0.02052,0.02052 -0.04106,0.08211 0.05475,0.581715 0.711703,1.361814 l 0.08897,0.10265 c 0.225829,0.273732 0.424284,0.513228 0.739076,0.80751 0.109491,0.09581 0.273766,0.109491 0.39012,0.01374 l 1.012808,-0.869099 c -0.08897,-0.10265 -0.177925,-0.205299 -0.273732,-0.307947 -0.07527,-0.08895 -0.136872,-0.157396 -0.212142,-0.239515 -0.314792,-0.321636 -0.622757,-0.554325 -0.745973,-0.643271 -0.362693,-0.225828 -0.814315,-0.362694 -1.183889,-0.362694 z"
+     style="stroke-width:0.0364976;fill:#748991;fill-opacity:1;filter:url(#filter6)" />
+</svg>
