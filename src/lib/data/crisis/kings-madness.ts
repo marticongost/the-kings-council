@@ -9,7 +9,7 @@ export default {
 	},
 	highestContributionReward: '{prestige 1}, inicia una {succession-struggle}',
 	penalty:
-		'Els {kingdom-stats} intercanvien el seu valor amb el següent indicador. Els subdits passen les seves {tactics} i {offices} al següent subdit (en sentit horari).',
+		'Els {kingdom-stats} intercanvien el seu valor amb el següent indicador. Els subdits passen les seves {tactics} i {offices} al següent {kingdom-member}.',
 	capabilities: [
 		{
 			type: 'reaction',
