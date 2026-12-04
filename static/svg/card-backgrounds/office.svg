@@ -71,9 +71,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="1.7605214"
-     inkscape:cx="-63.901524"
-     inkscape:cy="89.178126"
+     inkscape:zoom="19.918026"
+     inkscape:cx="15.664203"
+     inkscape:cy="41.570385"
      inkscape:window-width="3072"
      inkscape:window-height="1227"
      inkscape:window-x="0"
@@ -82,18 +82,20 @@
      inkscape:current-layer="svg3"
      inkscape:document-units="mm" />
   <path
-     d="M 0,-6.6639056e-5 H 12.600002 V 9.4089345 L 6.2999243,12.599935 0,9.4089919 Z"
-     style="fill:#484b58;stroke-width:0.0398661;fill-opacity:1"
+     d="M 0,-6.6639056e-5 H 12.600002 V 9.4089345 L 6.2999243,11.541602 0,9.4089919 Z"
+     style="fill:#484b58;fill-opacity:1;stroke-width:0.0398661"
      id="path1"
      sodipodi:nodetypes="cccccc" />
   <path
-     d="M 0.69299627,0.69295939 H 11.907006 V 9.0670734 L 6.2999243,11.906761 0.69299627,9.0670734 Z"
+     d="M 0.69299627,0.69295939 H 11.907006 V 9.0670734 L 6.2999243,10.848428 0.69299627,9.0670734 Z"
      style="fill:#636779;fill-opacity:1;stroke-width:0.035481"
-     id="path2" />
+     id="path2"
+     sodipodi:nodetypes="cccccc" />
   <path
-     d="M 1.0312226,0.69295939 H 11.568626 V 8.9000416 L 6.3000775,11.568844 1.0313758,8.9001898 Z"
-     style="fill:url(#radialGradient4);stroke-width:0.0333405;fill-opacity:1"
-     id="path3" />
+     d="M 1.0312226,0.69295939 H 11.568626 V 8.9000416 L 6.3000775,10.510511 1.0313758,8.9001898 Z"
+     style="fill:url(#radialGradient4);fill-opacity:1;stroke-width:0.0333405"
+     id="path3"
+     sodipodi:nodetypes="cccccc" />
   <rect
      style="fill:url(#radialGradient2);fill-opacity:1;stroke-width:0.636363"
      id="rect3"
