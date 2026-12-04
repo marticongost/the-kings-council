@@ -15,13 +15,19 @@
 			borderRadius: '0.25em',
 			boxShadow: 'inset 0 0 0.5em var(--tint)',
 			[is('test')]: {
-				'--tint': css.palette.sand
+				'--tint': css.palette.sand,
+				'--heading-color': css.palette.twine,
+				'--highlight-color': css.palette.twine
 			},
 			[is('reward')]: {
-				'--tint': css.palette.paleGreen
+				'--tint': css.palette.paleGreen,
+				'--heading-color': css.palette.green,
+				'--highlight-color': css.palette.green
 			},
 			[is('penalty')]: {
-				'--tint': css.palette.paleRose
+				'--tint': css.palette.paleRose,
+				'--heading-color': css.palette.buccaneer,
+				'--highlight-color': css.palette.buccaneer
 			}
 		},
 		header: {

@@ -5,6 +5,9 @@
 		crisis: {
 			...css.column('sm')
 		},
+		heading: {
+			color: css.text.headingColor
+		},
 		greaterEqual: {
 			...css.hpadding('sm')
 		},
@@ -35,7 +38,7 @@
 
 <div {...standardAttributes(attributes, styles.crisis)}>
 	<CardPanel type="test">
-		<strong>Prova:</strong>
+		<strong class={styles.heading}>Prova:</strong>
 		<EffectsText effects={crisis.test} />
 		<span class={styles.greaterEqual}>≥</span>
 		<CapabilityInput format="number" />
@@ -51,11 +54,11 @@
 		{/if}
 	</CardPanel>
 	<CardPanel type="reward">
-		<strong>Recompensa:</strong>
+		<strong class={styles.heading}>Recompensa:</strong>
 		<EffectsText effects={crisis.highestContributionReward} />
 	</CardPanel>
 	<CardPanel type="penalty">
-		<strong>Penalització:</strong>
+		<strong class={styles.heading}>Penalització:</strong>
 		<EffectsText effects={crisis.penalty} />
 	</CardPanel>
 </div>
