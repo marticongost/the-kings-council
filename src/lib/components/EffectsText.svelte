@@ -2,7 +2,7 @@
 	import * as css from '#lib/styles';
 
 	const getStyles = css.declare({
-		effectsText: {}
+		effectsText: { display: 'inline' }
 	});
 
 	const styles = getStyles();

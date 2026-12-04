@@ -5,25 +5,10 @@
 	const { is } = css.traits(...capabilityTypes);
 
 	const getStyles = css.declare({
-		capabilityDisplay: {
-			lineHeight: '1em',
-			...css.column(),
-			border: `2px solid ${css.palette.moonMist}`,
-			borderRadius: '0.25em',
-			boxShadow: `inset 0 0 0.5em ${css.palette.haze}`
-		},
 		icon: {
 			flexShrink: 0,
 			height: '1em',
 			width: 'auto'
-		},
-		header: {
-			...css.row('xs'),
-			'--svg-color': css.palette.dawn,
-			color: css.palette.wood,
-			padding: css.spacing.xs,
-			borderTopLeftRadius: '0.25em',
-			borderTopRightRadius: '0.25em'
 		},
 		title: {
 			fontSize: '0.8em',
@@ -54,11 +39,6 @@
 				'--size': '1em'
 			}
 		},
-		body: {
-			padding: css.spacing.sm,
-			paddingTop: css.spacing.xs,
-			fontSize: '0.75em'
-		},
 		restrictions: {
 			display: 'block',
 			fontStyle: 'italic',
@@ -69,9 +49,10 @@
 </script>
 
 <script lang="ts">
-	import { standardAttributes, type StandardAttributeProps } from './utils';
+	import type { StandardAttributeProps } from './utils';
 	import EffectsText from './EffectsText.svelte';
 	import InlineSvg from './InlineSvg.svelte';
+	import CardPanel from './CardPanel.svelte';
 	import CostDisplay from './CostDisplay.svelte';
 	import { getCapabilityIcon, getCapabilityTitle } from '#lib/cardattributes';
 
@@ -99,8 +80,8 @@
 	}
 </script>
 
-<div {...standardAttributes(attributes, styles.capabilityDisplay)}>
-	<div class={styles.header}>
+<CardPanel {...attributes}>
+	{#snippet header()}
 		<InlineSvg class={styles.icon} src={getCapabilityIcon(capability)} />
 		<div class={styles.title}>
 			{title}
@@ -111,17 +92,16 @@
 		{#if markBox && isMarked(capability)}
 			<span class={styles.markBox} aria-hidden="true"></span>
 		{/if}
-	</div>
-	<div class={styles.body}>
-		{#if capability instanceof ConcreteCapability && capability.restrictions}
-			<div class={styles.restrictions}>
-				<EffectsText
-					effects={capability.restrictions}
-					{editable}
-					inputKey={inputKeyFor('restrictions')}
-				/>
-			</div>
-		{/if}
-		<EffectsText effects={capability.effects} {editable} inputKey={inputKeyFor('effects')} />
-	</div>
-</div>
+	{/snippet}
+
+	{#if capability instanceof ConcreteCapability && capability.restrictions}
+		<div class={styles.restrictions}>
+			<EffectsText
+				effects={capability.restrictions}
+				{editable}
+				inputKey={inputKeyFor('restrictions')}
+			/>
+		</div>
+	{/if}
+	<EffectsText effects={capability.effects} {editable} inputKey={inputKeyFor('effects')} />
+</CardPanel>
