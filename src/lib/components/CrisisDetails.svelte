@@ -3,7 +3,7 @@
 
 	const getStyles = css.declare({
 		crisis: {
-			...css.column('sm')
+			...css.column('0.3em')
 		},
 		heading: {
 			color: css.text.headingColor

@@ -4,7 +4,7 @@
 	const panelTypes = ['standard', 'test', 'reward', 'penalty'] as const;
 	export type PanelType = (typeof panelTypes)[number];
 
-	const { is } = css.traits(...panelTypes);
+	const { is } = css.traits(...panelTypes, 'withHeader');
 
 	const getStyles = css.declare({
 		panel: {
@@ -40,8 +40,10 @@
 		},
 		body: {
 			padding: css.spacing.sm,
-			paddingTop: css.spacing.xs,
-			fontSize: '0.75em'
+			fontSize: '0.75em',
+			[is('withHeader')]: {
+				paddingTop: 0
+			}
 		}
 	});
 </script>
@@ -60,7 +62,7 @@
 	}
 
 	const { header, type = 'standard', children, ...attributes }: Props = $props();
-	const styles = $derived(getStyles({ [type]: true }));
+	const styles = $derived(getStyles({ [type]: true, withHeader: !!header }));
 </script>
 
 <div {...standardAttributes(attributes, styles.panel)}>

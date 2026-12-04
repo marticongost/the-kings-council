@@ -102,7 +102,7 @@
 			}
 		},
 		body: {
-			...css.column('sm'),
+			...css.column('0.3em'),
 			padding: css.spacing.sm,
 			flex: '1 1 auto',
 			[is('office')]: {
