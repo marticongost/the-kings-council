@@ -8,7 +8,7 @@ export default {
 		{
 			title: 'Que sembli un accident...',
 			type: 'secret',
-			cost: { gold: 5 },
+			cost: { gold: 3 },
 			effects:
 				"Resoldre un {plot} {input intrigue} contra {input player}. En cas d'èxit, {execute} el jugador designat."
 		}
