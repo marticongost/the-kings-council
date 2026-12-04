@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
-	const panelTypes = ['standard', 'test', 'reward', 'penalty'] as const;
+	const panelTypes = ['standard', 'secret', 'test', 'reward', 'penalty'] as const;
 	export type PanelType = (typeof panelTypes)[number];
 
 	const { is } = css.traits(...panelTypes, 'withHeader');
@@ -14,6 +14,9 @@
 			border: '2px solid var(--tint)',
 			borderRadius: '0.25em',
 			boxShadow: 'inset 0 0 0.5em var(--tint)',
+			[is('secret')]: {
+				'--tint': css.palette.dawn
+			},
 			[is('test')]: {
 				'--tint': css.palette.sand,
 				'--heading-color': css.palette.twine,

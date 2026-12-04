@@ -5,6 +5,9 @@
 	const { is } = css.traits(...capabilityTypes);
 
 	const getStyles = css.declare({
+		capabilityDisplay: {
+			color: css.text.regularColor
+		},
 		icon: {
 			flexShrink: 0,
 			height: '1em',
@@ -13,6 +16,7 @@
 		title: {
 			fontSize: '0.8em',
 			fontFamily: css.fonts.heading,
+			color: css.text.headingColor,
 			margin: 0,
 			marginRight: 'auto',
 			fontWeight: 900,
@@ -49,7 +53,7 @@
 </script>
 
 <script lang="ts">
-	import type { StandardAttributeProps } from './utils';
+	import { standardAttributes, type StandardAttributeProps } from './utils';
 	import EffectsText from './EffectsText.svelte';
 	import InlineSvg from './InlineSvg.svelte';
 	import CardPanel from './CardPanel.svelte';
@@ -80,7 +84,10 @@
 	}
 </script>
 
-<CardPanel {...attributes}>
+<CardPanel
+	{...standardAttributes(attributes, styles.capabilityDisplay)}
+	type={capability.type === 'secret' ? 'secret' : 'standard'}
+>
 	{#snippet header()}
 		<InlineSvg class={styles.icon} src={getCapabilityIcon(capability)} />
 		<div class={styles.title}>
