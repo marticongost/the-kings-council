@@ -11,9 +11,10 @@
 			lineHeight: '1em',
 			...css.column(),
 			'--tint': css.palette.haze,
-			border: '2px solid var(--tint)',
+			border: '2px solid color-mix(in oklab, var(--tint), black 10%)',
 			borderRadius: '0.25em',
 			boxShadow: 'inset 0 0 0.5em var(--tint)',
+			backgroundColor: 'color-mix(in oklab, var(--tint), white 90%)',
 			[is('hidden')]: {
 				'--tint': css.palette.dawn
 			},

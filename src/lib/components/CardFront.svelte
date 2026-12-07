@@ -45,6 +45,7 @@
 			color: css.text.regularColor,
 			backgroundSize: '100% auto',
 			backgroundRepeat: 'no-repeat',
+			overflow: 'hidden',
 			...cardSize.emDimensions(),
 			...fateCard
 		},
@@ -113,7 +114,8 @@
 			...css.row('sm'),
 			...css.hpadding('sm'),
 			height: footerHeight,
-			backgroundColor: css.palette.carrara
+			backgroundColor: css.palette.carrara,
+			boxShadow: `-1em 0 1em ${css.palette.wood}40`
 		},
 		discardBonus: {
 			opacity: 0.7,
