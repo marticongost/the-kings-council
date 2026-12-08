@@ -64,6 +64,7 @@ export const inputFormats = [
 	'player',
 	'players',
 	'kingdom',
+	'kingdom-stat',
 	'kingdom-member',
 	'kingdom-members',
 	...resourceTypes

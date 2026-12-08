@@ -24,6 +24,36 @@
 			borderRadius: '0.8em',
 			height: '1em'
 		},
+		// A `kingdom-stat` input is a row of checks, one per kingdom stat, like a sequence of
+		// `{input check}{stability} …` marks.
+		kingdomStatInput: {
+			display: 'inline-flex',
+			alignItems: 'center',
+			gap: css.spacing.sm,
+			height: 'auto',
+			padding: 0,
+			border: 'none',
+			verticalAlign: 'middle'
+		},
+		kingdomStatGroup: {
+			display: 'inline-flex',
+			gap: css.spacing.xs,
+			alignItems: 'center'
+		},
+		kingdomStatCheck: {
+			boxSizing: 'border-box',
+			display: 'inline-flex',
+			alignItems: 'center',
+			justifyContent: 'center',
+			flex: 'none',
+			width: '1em',
+			height: '1em',
+			borderRadius: '0.8em',
+			border: `1px dashed ${css.palette.dawn}`
+		},
+		kingdomStatCheckTicked: {
+			backgroundColor: css.palette.dawn
+		},
 		tallyInput: {
 			display: 'inline-flex',
 			alignItems: 'center',
@@ -234,8 +264,10 @@
 	import { cx } from '@emotion/css';
 	import { tick } from 'svelte';
 	import { defaultTallyCount, type InputChunk } from '#lib/models/effects';
+	import { kingdomStatTypes } from '#lib/models/kingdomstats';
 	import { isResourceType } from '#lib/models/resources';
 	import InlineSvg from './InlineSvg.svelte';
+	import KingdomStatIcon from './KingdomStatIcon.svelte';
 	import ResourceDisplay from './ResourceDisplay.svelte';
 	import { useCapabilityInputs, useCapabilityInputValues } from './capabilityinputs';
 
@@ -273,6 +305,7 @@
 			format === 'kingdom-members'
 	);
 	const isKingdom = $derived(format === 'kingdom');
+	const isKingdomStat = $derived(format === 'kingdom-stat');
 	const choices = $derived(
 		isPlayer ? (values?.players ?? []) : isKingdom ? (values?.kingdoms ?? []) : []
 	);
@@ -281,9 +314,15 @@
 	const selectedLabels = $derived(
 		selected.map((id) => choices.find((choice) => choice.value === id)?.label ?? id).join(', ')
 	);
+	/** The kingdom stats marked in a `kingdom-stat` input, stored comma-separated. */
+	const selectedStats = $derived(value ? value.split(',') : []);
 	/** The value presented in the mark: names instead of ids, and nothing for check marks. */
 	const presentedValue = $derived(
-		format === 'check' || format === 'tally' ? '' : isPlayer || isKingdom ? selectedLabels : value
+		format === 'check' || format === 'tally' || isKingdomStat
+			? ''
+			: isPlayer || isKingdom
+				? selectedLabels
+				: value
 	);
 	const presentedChecked = $derived(format === 'check' && value !== '');
 
@@ -319,6 +358,14 @@
 		setValue(next.join(','));
 	}
 
+	/** Marks or unmarks one of the stats of a `kingdom-stat` input, keeping their order. */
+	function toggleStat(stat: (typeof kingdomStatTypes)[number], checked: boolean) {
+		const next = kingdomStatTypes.filter((candidate) =>
+			candidate === stat ? checked : selectedStats.includes(candidate)
+		);
+		setValue(next.join(','));
+	}
+
 	// The popup closes when the pointer goes elsewhere, and Escape closes it without
 	// closing the plan modal, which listens for Escape on the window.
 	$effect(() => {
@@ -350,7 +397,8 @@
 </script>
 
 <span
-	class={cx(styles.input, {
+	class={cx({
+		[styles.input]: !isKingdomStat,
 		[styles.editableInput]: editable,
 		[styles.numericInput]: format === 'number',
 		[styles.textInput]: format === 'text',
@@ -358,15 +406,19 @@
 		[styles.checkInput]: format === 'check',
 		[styles.tallyInput]: format === 'tally',
 		[styles.kingdomInput]: format === 'kingdom',
+		[styles.kingdomStatInput]: isKingdomStat,
 		[styles.playerInput]: format === 'player' || format === 'kingdom-member',
 		[styles.playerListInput]: format === 'players' || format === 'kingdom-members',
 		[styles.resourceInput]: isResourceType(format),
 		[styles.editableKingdomInput]: editable && format === 'kingdom',
 		[styles.editablePlayerInput]: editable && (format === 'player' || format === 'kingdom-member'),
 		[styles.editableResourceInput]: editable && isResourceType(format),
-		[styles.presentedInput]: presented && format !== 'check' && format !== 'tally',
+		[styles.presentedInput]:
+			presented && format !== 'check' && format !== 'tally' && !isKingdomStat,
 		[styles.presentedCheck]: presented && presentedChecked
 	})}
+	role={isKingdomStat && editable ? 'group' : undefined}
+	aria-label={isKingdomStat && editable ? format : undefined}
 	bind:this={mark}
 >
 	{#if format === 'player'}
@@ -394,7 +446,29 @@
 			<ResourceDisplay resource={format} />
 		</span>
 	{/if}
-	{#if format === 'tally'}
+	{#if isKingdomStat}
+		{#each kingdomStatTypes as stat (stat)}
+			<span class={styles.kingdomStatGroup}>
+				<span
+					class={cx(
+						styles.kingdomStatCheck,
+						!editable && selectedStats.includes(stat) && styles.kingdomStatCheckTicked
+					)}
+				>
+					{#if editable}
+						<input
+							class={styles.checkbox}
+							type="checkbox"
+							aria-label={stat}
+							checked={selectedStats.includes(stat)}
+							onchange={(event) => toggleStat(stat, event.currentTarget.checked)}
+						/>
+					{/if}
+				</span>
+				<KingdomStatIcon {stat} />
+			</span>
+		{/each}
+	{:else if format === 'tally'}
 		<span
 			class={styles.tally}
 			role={editable ? 'group' : undefined}
