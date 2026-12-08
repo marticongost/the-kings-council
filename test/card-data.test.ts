@@ -132,6 +132,26 @@ describe('actions', () => {
 		).toEqual([]);
 	});
 
+	it('are never mixed with secrets or indications on the same card', () => {
+		const concealed: ReadonlySet<CapabilityType> = new Set(['secret', 'indication']);
+		const offenders = cards.flatMap((card) => {
+			const types = new Set(card.capabilities.map((capability) => capability.type));
+			const mixed = types.has('action') && [...types].some((type) => concealed.has(type));
+			return mixed
+				? card.capabilities.flatMap((capability, index) =>
+						capability.type === 'action' || concealed.has(capability.type)
+							? [describeCapability(card.id, index, capability.type)]
+							: []
+					)
+				: [];
+		});
+
+		expect(
+			offenders,
+			'A card announces its actions, so it cannot also carry capabilities resolved in secret or shown as indications.'
+		).toEqual([]);
+	});
+
 	it('do not use input marks', () => {
 		const offenders = cards.flatMap((card) =>
 			card.capabilities.flatMap((capability, index) =>
