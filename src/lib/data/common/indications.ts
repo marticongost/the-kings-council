@@ -2,6 +2,7 @@ import type { CommonData } from '#lib/models/cards';
 
 export default {
 	title: 'Indicacions',
+	hidden: true,
 	capabilities: [
 		{
 			type: 'indication',

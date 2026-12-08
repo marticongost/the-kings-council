@@ -55,10 +55,22 @@ export abstract class BaseCard {
 	}
 }
 
-export type CommonData = CardData;
+export interface CommonData extends CardData {
+	hidden?: boolean;
+}
 
 export class Common extends BaseCard {
 	override readonly type = 'common';
+	private readonly _hidden: boolean;
+
+	constructor(id: string, { hidden = false, ...base }: CommonData) {
+		super(id, base);
+		this._hidden = hidden;
+	}
+
+	override get hidden(): boolean {
+		return this._hidden;
+	}
 }
 
 export type EventData = CardData;
@@ -102,13 +114,21 @@ export class Crisis extends BaseCard {
 	}
 }
 
-export type OfficeData = CardData;
+export interface OfficeData extends CardData {
+	hidden?: boolean;
+}
 
 export class Office extends BaseCard {
 	override readonly type = 'office';
+	private readonly _hidden: boolean;
+
+	constructor(id: string, { hidden = false, ...base }: OfficeData) {
+		super(id, base);
+		this._hidden = hidden;
+	}
 
 	override get hidden(): boolean {
-		return false;
+		return this._hidden;
 	}
 }
 

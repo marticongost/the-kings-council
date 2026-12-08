@@ -3,6 +3,7 @@ import { getOfficeName } from '#lib/models/offices';
 
 export default {
 	title: `${getOfficeName('spy')} (secrets)`,
+	hidden: true,
 	capabilities: [
 		{
 			title: 'Fer la vista grossa',
