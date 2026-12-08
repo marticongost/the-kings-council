@@ -51,6 +51,10 @@
 			borderRadius: '0.8em',
 			border: `1px dashed ${css.palette.dawn}`
 		},
+		// A mark that only presents what the reader writes by hand needs a white surface to write on.
+		staticKingdomStatCheck: {
+			backgroundColor: css.palette.white
+		},
 		kingdomStatCheckTicked: {
 			backgroundColor: css.palette.dawn
 		},
@@ -90,6 +94,9 @@
 		// Adjacent squares overlap by a border so their dashed edges coincide.
 		tallySquareJoined: {
 			marginLeft: '-1px'
+		},
+		staticTallySquare: {
+			backgroundColor: css.palette.white
 		},
 		tallySquareTicked: {
 			backgroundColor: css.palette.dawn
@@ -151,6 +158,9 @@
 			maxWidth: '100%',
 			paddingRight: '0.1em',
 			overflow: 'hidden'
+		},
+		staticInput: {
+			backgroundColor: css.palette.white
 		},
 		presentedCheck: {
 			backgroundColor: css.palette.dawn
@@ -415,6 +425,7 @@
 		[styles.editableResourceInput]: editable && isResourceType(format),
 		[styles.presentedInput]:
 			presented && format !== 'check' && format !== 'tally' && !isKingdomStat,
+		[styles.staticInput]: !editable && format !== 'tally' && !isKingdomStat,
 		[styles.presentedCheck]: presented && presentedChecked
 	})}
 	role={isKingdomStat && editable ? 'group' : undefined}
@@ -452,6 +463,7 @@
 				<span
 					class={cx(
 						styles.kingdomStatCheck,
+						!editable && styles.staticKingdomStatCheck,
 						!editable && selectedStats.includes(stat) && styles.kingdomStatCheckTicked
 					)}
 				>
@@ -499,6 +511,7 @@
 									index === 0 && styles.tallySquareStart,
 									index === count - 1 && styles.tallySquareEnd,
 									index > 0 && styles.tallySquareJoined,
+									styles.staticTallySquare,
 									index < (tickedCounts[group] ?? 0) && styles.tallySquareTicked
 								)}
 							></span>
