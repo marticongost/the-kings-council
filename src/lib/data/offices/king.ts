@@ -23,16 +23,10 @@ export default {
 			effects: 'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members}.'
 		},
 		{
-			title: "Sentenciar a l'exili",
+			title: 'Sentenciar',
 			type: 'action',
-			cost: { power: 3 },
-			effects: '{exile} 1+ {kingdom-members}.'
-		},
-		{
-			title: 'Sentenciar a mort',
-			type: 'action',
-			cost: { power: 4 },
-			effects: '{execute} 1+ {kingdom-members}.'
+			effects:
+				'Resoldre un {duel} {power} contra 1+ {kingdom-members}. Cada {kingdom-members} que hagi apostat menys que el {king} és {exiled} o {executed}. Si el {king} és el perdedor del {duel} perd {prestige 1}.'
 		}
 	]
 } satisfies OfficeData;
