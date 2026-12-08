@@ -86,7 +86,7 @@
 
 <CardPanel
 	{...standardAttributes(attributes, styles.capabilityDisplay)}
-	type={capability.type === 'secret' ? 'secret' : 'standard'}
+	type={capability.type === 'secret' || capability.type === 'indication' ? 'hidden' : 'standard'}
 >
 	{#snippet header()}
 		<InlineSvg class={styles.icon} src={getCapabilityIcon(capability)} />
