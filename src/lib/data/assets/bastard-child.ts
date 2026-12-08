@@ -9,7 +9,7 @@ export default {
 			title: 'Ocultar',
 			type: 'secret',
 			effects:
-				'Resol un {plot} {input intrigue} contra el regne. Si té èxit, guanya {prestige 1} i marca la casella "Ocult".'
+				'Resol un {plot} {input intrigue} contra el teu regne. Si té èxit, guanya {prestige 1} i marca la casella "Ocult".'
 		},
 		{
 			type: 'reaction',

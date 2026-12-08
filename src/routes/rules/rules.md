@@ -695,8 +695,9 @@ Un complot implicarà sempre a múltiples actors:
 
 - El jugador que inicia el complot, a qui anomenarem el **conspirador**
 - El **destinatari** del complot, que pot ser el regne o un o més jugadors concrets, tal
-  i com s'indicarà a la carta
-- El **{spy}**, que pot intercedir en complots contra el seu regne o altres
+  i com s'indicarà a la carta. En el cas d'un regne, es considerarà que el complot va
+  dirigit a tots els membres del regne.
+- Opcionalment, l'**{spy}**, que pot intercedir en complots contra el seu regne o altres
   membres del seu mateix regne
 
 ### Declarar un complot
@@ -734,7 +735,7 @@ guanyant?_). Per fer-ho, annota la llista de destinaris (el regne en conjunt, o 
 membres del seu regne) a la mateixa indicació de {vigilance}, a la casella
 {input kingdom-members}: aquests jugadors quedaran exempts de la seva protecció.
 
-### Determinar el resultat d'un complot
+### Resultat d'un complot
 
 L'èxit d'un complot no està garantit: depèn directament de la {intrigue} que els
 diferents actors destinin a executar-lo o a evitar-lo, i d'un element de sort.
@@ -755,50 +756,41 @@ d'èxit i detecció:
 - _No has conseguit robar els recursos, però almenys no t'han detectat_
 - _No has conseguit robar els recursos, i a més has estat detectat_
 
-Per establir aquests resultats, el director de joc resoldrà en secret un seguit de
-_tests d'èxit_ i _tests de detecció_:
+Per establir aquests resultats, el director de joc resoldrà un **test de complot** entre
+els actors implicats, robant fitxes de la **bossa de complot**:
 
-- Resoldre un test contra cada destinatari
-- Resoldre un test contra el metres d'espies (només si un jugador té el càrrec assignat)
+- El conspirador roba tantes fitxes com la {intrigue-label} que hagi invertit en
+  declarar el complot
+- La resta dels actors (destinataris o {spy}} roben tantes fitxes com la seva
+  {vigilance}
 
-### Test d'èxit
+A continuació, es sumen els símbols obtinguts per cada actor a les fitxes que ha robat,
+obtenint els seus totals d'**alerta** i **detecció**.
 
-Per determinar si el complot té èxit o fracassa, el director de joc llança en secret un
-dau de 6 cares, i compara el seu valor al _llindar d'èxit_, que s'obté amb la següent
-fórmula:
+#### Èxit o fracàs
 
-- Partir d'un valor base de 3
-- Sumar-hi la {intrigue} del conspirador
-- Restar-hi la {vigilance} de l'oponent (només si és un jugador)
-- Limitar el llindar entre 1 (mínim) i 5 (màxim)
+Cada actor que hagi obtingut un valor d'alerta total que superi l'obtingut pel
+conspirador evitarà els efectes del complot. Per contra, si el seu valor és igual o
+menor, en patirà els efectes.
 
-Si el resultat és igual o inferior al llindar, el complot té èxit. Del contrari,
-fracassa.
+Els tests resolts contra l'{spy} tenen un tractament especial: si un {plot} fracassa i
+el seu objectiu era l'{spy}, també fracassa contra tota la resta de destinataris - a
+menys que l'{spy} hagi indicat que estaven exempts de protecció, com s'explica a la
+secció [](#countersurveillance).
 
-Cal tenir present que si un complot va dirigit contra múltiples destinataris, pot tenir
-un èxit parcial, aconseguint els seus objectius contra alguns jugadors però fallant
-contra d'altres.
+#### Detecció
 
-Els tests fets pel {spy} tenen un tractament especial: si un test fracassa i
-el seu objectiu era el {spy}, també fracassa contra tota la resta de
-destinataris - a menys que el {spy} hagi indicat que estaven exempts de
-protecció, com s'explica a la secció [](#countersurveillance).
+De la mateixa manera, cada actor que hagi obtingut un valor total de detecció que superi
+l'obtingut pel conspirador detectarà el complot. Per contra, si el seu valor és igual o
+menor, no sabrà que el complot s'ha dut a terme.
 
-### Test de detecció
+El director de joc escriure una nota per cada actor que hagi detectat el complot,
+afegint-la al seu cofre en secret. La nota ha de fer constar:
 
-Per determinar si el complot és detectat, el director de joc llança en secret dos daus
-de 6 cares, comparant-los contra el mateix _llindar d'èxit_ utilitzat al _test d'èxit_:
-
-- **Detecció:** Si els dos resultats són **superiors** al llindar, el complot és
-  detectat. El director de joc afegeix una nota al cofre de l'oponent indicant els
-  detalls del complot, incloent la identitat del conspirador.
-- **Detecció parcial:** Si només un dels dos resultats és **superior** al llindar,
-  el complot és parcialment detectat. El director de joc afegeix una nota al cofre
-  de l'oponent indicant els detalls del complot, però omet la identitat del conspirador.
-- **Discreció:** Si cap dels resultats supera el llindar, el complot és executat sense
-  que l'oponent el detecti. Naturalment, si és el destinatari sí que percebrà qualsevol
-  efecte material (_ex. veurà que ha perdut recursos_), però no sabrà quina capacitat o
-  efecte ho ha causat, ni qui n'ha estat el responsable.
+- El nom del conspirador
+- Els destinataris del complot
+- Els efectes del complot
+- Si ha tingut èxit o no
 
 ## Crisis
 

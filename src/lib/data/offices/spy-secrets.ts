@@ -15,7 +15,7 @@ export default {
 			type: 'secret',
 			cost: { intrigue: '{kingdom-stat-friction}' },
 			effects:
-				'Resoldre un {plot} contra el regne. Si té èxit, incrementar {input kingdom-stat} en 1, disminuir {input kingdom-stat} en 1.'
+				'Resoldre un {plot} {input intrigue} contra el teu regne. Si té èxit, incrementar {input kingdom-stat} en 1, disminuir {input kingdom-stat} en 1.'
 		}
 	]
 } satisfies OfficeData;
