@@ -47,7 +47,10 @@
 			backgroundRepeat: 'no-repeat',
 			overflow: 'hidden',
 			...cardSize.emDimensions(),
-			...fateCard
+			...fateCard,
+			'@media screen': {
+				boxShadow: `0 0 1em rgba(0,0,0,0.4)`
+			}
 		},
 		header: {
 			...css.column(),
