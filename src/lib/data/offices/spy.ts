@@ -2,7 +2,7 @@ import type { OfficeData } from '#lib/models/cards';
 import { getOfficeName } from '#lib/models/offices';
 
 export default {
-	title: getOfficeName('spy-master'),
+	title: getOfficeName('spy'),
 	capabilities: [
 		{
 			title: 'Ulls del regne',

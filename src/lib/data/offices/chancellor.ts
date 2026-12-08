@@ -10,24 +10,24 @@ export default {
 			effects: 'Reparteixes el {power-label} produit pel regne.'
 		},
 		{
-			title: 'Govern',
+			title: 'Governar',
 			type: 'action',
 			cost: { power: '3 + {kingdom-stat-friction}' },
 			effects: 'El teu regne guanya {stability 1}.'
+		},
+		{
+			title: 'Prioritzar',
+			type: 'action',
+			cost: { power: '1 + {kingdom-stat-friction}' },
+			effects:
+				'Moure {stability} un espai en qualsevol direcció. Canviar un altre {kingdom-stat} un espai en la direcció oposada.'
 		},
 		{
 			title: 'Maniobres polítiques',
 			type: 'action',
 			cost: { power: 1 },
 			effects:
-				'Roba una {law} i junta-la amb les cartes a la fila. Descarta una de les cartes, reordena la fila com tu vulguis.'
-		},
-		{
-			title: 'Abolir llei',
-			type: 'action',
-			cost: { power: 1 },
-			effects:
-				'Escull una {law} en vigor al teu regne. La llei es sotmet a una nova {vote}. Si el vot fracassa, la llei es descarta.'
+				'Escull: a) Robar una {law} i juntar-la amb les cartes a la fila; descartar una de les cartes de la fila b) Repetir la votació per una {law} en vigor, i descartar-la si fracassa.'
 		}
 	]
 } satisfies OfficeData;

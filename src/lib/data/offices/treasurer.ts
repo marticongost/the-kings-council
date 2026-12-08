@@ -20,7 +20,13 @@ export default {
 			type: 'action',
 			cost: { power: '1 + {kingdom-stat-friction}' },
 			effects:
-				'Moure {wealth} un espai en qualsevol direcció. Canviar {stability} en la mateixa quantitat, en la direcció oposada.'
+				'Moure {wealth} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.'
+		},
+		{
+			title: 'Inversió',
+			type: 'action',
+			cost: { power: 1 },
+			effects: 'Descartar els {assets} de la segona fila, robar-ne de nous.'
 		}
 	]
 } satisfies OfficeData;

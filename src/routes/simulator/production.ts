@@ -74,7 +74,7 @@ export function productionOffice(resource: ProductionResourceType): OfficeType {
 		case 'faith':
 			return 'bishop';
 		case 'intrigue':
-			return 'spy-master';
+			return 'spy';
 		case 'favour':
 			return 'king';
 	}

@@ -4,7 +4,7 @@ export const officeTypes = [
 	'marshal',
 	'treasurer',
 	'bishop',
-	'spy-master',
+	'spy',
 	'jester'
 ] as const;
 
@@ -16,7 +16,7 @@ const names: Record<OfficeType, string> = {
 	marshal: 'Comandant',
 	treasurer: 'Tresorer',
 	bishop: 'Bisbe',
-	'spy-master': "Mestre d'espies",
+	spy: 'Espia',
 	jester: 'Bufó'
 };
 

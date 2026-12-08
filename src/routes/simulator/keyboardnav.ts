@@ -272,7 +272,7 @@ const officeTypeByKey: Record<OfficeTypeKey, OfficeType> = {
 	B: 'bishop',
 	T: 'treasurer',
 	C: 'chancellor',
-	S: 'spy-master',
+	S: 'spy',
 	J: 'jester'
 };
 

@@ -7,7 +7,7 @@ export default {
 		{
 			type: 'constant',
 			title: 'Privilegi',
-			effects: '{augments} el {spy-master} del regne.'
+			effects: '{augments} el {spy} del regne.'
 		},
 		{
 			type: 'action',

@@ -6,8 +6,7 @@ export default {
 		{
 			type: 'indication',
 			title: 'Vigilar',
-			effects:
-				'Paga {input intrigue} per establir {vigilance} a aquesta mateixa quantitat. {spy-master}: ignora {input kingdom-members}.'
+			effects: 'Paga {input intrigue} per establir {vigilance} a aquesta mateixa quantitat.'
 		},
 		{
 			type: 'indication',

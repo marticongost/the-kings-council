@@ -16,10 +16,17 @@ export default {
 			effects: 'El teu regne guanya {might 1}.'
 		},
 		{
-			title: 'Intimidació',
+			title: 'Conscripció',
 			type: 'action',
+			cost: { power: '1 + {kingdom-stat-friction}' },
 			effects:
-				'{duel} {strength} contra un {kingdom-member}. El perdedor dona tot el seu {favour} al vencedor.'
+				'Moure {might} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.'
+		},
+		{
+			title: 'Hostilitats',
+			type: 'action',
+			cost: { strength: 1 },
+			effects: '{duel} {strength} contra un {kingdom-member}. El perdedor és {executed}.'
 		}
 	]
 } satisfies OfficeData;

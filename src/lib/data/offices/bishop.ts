@@ -16,9 +16,17 @@ export default {
 			effects: 'El teu regne guanya {grace 1}.'
 		},
 		{
+			title: 'Doctrina religiosa',
+			type: 'action',
+			cost: { power: '1 + {kingdom-stat-friction}' },
+			effects:
+				'Moure {grace} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.'
+		},
+		{
 			title: 'Excomulgar',
 			type: 'action',
-			effects: '{duel} {any} contra un {kingdom-member}. El perdedor és {exiled} del regne.'
+			cost: { faith: 1 },
+			effects: '{duel} {faith} contra un {kingdom-member}. El perdedor és {exiled} del regne.'
 		}
 	]
 } satisfies OfficeData;

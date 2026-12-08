@@ -696,7 +696,7 @@ Un complot implicarà sempre a múltiples actors:
 - El jugador que inicia el complot, a qui anomenarem el **conspirador**
 - El **destinatari** del complot, que pot ser el regne o un o més jugadors concrets, tal
   i com s'indicarà a la carta
-- El **{spy-master}**, que pot intercedir en complots contra el seu regne o altres
+- El **{spy}**, que pot intercedir en complots contra el seu regne o altres
   membres del seu mateix regne
 
 ### Declarar un complot
@@ -724,11 +724,11 @@ probable serà que els complots dirigits contra ells fallin i/o siguin detectats
 
 ### Contraespionatge #countersurveillance
 
-El _mestre d'espies_ té un paper essencial en la resolució dels complots: a diferència
+L'{spy} té un paper essencial en la resolució dels complots: a diferència
 dels demés jugadors, la seva {vigilance} té efectes sobre tots els complots que es
 duguin a terme al seu regne - no només els que es dirigeixin contra ell.
 
-Tanmateix, el _mestre d'espies_ té la potestat de decidir a quins jugadors vol protegir
+Tanmateix, l'{spy} té la potestat de decidir a quins jugadors vol protegir
 i amb quins farà la vista grossa (_ex. Per què hauria de protegir al Jordi, si va
 guanyant?_). Per fer-ho, annota la llista de destinaris (el regne en conjunt, o un o més
 membres del seu regne) a la mateixa indicació de {vigilance}, a la casella
@@ -779,9 +779,9 @@ Cal tenir present que si un complot va dirigit contra múltiples destinataris, p
 un èxit parcial, aconseguint els seus objectius contra alguns jugadors però fallant
 contra d'altres.
 
-Els tests fets pel {spy-master} tenen un tractament especial: si un test fracassa i
-el seu objectiu era el {spy-master}, també fracassa contra tota la resta de
-destinataris - a menys que el {spy-master} hagi indicat que estaven exempts de
+Els tests fets pel {spy} tenen un tractament especial: si un test fracassa i
+el seu objectiu era el {spy}, també fracassa contra tota la resta de
+destinataris - a menys que el {spy} hagi indicat que estaven exempts de
 protecció, com s'explica a la secció [](#countersurveillance).
 
 ### Test de detecció
@@ -1323,7 +1323,7 @@ i afegir-les al cofre del jugador rellevant:
 - Indicar a l'instigador del complot si el seu complot ha tingut èxit
 - Indicar al destinatari del complot la naturalesa dels complots que hagi detectat,
   i el seu instigador (si s'ha detectat)
-- Ídem per qualsevol complot que el {spy-master} hagi detectat.
+- Ídem per qualsevol complot que el {spy} hagi detectat.
 
 ## Fase d'adquisició #acquisition-phase
 
