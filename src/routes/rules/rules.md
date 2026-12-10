@@ -757,48 +757,57 @@ d'èxit i detecció:
 - _No has conseguit robar els recursos, i a més has estat detectat_
 
 Per establir aquests resultats, el director de joc resoldrà un **test de complot** amb
-la **bossa de complot**. La bossa conté fitxes autodescriptives: cada fitxa mostra un
-valor, com ara «+2 o superior» o «-1 o superior».
+la **bossa de complot**. La bossa conté fitxes autodescriptives: cada fitxa mostra dos
+llindars, un d'èxit i un d'evasió, com ara «Èxit: -1 o superior · Evasió: +3 o superior».
 
 #### Com es resol el test
 
-Per a cada actor implicat, calcula la diferència: la {intrigue} que el conspirador ha
-destinat al complot menys la {vigilance} de l'actor.
+Per a cada destinatari (i l'{spy}, si intervé), calcula la diferència: la {intrigue} que
+el conspirador ha destinat al complot menys la {vigilance} de l'actor.
 
-A continuació:
+La diferència es limita a l'interval de -3 a +3: si és superior a +3, es tracta com a +3;
+si és inferior a -3, es tracta com a -3. Així, cap diferència no garanteix l'èxit ni el
+fracàs absolut.
 
-- **Èxit:** el conspirador roba una fitxa d'èxit. Si la diferència de l'actor és igual o
-  superior al valor de la fitxa, el complot té èxit contra aquell actor. Si és inferior,
-  fracassa.
-- **Evasió:** cada destinatari (i l'{spy}, si intervé) roba una fitxa d'evasió. Si la
-  diferència de l'actor és igual o superior al valor de la fitxa, el complot passa
-  desapercebut per a aquell actor. Si és inferior, el detecta.
+A continuació, cada destinatari (i l'{spy}, si intervé) roba una fitxa de la bossa i la
+compara amb la seva diferència:
 
-El conspirador només roba una fitxa d'èxit i la compara amb la diferència de cada actor.
-Cada destinatari (i l'{spy}, si intervé) roba la seva pròpia fitxa d'evasió, de manera
-que la detecció de l'{spy} és independent de la dels destinataris. Cada actor torna la
-fitxa a la bossa després de consultar-la.
+- **Èxit:** si la diferència de l'actor és igual o superior al llindar d'èxit de la
+  fitxa, el complot té èxit contra aquell actor. Si és inferior, fracassa.
+- **Evasió:** si la diferència de l'actor és igual o superior al llindar d'evasió de la
+  fitxa, el complot passa desapercebut per a aquell actor. Si és inferior, el detecta.
 
-La fitxa d'èxit del conspirador i les fitxes d'evasió són tirades independents, de
-manera que un complot pot tenir èxit i, alhora, ser detectat, o fracassar i passar
-desapercebut. Això vol dir que un actor amb poca {vigilance} pot patir el complot encara
-que un altre amb més {vigilance} l'aturi, tret que l'{spy} els protegeixi.
+Cada actor roba la seva pròpia fitxa, de manera que cada destinatari té el seu propi
+resultat: el complot pot tenir èxit contra uns i fracassar contra altres, i pot ser
+detectat per uns i passar desapercebut per altres. Cada actor torna la fitxa a la bossa
+després de consultar-la.
+
+Una mateixa fitxa resol les dues comprovacions d'aquell actor, així que es poden donar
+les quatre combinacions descrites més amunt.
 
 La bossa conté setze fitxes:
 
-| Fitxa         | Còpies |
-| ------------- | -----: |
-| 0 o superior  |      4 |
-| +1 o superior |      4 |
-| -1 o superior |      2 |
-| +2 o superior |      2 |
-| -2 o superior |      1 |
-| +3 o superior |      1 |
-| -3 o superior |      1 |
-| +4 o superior |      1 |
+| Èxit          | Evasió        |
+| :------------ | :------------ |
+| -3 o superior | -1 o superior |
+| -2 o superior | 0 o superior  |
+| -1 o superior | +1 o superior |
+| -1 o superior | +4 o superior |
+| 0 o superior  | -1 o superior |
+| 0 o superior  | 0 o superior  |
+| 0 o superior  | +1 o superior |
+| 0 o superior  | +3 o superior |
+| +1 o superior | -2 o superior |
+| +1 o superior | 0 o superior  |
+| +1 o superior | +1 o superior |
+| +1 o superior | +2 o superior |
+| +2 o superior | -3 o superior |
+| +2 o superior | 0 o superior  |
+| +3 o superior | +1 o superior |
+| +4 o superior | +2 o superior |
 
-La probabilitat d'èxit (i d'evasió) depèn només de la diferència entre la {intrigue} del
-conspirador i la {vigilance} de l'actor:
+La probabilitat d'èxit (i d'evasió) depèn només de la diferència (limitada a l'interval
+de -3 a +3) entre la {intrigue} del conspirador i la {vigilance} de l'actor:
 
 | Diferència | Èxit / evasió | Detecció |
 | ---------: | ------------: | -------: |
@@ -810,33 +819,39 @@ conspirador i la {vigilance} de l'actor:
 |         +2 |         87,5% |    12,5% |
 |         +3 |        93,75% |    6,25% |
 
-Cada punt de diferència a favor del conspirador redueix a la meitat la probabilitat de
-fracàs o de detecció; cada punt a favor de l'actor redueix a la meitat la probabilitat
-d'èxit o d'evasió.
+Dins de l'interval de -3 a +3, cada punt de diferència a favor del conspirador redueix a
+la meitat la probabilitat de fracàs o de detecció; cada punt a favor de l'actor redueix a
+la meitat la probabilitat d'èxit o d'evasió.
 
-````example
-Amb una {intrigue} de 4 i una {vigilance} de 2, la diferència és de +2. El
-conspirador roba una fitxa d'èxit: si és «+2 o superior» o una de valor inferior («+1 o
-superior», «0 o superior», etc.), el complot té èxit (87,5%); si és «+3 o superior» o
-«+4 o superior», fracassa (12,5%). El destinatari roba una fitxa d'evasió amb el mateix
-criteri: si l'assoleix, el complot passa desapercebut (87,5%); si no, el detecta (12,5%).
+Com que la diferència es limita a ±3, sempre hi ha com a mínim un 6,25% de probabilitat
+del resultat contrari: cap complot no té l'èxit ni el fracàs garantits.
+
+```example
+Amb una {intrigue} de 4, un destinatari amb {vigilance} 2 i un {spy} amb {vigilance} 3,
+les diferències són +2 i +1 respectivament. El destinatari roba una fitxa «Èxit: 0 o
+superior · Evasió: +3 o superior»: com que +2 assoleix el llindar d'èxit, el complot té
+èxit contra ell; com que no assoleix el llindar d'evasió, el detecta. L'{spy} roba una
+fitxa «Èxit: +1 o superior · Evasió: 0 o superior»: com que +1 assoleix el llindar
+d'èxit, el complot també té èxit contra l'{spy}; com que +1 assoleix el llindar
+d'evasió, l'{spy} no el detecta.
 ```
 
 #### Èxit o fracàs
 
 El complot té èxit contra un actor si la diferència d'aquell actor és igual o superior al
-valor de la fitxa d'èxit. En cas contrari, aquell actor evita els efectes del complot.
+llindar d'èxit de la seva fitxa. En cas contrari, aquell actor evita els efectes del
+complot.
 
 Els tests resolts contra l'{spy} tenen un tractament especial: si el complot fracassa
-contra l'{spy} (perquè la diferència de l'{spy} no assoleix el valor de la fitxa d'èxit),
-també fracassa contra tota la resta de destinataris - a menys que l'{spy} hagi indicat
-que estaven exempts de protecció, com s'explica a la secció
+contra l'{spy} (perquè la diferència de l'{spy} no assoleix el llindar d'èxit de la seva
+fitxa), també fracassa contra tota la resta de destinataris - a menys que l'{spy} hagi
+indicat que estaven exempts de protecció, com s'explica a la secció
 [](#countersurveillance).
 
 #### Detecció
 
-Un actor detecta el complot si la seva diferència és inferior al valor de la seva fitxa
-d'evasió. Si és igual o superior, el complot passa desapercebut per a ell.
+Un actor detecta el complot si la seva diferència és inferior al llindar d'evasió de la
+seva fitxa. Si és igual o superior, el complot passa desapercebut per a ell.
 
 El director de joc escriurà una nota per cada actor que hagi detectat el complot,
 afegint-la al seu cofre en secret. La nota ha de fer constar:
@@ -892,7 +907,7 @@ següent:
 
 ```dangerBagComposition
 
-````
+```
 
 ### Dificultat de la crisi
 
