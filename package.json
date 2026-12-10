@@ -22,7 +22,8 @@
 		"format": "prettier --write .",
 		"watch:svg": "node scripts/watch-svg.mjs",
 		"gen-image-gemini": "node --env-file-if-exists=.env scripts/generate-images.ts",
-		"gen-image-fal": "node --env-file-if-exists=.env scripts/gen-image-fal.ts"
+		"gen-image-fal": "node --env-file-if-exists=.env scripts/gen-image-fal.ts",
+		"plot-probabilities": "node scripts/plot-probabilities.ts"
 	},
 	"dependencies": {
 		"@emotion/css": "^11.13.5",
