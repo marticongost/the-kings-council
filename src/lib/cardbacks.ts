@@ -1,5 +1,5 @@
 import { getCardSheetLayout, type CardSheetLayout } from '#lib/cardsheets';
-import { tall, tarot, type CardSize } from '#lib/styles/cards';
+import { miniPortrait, tall, tarot, type CardSize } from '#lib/styles/cards';
 
 /**
  * The names of the card back artwork in `static/svg/card-back-backgrounds`, one per card
@@ -16,6 +16,7 @@ export const cardBackTypes = [
 	'law',
 	'office',
 	'personal-goal',
+	'plot',
 	'tactic'
 ] as const;
 
@@ -32,6 +33,7 @@ export const cardBackTypeTitles: Record<CardBackType, string> = {
 	law: 'Llei',
 	office: 'Càrrec',
 	'personal-goal': 'Objectiu personal',
+	plot: 'Complot',
 	tactic: 'Tàctica'
 };
 
@@ -41,9 +43,15 @@ export function isCardBackType(value: string): value is CardBackType {
 	return cardBackTypeSet.has(value);
 }
 
-/** Fate cards are tarot-sized, and every other card is standard. */
+/** Fate cards are tarot-sized, plot cards are portrait minis, and every other card is standard. */
 export function getCardBackSize(type: CardBackType): CardSize {
-	return type === 'fate' ? tarot : tall;
+	if (type === 'fate') {
+		return tarot;
+	}
+	if (type === 'plot') {
+		return miniPortrait;
+	}
+	return tall;
 }
 
 /** The way the backs of a card type are laid out on a single A4 sheet. */

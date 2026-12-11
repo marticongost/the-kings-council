@@ -8,6 +8,7 @@ export const petal: HexColor = '#9f5757';
 export const blush: HexColor = '#e9dedd';
 export const buccaneer: HexColor = '#702e2e';
 export const thatch: HexColor = '#bd9898';
+export const purple: HexColor = '#562e70';
 export const green: HexColor = '#336829';
 export const grass: HexColor = '#83a57d';
 export const paleGreen: HexColor = '#bac8b7';

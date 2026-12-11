@@ -100,6 +100,11 @@ export const entries = [
 				id: '/fate-cards',
 				title: 'Cartes de destí',
 				icon: 'nav/fate-cards.svg'
+			}),
+			new NavigationEntry({
+				id: '/plot-cards',
+				title: 'Cartes de complot',
+				icon: 'nav/cards.svg'
 			})
 		]
 	}),

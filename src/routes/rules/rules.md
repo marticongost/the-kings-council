@@ -757,8 +757,19 @@ d'èxit i detecció:
 - _No has conseguit robar els recursos, i a més has estat detectat_
 
 Per establir aquests resultats, el director de joc resoldrà un **test de complot** amb
-la **bossa de complot**. La bossa conté fitxes autodescriptives: cada fitxa mostra dos
-llindars, un d'èxit i un d'evasió, com ara «Èxit: -1 o superior · Evasió: +3 o superior».
+la **baralla de complot**. La baralla conté 64 cartes, i cada carta indica el resultat de
+les dues comprovacions per a cadascun dels set nivells de diferència possibles.
+
+#### Les cartes de complot
+
+Cada carta té set files, una per cada nivell de diferència, de -3 a +3. Cada fila mostra
+la diferència i, si escau, les icones que indiquen què li passa al complot:
+
+- Un **cadenat** indica que el complot fracassa.
+- Una **campana** indica que l'actor detecta el complot.
+- Si una fila no mostra cap icona, el complot té èxit i passa desapercebut.
+
+Pots consultar totes les cartes a [la pàgina de cartes de complot](/plot-cards).
 
 #### Com es resol el test
 
@@ -769,42 +780,23 @@ La diferència es limita a l'interval de -3 a +3: si és superior a +3, es tract
 si és inferior a -3, es tracta com a -3. Així, cap diferència no garanteix l'èxit ni el
 fracàs absolut.
 
-A continuació, cada destinatari (i l'{spy}, si intervé) roba una fitxa de la bossa i la
-compara amb la seva diferència:
+A continuació, cada destinatari (i l'{spy}, si intervé) roba una carta de la baralla i
+consulta la fila que correspongui a la seva diferència:
 
-- **Èxit:** si la diferència de l'actor és igual o superior al llindar d'èxit de la
-  fitxa, el complot té èxit contra aquell actor. Si és inferior, fracassa.
-- **Evasió:** si la diferència de l'actor és igual o superior al llindar d'evasió de la
-  fitxa, el complot passa desapercebut per a aquell actor. Si és inferior, el detecta.
+- **Èxit:** si la fila mostra un cadenat, el complot fracassa contra aquell actor. Si no
+  el mostra, el complot té èxit.
+- **Evasió:** si la fila mostra una campana, l'actor detecta el complot. Si no la mostra,
+  el complot passa desapercebut per a ell.
 
-Cada actor roba la seva pròpia fitxa, de manera que cada destinatari té el seu propi
+Cada actor roba la seva pròpia carta, de manera que cada destinatari té el seu propi
 resultat: el complot pot tenir èxit contra uns i fracassar contra altres, i pot ser
-detectat per uns i passar desapercebut per altres. Cada actor torna la fitxa a la bossa
-després de consultar-la.
+detectat per uns i passar desapercebut per altres.
 
-Una mateixa fitxa resol les dues comprovacions d'aquell actor, així que es poden donar
-les quatre combinacions descrites més amunt.
-
-La bossa conté setze fitxes:
-
-| Èxit          | Evasió        |
-| :------------ | :------------ |
-| -3 o superior | -1 o superior |
-| -2 o superior | 0 o superior  |
-| -1 o superior | +1 o superior |
-| -1 o superior | +4 o superior |
-| 0 o superior  | -1 o superior |
-| 0 o superior  | 0 o superior  |
-| 0 o superior  | +1 o superior |
-| 0 o superior  | +3 o superior |
-| +1 o superior | -2 o superior |
-| +1 o superior | 0 o superior  |
-| +1 o superior | +1 o superior |
-| +1 o superior | +2 o superior |
-| +2 o superior | -3 o superior |
-| +2 o superior | 0 o superior  |
-| +3 o superior | +1 o superior |
-| +4 o superior | +2 o superior |
+Com que cada carta resol les dues comprovacions d'un mateix actor, es poden donar les
+quatre combinacions descrites més amunt. Les cartes usades es deixen de banda, cap per
+avall, i es remenen de nou amb la resta de la baralla en acabar la fase de secrets. Si la
+baralla s'esgota durant la fase, es remenen les cartes deixades de banda per formar-ne
+una de nova i es continua.
 
 La probabilitat d'èxit (i d'evasió) depèn només de la diferència (limitada a l'interval
 de -3 a +3) entre la {intrigue} del conspirador i la {vigilance} de l'actor:
@@ -828,30 +820,26 @@ del resultat contrari: cap complot no té l'èxit ni el fracàs garantits.
 
 ```example
 Amb una {intrigue} de 4, un destinatari amb {vigilance} 2 i un {spy} amb {vigilance} 3,
-les diferències són +2 i +1 respectivament. El destinatari roba una fitxa «Èxit: 0 o
-superior · Evasió: +3 o superior»: com que +2 assoleix el llindar d'èxit, el complot té
-èxit contra ell; com que no assoleix el llindar d'evasió, el detecta. L'{spy} roba una
-fitxa «Èxit: +1 o superior · Evasió: 0 o superior»: com que +1 assoleix el llindar
-d'èxit, el complot també té èxit contra l'{spy}; com que +1 assoleix el llindar
-d'evasió, l'{spy} no el detecta.
+les diferències són +2 i +1 respectivament. El destinatari roba una carta i consulta la
+fila +2: mostra un cadenat i una campana, així que el complot fracassa contra ell i, a
+més, el detecta. L'{spy} roba una altra carta i consulta la fila +1: no mostra cap icona,
+així que el complot té èxit contra l'{spy} i passa desapercebut per a ell.
 ```
 
 #### Èxit o fracàs
 
-El complot té èxit contra un actor si la diferència d'aquell actor és igual o superior al
-llindar d'èxit de la seva fitxa. En cas contrari, aquell actor evita els efectes del
-complot.
+El complot té èxit contra un actor si la fila de la seva diferència no mostra cap cadenat.
+En cas contrari, aquell actor evita els efectes del complot.
 
 Els tests resolts contra l'{spy} tenen un tractament especial: si el complot fracassa
-contra l'{spy} (perquè la diferència de l'{spy} no assoleix el llindar d'èxit de la seva
-fitxa), també fracassa contra tota la resta de destinataris - a menys que l'{spy} hagi
-indicat que estaven exempts de protecció, com s'explica a la secció
-[](#countersurveillance).
+contra l'{spy} (perquè la fila de l'{spy} mostra un cadenat), també fracassa contra tota
+la resta de destinataris - a menys que l'{spy} hagi indicat que estaven exempts de
+protecció, com s'explica a la secció [](#countersurveillance).
 
 #### Detecció
 
-Un actor detecta el complot si la seva diferència és inferior al llindar d'evasió de la
-seva fitxa. Si és igual o superior, el complot passa desapercebut per a ell.
+Un actor detecta el complot si la fila de la seva diferència mostra una campana. Si no la
+mostra, el complot passa desapercebut per a ell.
 
 El director de joc escriurà una nota per cada actor que hagi detectat el complot,
 afegint-la al seu cofre en secret. La nota ha de fer constar:

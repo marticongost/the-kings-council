@@ -44,6 +44,8 @@ export class CardSize {
 
 export const tall = new CardSize(65, 100);
 export const mini = new CardSize(63, 41);
+/** Portrait mini card, the orientation of the plot resolution card artwork. */
+export const miniPortrait = new CardSize(41, 63);
 /** Fate cards (crises and events) need more room, so they use a tarot-sized card. */
 export const tarot = new CardSize(70, 120);
 
