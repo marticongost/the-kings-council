@@ -697,8 +697,8 @@ Un complot implicarà sempre a múltiples actors:
 - El **destinatari** del complot, que pot ser el regne o un o més jugadors concrets, tal
   i com s'indicarà a la carta. En el cas d'un regne, es considerarà que el complot va
   dirigit a tots els membres del regne.
-- Opcionalment, l'**{spy}**, que pot intercedir en complots contra el seu regne o altres
-  membres del seu mateix regne
+- Opcionalment, l'**{spy}**, que pot intercedir en complots dirigits a jugadors del seu
+  regne
 
 ### Declarar un complot
 
@@ -726,14 +726,18 @@ probable serà que els complots dirigits contra ells fallin i/o siguin detectats
 ### Contraespionatge #countersurveillance
 
 L'{spy} té un paper essencial en la resolució dels complots: a diferència
-dels demés jugadors, la seva {vigilance} té efectes sobre tots els complots que es
-duguin a terme al seu regne - no només els que es dirigeixin contra ell.
+dels demés jugadors, la seva {vigilance} té efectes sobre tots els complots dirigits a
+jugadors del seu regne - no només els que es dirigeixin contra ell.
 
 Tanmateix, l'{spy} té la potestat de decidir a quins jugadors vol protegir
 i amb quins farà la vista grossa (_ex. Per què hauria de protegir al Jordi, si va
 guanyant?_). Per fer-ho, annota la llista de destinaris (el regne en conjunt, o un o més
 membres del seu regne) a la mateixa indicació de {vigilance}, a la casella
 {input kingdom-members}: aquests jugadors quedaran exempts de la seva protecció.
+
+Aquesta protecció només s'aplica als complots dirigits a jugadors concrets. Quan un
+complot va dirigit al regne sencer, l'{spy} no hi té cap tracte especial: participa en el
+test com qualsevol altre membre del regne, amb la seva {vigilance} i la seva carta.
 
 ### Resultat d'un complot
 
@@ -773,6 +777,11 @@ Pots consultar totes les cartes a [la pàgina de cartes de complot](/plot-cards)
 
 #### Com es resol el test
 
+El test es resol de manera diferent segons si el complot va dirigit a jugadors concrets o
+al regne sencer.
+
+#### Contra jugadors
+
 Per a cada destinatari (i l'{spy}, si intervé), calcula la diferència: la {intrigue} que
 el conspirador ha destinat al complot menys la {vigilance} de l'actor.
 
@@ -795,11 +804,11 @@ detectat per uns i passar desapercebut per altres.
 Com que cada carta resol les dues comprovacions d'un mateix actor, es poden donar les
 quatre combinacions descrites més amunt. Les cartes usades es deixen de banda, cap per
 avall, i es remenen de nou amb la resta de la baralla en acabar la fase de secrets. Si la
-baralla s'esgota durant la fase, es remenen les cartes deixades de banda per formar-ne
-una de nova i es continua.
+baralla s'esgota durant la fase, es remenen les cartes deixades de banda per formar-ne una
+de nova i es continua.
 
-La probabilitat d'èxit (i d'evasió) depèn només de la diferència (limitada a l'interval
-de -3 a +3) entre la {intrigue} del conspirador i la {vigilance} de l'actor:
+La probabilitat d'èxit (i d'evasió) depèn només de la diferència entre la {intrigue} del
+conspirador i la {vigilance} de l'actor, limitada a l'interval de -3 a +3:
 
 | Diferència | Èxit / evasió | Detecció |
 | ---------: | ------------: | -------: |
@@ -813,33 +822,108 @@ de -3 a +3) entre la {intrigue} del conspirador i la {vigilance} de l'actor:
 
 Dins de l'interval de -3 a +3, cada punt de diferència a favor del conspirador redueix a
 la meitat la probabilitat de fracàs o de detecció; cada punt a favor de l'actor redueix a
-la meitat la probabilitat d'èxit o d'evasió.
-
-Com que la diferència es limita a ±3, sempre hi ha com a mínim un 6,25% de probabilitat
-del resultat contrari: cap complot no té l'èxit ni el fracàs garantits.
+la meitat la probabilitat d'èxit o d'evasió. Com que la diferència es limita a ±3, sempre
+hi ha com a mínim un 6,25% de probabilitat del resultat contrari: cap complot no té l'èxit
+ni el fracàs garantits.
 
 ```example
-Amb una {intrigue} de 4, un destinatari amb {vigilance} 2 i un {spy} amb {vigilance} 3,
-les diferències són +2 i +1 respectivament. El destinatari roba una carta i consulta la
-fila +2: mostra un cadenat i una campana, així que el complot fracassa contra ell i, a
-més, el detecta. L'{spy} roba una altra carta i consulta la fila +1: no mostra cap icona,
-així que el complot té èxit contra l'{spy} i passa desapercebut per a ell.
+Amb una {intrigue} de 4 contra un destinatari amb {vigilance} 2 i un {spy} amb
+{vigilance} 3, les diferències són +2 i +1 respectivament. El destinatari roba una carta
+i consulta la fila +2: mostra un cadenat i una campana, així que el complot fracassa
+contra ell i, a més, el detecta. L'{spy} roba una altra carta i consulta la fila +1: no
+mostra cap icona, així que el complot té èxit contra l'{spy} i passa desapercebut per a
+ell.
+```
+
+#### Contra el regne #plot-against-kingdom
+
+Quan el complot va dirigit al regne sencer, el regne es defensa en conjunt, però cada
+membre pot descobrir el complot pel seu compte.
+
+En primer lloc, calcula la **defensa del regne**: suma la {vigilance} de tots els membres
+del regne que no siguin el conspirador i divideix el total pel seu nombre, arrodonint cap
+avall.
+
+A continuació, resol les dues comprovacions per separat:
+
+- **Èxit o fracàs:** resta la defensa del regne a la {intrigue} del complot, limita la
+  diferència a l'interval de -3 a +3 i roba una carta per consultar-ne la fila, tal com
+  s'ha explicat més amunt.
+- **Detecció:** per a cada membre del regne que no sigui el conspirador, calcula la seva
+  diferència individual ({intrigue} menys la seva {vigilance}) i roba una carta per
+  determinar si detecta el complot.
+
+La probabilitat d'èxit depèn només de la diferència entre la {intrigue} del complot i la
+defensa del regne, mentre que la detecció depèn de la diferència individual de cada
+membre. Totes dues diferències es limiten a l'interval de -3 a +3:
+
+| Diferència |   Èxit | Detecció |
+| ---------: | -----: | -------: |
+|         -3 |  6,25% |   93,75% |
+|         -2 |  12,5% |    87,5% |
+|         -1 |    25% |      75% |
+|          0 |    50% |      50% |
+|         +1 |    75% |      25% |
+|         +2 |  87,5% |    12,5% |
+|         +3 | 93,75% |    6,25% |
+
+La columna d'èxit es llegeix amb la diferència global del regne; la de detecció, amb la de
+cada membre per separat.
+
+Com que cada membre roba la seva pròpia carta, com més gran sigui el regne més fàcil serà
+que algú descobreixi el complot. Si tots els membres tenen la mateixa {vigilance}, la
+defensa del regne coincideix amb aquesta {vigilance}, de manera que la diferència és la
+mateixa per a l'èxit i per a la detecció de cada membre. En aquest cas, les probabilitats
+de no ser detectat i el nombre mitjà de testimonis depenen de la mida del regne (columnes,
+amb els valors arrodonits):
+
+| Diferència |            1 |            2 |            3 |            4 |            5 |            6 |            8 |
+| ---------: | -----------: | -----------: | -----------: | -----------: | -----------: | -----------: | -----------: |
+|         -3 |  6,3% / 0,94 |  0,4% / 1,88 | <0,1% / 2,81 | <0,1% / 3,75 | <0,1% / 4,69 | <0,1% / 5,63 | <0,1% / 7,50 |
+|         -2 | 12,5% / 0,88 |  1,6% / 1,75 |  0,2% / 2,63 | <0,1% / 3,50 | <0,1% / 4,38 | <0,1% / 5,25 | <0,1% / 7,00 |
+|         -1 | 25,0% / 0,75 |  6,3% / 1,50 |  1,6% / 2,25 |  0,4% / 3,00 | <0,1% / 3,75 | <0,1% / 4,50 | <0,1% / 6,00 |
+|          0 | 50,0% / 0,50 | 25,0% / 1,00 | 12,5% / 1,50 |  6,3% / 2,00 |  3,1% / 2,50 |  1,6% / 3,00 |  0,4% / 4,00 |
+|         +1 | 75,0% / 0,25 | 56,3% / 0,50 | 42,2% / 0,75 | 31,6% / 1,00 | 23,7% / 1,25 | 17,8% / 1,50 | 10,0% / 2,00 |
+|         +2 | 87,5% / 0,13 | 76,6% / 0,25 | 67,0% / 0,38 | 58,6% / 0,50 | 51,3% / 0,63 | 44,9% / 0,75 | 34,4% / 1,00 |
+|         +3 | 93,8% / 0,06 | 87,9% / 0,13 | 82,4% / 0,19 | 77,2% / 0,25 | 72,4% / 0,31 | 67,9% / 0,38 | 59,7% / 0,50 |
+
+Cada cel·la indica la probabilitat que ningú no detecti el complot i el nombre mitjà de
+testimonis que l'haurien detectat. La probabilitat d'èxit invisible és el producte de la
+probabilitat d'èxit i de la de no ser detectat: per exemple, amb una diferència de +3 en un
+regne de sis membres, el complot té èxit el 93,75% de les vegades i passa desapercebut en
+el 67,9% d'aquestes, o sigui en un 63,7% dels casos.
+
+```example
+Amb una {intrigue} de 4 contra un regne de quatre membres amb {vigilance} 4, 2, 1 i
+1 (cap d'ells és el conspirador), la defensa del regne és (4 + 2 + 1 + 1) / 4 = 2. La
+diferència per a l'èxit és +2, així que el director de joc roba una carta i consulta la
+fila +2. Per a la detecció, calcula les diferències individuals de cada membre (+0, +2, +3
+i +3) i roba una carta per a cadascun: el membre amb {vigilance} 4 només deixa passar el
+complot si la seva carta no mostra cap campana a la fila 0.
 ```
 
 #### Èxit o fracàs
 
-El complot té èxit contra un actor si la fila de la seva diferència no mostra cap cadenat.
-En cas contrari, aquell actor evita els efectes del complot.
+En un complot contra jugadors, el complot té èxit contra un actor si la fila de la seva
+diferència no mostra cap cadenat. En cas contrari, aquell actor evita els efectes del
+complot.
 
-Els tests resolts contra l'{spy} tenen un tractament especial: si el complot fracassa
-contra l'{spy} (perquè la fila de l'{spy} mostra un cadenat), també fracassa contra tota
-la resta de destinataris - a menys que l'{spy} hagi indicat que estaven exempts de
-protecció, com s'explica a la secció [](#countersurveillance).
+En un complot contra el regne, el complot té èxit o fracassa en conjunt, segons la fila de
+la diferència entre la {intrigue} i la defensa del regne: si mostra un cadenat, cap dels
+seus efectes s'aplica.
+
+Els tests resolts contra l'{spy} tenen un tractament especial quan el complot va dirigit a
+jugadors: si el complot fracassa contra l'{spy} (perquè la fila de l'{spy} mostra un
+cadenat), també fracassa contra tota la resta de destinataris - a menys que l'{spy} hagi
+indicat que estaven exempts de protecció, com s'explica a la secció
+[](#countersurveillance).
 
 #### Detecció
 
 Un actor detecta el complot si la fila de la seva diferència mostra una campana. Si no la
-mostra, el complot passa desapercebut per a ell.
+mostra, el complot passa desapercebut per a ell. Això val tant per als complots contra
+jugadors com per als complots contra el regne, on cada membre té la seva pròpia
+diferència.
 
 El director de joc escriurà una nota per cada actor que hagi detectat el complot,
 afegint-la al seu cofre en secret. La nota ha de fer constar:

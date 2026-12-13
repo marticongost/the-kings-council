@@ -1,39 +1,40 @@
 /**
- * Composition of the self-describing plot bag used by `plot-probabilities.ts`.
+ * Scenarios tabulated by `plot-probabilities.ts`.
  *
- * Each actor draws one token and compares `d = intrigue - vigilance` with both thresholds:
- * - if `d >= success`, the plot succeeds against that actor
- * - if `d >= evasion`, that actor does not detect the plot
- *
- * The thresholds are paired so that each one keeps the previous bag's marginal
- * distribution while the two checks behave like independent draws, as closely as a
- * 16-token bag allows.
+ * The deck itself lives in `src/lib/plot-cards.ts`; this file only describes which situations
+ * to print.
  */
-export interface PlotToken {
-	/** Minimum `intrigue - vigilance` for the plot to succeed against the actor. */
-	readonly success: number;
-	/** Minimum `intrigue - vigilance` for the actor to evade detection. */
-	readonly evasion: number;
-	readonly count: number;
+
+/** Bounds of the single-target table. */
+export interface PlotProbabilitiesOptions {
+	readonly maxIntrigue: number;
+	readonly maxVigilance: number;
 }
 
-const plotBag: ReadonlyArray<PlotToken> = [
-	{ success: -3, evasion: -1, count: 1 },
-	{ success: -2, evasion: 0, count: 1 },
-	{ success: -1, evasion: 1, count: 1 },
-	{ success: -1, evasion: 4, count: 1 },
-	{ success: 0, evasion: -1, count: 1 },
-	{ success: 0, evasion: 0, count: 1 },
-	{ success: 0, evasion: 1, count: 1 },
-	{ success: 0, evasion: 3, count: 1 },
-	{ success: 1, evasion: -2, count: 1 },
-	{ success: 1, evasion: 0, count: 1 },
-	{ success: 1, evasion: 1, count: 1 },
-	{ success: 1, evasion: 2, count: 1 },
-	{ success: 2, evasion: -3, count: 1 },
-	{ success: 2, evasion: 0, count: 1 },
-	{ success: 3, evasion: 1, count: 1 },
-	{ success: 4, evasion: 2, count: 1 }
-];
+export const defaultOptions: PlotProbabilitiesOptions = {
+	maxIntrigue: 6,
+	maxVigilance: 6
+};
 
-export default plotBag;
+/** A kingdom to tabulate, described by the vigilance of each of its members. */
+export interface KingdomScenario {
+	readonly title: string;
+	/** Vigilance of every kingdom member other than the conspirator. */
+	readonly vigilances: ReadonlyArray<number>;
+}
+
+/**
+ * Plots that target a whole kingdom pool their defence: the average vigilance, rounded down.
+ * Success is resolved once against that pooled defence, but detection is resolved per member,
+ * so bigger kingdoms are steadily harder to keep quiet.
+ */
+export const kingdomScenarios: ReadonlyArray<KingdomScenario> = [
+	{ title: 'Un sol membre, vigilància 2', vigilances: [2] },
+	{ title: 'Dos membres (1/0)', vigilances: [1, 0] },
+	{ title: 'Tres membres homogenis, vigilància 1', vigilances: [1, 1, 1] },
+	{ title: 'Quatre membres homogenis, vigilància 1', vigilances: [1, 1, 1, 1] },
+	{ title: 'Quatre membres repartits (4/2/1/1)', vigilances: [4, 2, 1, 1] },
+	{ title: 'Quatre membres homogenis, vigilància 2', vigilances: [2, 2, 2, 2] },
+	{ title: 'Sis membres homogenis, vigilància 1', vigilances: [1, 1, 1, 1, 1, 1] },
+	{ title: 'Vuit membres homogenis, vigilància 1', vigilances: [1, 1, 1, 1, 1, 1, 1, 1] }
+];

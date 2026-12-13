@@ -1,94 +1,61 @@
-import plotBag, { type PlotToken } from './plot-probabilities.config.ts';
+/**
+ * Prints the odds of the plot resolution system, read straight from the deck.
+ *
+ * Run with `npm run plot-probabilities`. Covers:
+ * - the composition of the deck and the odds per difference level
+ * - plots aimed at one or more players, where a single card resolves both checks
+ * - plots aimed at a whole kingdom, where the defence is pooled but detection is per member
+ */
+
+import {
+	plotDeckSize,
+	plotDifferences,
+	plotResolutionCards,
+	type PlotOutcome
+} from '../src/lib/plot-cards.ts';
+import {
+	defaultOptions,
+	kingdomScenarios,
+	type KingdomScenario,
+	type PlotProbabilitiesOptions
+} from './plot-probabilities.config.ts';
 
 // ---------------------------------------------------------------------------
-// Types
+// Odds, read from the deck
 // ---------------------------------------------------------------------------
 
-interface OutcomeProbabilities {
-	/** The actor's success threshold is met. */
-	readonly succeeds: number;
-	/** The actor's evasion threshold is met. */
-	readonly undetected: number;
-	/** The same token meets both thresholds. */
-	readonly succeedsUndetected: number;
-}
+const minDifference = plotDifferences[0];
+const maxDifference = plotDifferences[plotDifferences.length - 1];
 
-interface Options {
-	readonly maxIntrigue: number;
-	readonly maxVigilance: number;
-}
-
-interface ResultGrid {
-	readonly maxIntrigue: number;
-	readonly maxVigilance: number;
-	/** Indexed by `intrigue - 1` and `vigilance`. */
-	readonly values: ReadonlyArray<ReadonlyArray<OutcomeProbabilities>>;
-}
-
-// ---------------------------------------------------------------------------
-// Bag helpers
-// ---------------------------------------------------------------------------
-
-function totalTokens(bag: ReadonlyArray<PlotToken>): number {
-	return bag.reduce((total, token) => total + token.count, 0);
-}
-
-const MIN_DIFFERENCE = -3;
-const MAX_DIFFERENCE = 3;
-
-/** Caps the difference to the range where the bag defines distinct outcomes. */
+/** Caps the difference to the range where the deck defines distinct outcomes. */
 function clampDifference(difference: number): number {
-	return Math.max(MIN_DIFFERENCE, Math.min(MAX_DIFFERENCE, difference));
+	return Math.max(minDifference, Math.min(maxDifference, difference));
 }
 
-function thresholdProbability(
-	difference: number,
-	bag: ReadonlyArray<PlotToken>,
-	threshold: (token: PlotToken) => number
-): number {
-	const matches = bag.reduce(
-		(total, token) => total + (difference >= threshold(token) ? token.count : 0),
-		0
-	);
-	return matches / totalTokens(bag);
+/** Fraction of the deck whose card meets the predicate at the given difference level. */
+function deckShare(difference: number, matches: (outcome: PlotOutcome) => boolean): number {
+	const level = clampDifference(difference) - minDifference;
+	const count = plotResolutionCards.filter((card) => matches(card[level])).length;
+	return count / plotDeckSize;
 }
 
-/** P(the plot succeeds) for an effective difference. */
-function successProbability(difference: number, bag: ReadonlyArray<PlotToken>): number {
-	return thresholdProbability(difference, bag, (token) => token.success);
-}
+/** P(the plot succeeds) against a target with the given difference. */
+const successProbability = (difference: number): number =>
+	deckShare(difference, (outcome) => outcome.success);
 
-/** P(the actor does not detect the plot) for an effective difference. */
-function evasionProbability(difference: number, bag: ReadonlyArray<PlotToken>): number {
-	return thresholdProbability(difference, bag, (token) => token.evasion);
-}
+/** P(the target does not detect the plot). */
+const evasionProbability = (difference: number): number =>
+	deckShare(difference, (outcome) => !outcome.detected);
 
-/** P(the same token succeeds and evades detection). */
-function cleanSuccessProbability(difference: number, bag: ReadonlyArray<PlotToken>): number {
-	const matches = bag.reduce(
-		(total, token) =>
-			total + (difference >= token.success && difference >= token.evasion ? token.count : 0),
-		0
-	);
-	return matches / totalTokens(bag);
-}
+/** P(the target detects the plot). */
+const detectionProbability = (difference: number): number => 1 - evasionProbability(difference);
 
-function probabilities(
-	intrigue: number,
-	vigilance: number,
-	bag: ReadonlyArray<PlotToken>
-): OutcomeProbabilities {
-	const difference = clampDifference(intrigue - vigilance);
-
-	return {
-		succeeds: successProbability(difference, bag),
-		undetected: evasionProbability(difference, bag),
-		succeedsUndetected: cleanSuccessProbability(difference, bag)
-	};
-}
+/** P(a single card both succeeds and stays unnoticed). */
+const cleanProbability = (difference: number): number =>
+	deckShare(difference, (outcome) => outcome.success && !outcome.detected);
 
 // ---------------------------------------------------------------------------
-// Output
+// Formatting
 // ---------------------------------------------------------------------------
 
 function percent(value: number): string {
@@ -99,98 +66,130 @@ function signed(value: number): string {
 	return value > 0 ? `+${value}` : String(value);
 }
 
-function formatBag(bag: ReadonlyArray<PlotToken>): string {
-	const lines = ['### Plot bag', '', '| Success | Evasion | Copies |', '| ---: | ---: | ---: |'];
-
-	for (const token of bag) {
-		lines.push(
-			`| ${signed(token.success)} or higher | ${signed(token.evasion)} or higher | ${token.count} |`
-		);
-	}
-
-	lines.push(`| **Total** | | **${totalTokens(bag)}** |`, '');
-	return lines.join('\n');
-}
-
-function formatTable(
-	title: string,
-	grid: ResultGrid,
-	pick: (probabilities: OutcomeProbabilities) => number
-): string {
-	const lines = [`### ${title}`, ''];
-	const header = [
-		'Intrigue \\ Vigilance',
-		...Array.from({ length: grid.maxVigilance + 1 }, (_, vigilance) => String(vigilance))
+function table(header: ReadonlyArray<string>, rows: ReadonlyArray<ReadonlyArray<string>>): string {
+	const lines = [
+		`| ${header.join(' | ')} |`,
+		`| ${header.map((_, index) => (index === 0 ? '---' : '---:')).join(' | ')} |`
 	];
-
-	lines.push(`| ${header.join(' | ')} |`);
-	lines.push(`| ${header.map(() => '---').join(' | ')} |`);
-
-	for (let intrigue = 1; intrigue <= grid.maxIntrigue; intrigue += 1) {
-		const cells = [String(intrigue)];
-
-		for (let vigilance = 0; vigilance <= grid.maxVigilance; vigilance += 1) {
-			cells.push(percent(pick(grid.values[intrigue - 1][vigilance])));
-		}
-
-		lines.push(`| ${cells.join(' | ')} |`);
+	for (const row of rows) {
+		lines.push(`| ${row.join(' | ')} |`);
 	}
-
 	lines.push('');
 	return lines.join('\n');
 }
 
-function formatDifferenceTable(grid: ResultGrid): string {
-	const lines = [
-		'### By difference',
-		'',
-		'| Intrigue - vigilance | P(success) | P(not detected) | P(clean success) |',
-		'| ---: | ---: | ---: | ---: |'
-	];
+function formatDeckComposition(): string {
+	const rows = plotDifferences.map((difference) => {
+		const level = difference - minDifference;
+		const cells = (success: number, detected: number) =>
+			plotResolutionCards.filter((card) => {
+				const outcome = card[level];
+				return (outcome.success ? 1 : 0) === success && (outcome.detected ? 1 : 0) === detected;
+			}).length;
 
-	const minDifference = 1 - grid.maxVigilance;
-	const maxDifference = grid.maxIntrigue;
+		return [
+			signed(difference),
+			String(cells(1, 0)),
+			String(cells(1, 1)),
+			String(cells(0, 0)),
+			String(cells(0, 1)),
+			percent(successProbability(difference)),
+			percent(detectionProbability(difference))
+		];
+	});
 
-	for (let difference = minDifference; difference <= maxDifference; difference += 1) {
-		const effectiveDifference = clampDifference(difference);
-		const success = successProbability(effectiveDifference, plotBag);
-		const evasion = evasionProbability(effectiveDifference, plotBag);
-		const clean = cleanSuccessProbability(effectiveDifference, plotBag);
-		lines.push(
-			`| ${signed(difference)} | ${percent(success)} | ${percent(evasion)} | ${percent(clean)} |`
-		);
-	}
-
-	lines.push('', 'Differences outside `-3..+3` are capped to the nearest bound.', '');
-	return lines.join('\n');
+	return (
+		'### Deck composition\n\n' +
+		table(
+			[
+				'Diferència',
+				'Èxit i invisible',
+				'Èxit i detectat',
+				'Fracàs i invisible',
+				'Fracàs i detectat',
+				'P(èxit)',
+				'P(detecció)'
+			],
+			rows
+		)
+	);
 }
 
-function computeGrid(options: Options, bag: ReadonlyArray<PlotToken>): ResultGrid {
-	const values: Array<Array<OutcomeProbabilities>> = [];
+function formatSingleTargetGrid(options: PlotProbabilitiesOptions): string {
+	const header = [
+		'Intrigue \\ Vigilance',
+		...Array.from({ length: options.maxVigilance + 1 }, (_, vigilance) => String(vigilance))
+	];
+	const rows: Array<Array<string>> = [];
 
 	for (let intrigue = 1; intrigue <= options.maxIntrigue; intrigue += 1) {
-		const row: Array<OutcomeProbabilities> = [];
-
+		const row = [String(intrigue)];
 		for (let vigilance = 0; vigilance <= options.maxVigilance; vigilance += 1) {
-			row.push(probabilities(intrigue, vigilance, bag));
+			const difference = clampDifference(intrigue - vigilance);
+			row.push(
+				`${percent(successProbability(difference))} / ${percent(evasionProbability(difference))} / ${percent(cleanProbability(difference))}`
+			);
 		}
-
-		values.push(row);
+		rows.push(row);
 	}
 
-	return {
-		maxIntrigue: options.maxIntrigue,
-		maxVigilance: options.maxVigilance,
-		values
-	};
+	return (
+		'### Contra jugadors: `d = intrigue - vigilance`\n\n' +
+		'Each cell is `P(success) / P(not detected) / P(clean success)`, all from the same card.\n\n' +
+		table(header, rows)
+	);
 }
+
+function formatKingdomScenario(
+	scenario: KingdomScenario,
+	options: PlotProbabilitiesOptions
+): string {
+	const members = scenario.vigilances.length;
+	const total = scenario.vigilances.reduce((sum, vigilance) => sum + vigilance, 0);
+	const defence = Math.floor(total / members);
+
+	const rows: Array<Array<string>> = [];
+	for (let intrigue = 1; intrigue <= options.maxIntrigue; intrigue += 1) {
+		const difference = clampDifference(intrigue - defence);
+		const nobodyDetects = scenario.vigilances.reduce(
+			(product, vigilance) => product * evasionProbability(intrigue - vigilance),
+			1
+		);
+		const expectedWitnesses = scenario.vigilances.reduce(
+			(sum, vigilance) => sum + detectionProbability(intrigue - vigilance),
+			0
+		);
+
+		rows.push([
+			String(intrigue),
+			signed(difference),
+			percent(successProbability(difference)),
+			percent(nobodyDetects),
+			percent(successProbability(difference) * nobodyDetects),
+			expectedWitnesses.toFixed(2)
+		]);
+	}
+
+	return (
+		`#### ${scenario.title}\n\n` +
+		`Defensa del regne: \`floor(${total} / ${members}) = ${defence}\`.\n\n` +
+		table(
+			['Intrigue', 'd', 'P(èxit)', 'P(ningú no detecta)', 'P(èxit invisible)', 'E[testimonis]'],
+			rows
+		)
+	);
+}
+
+// ---------------------------------------------------------------------------
+// CLI
+// ---------------------------------------------------------------------------
 
 function printUsage(): void {
 	console.log(`Usage: node scripts/plot-probabilities.ts [options]
 
 Options:
-  --max-intrigue <n>   Highest intrigue to tabulate (default: 6)
-  --max-vigilance <n>  Highest vigilance to tabulate (default: 6)
+  --max-intrigue <n>   Highest intrigue to tabulate (default: ${defaultOptions.maxIntrigue})
+  --max-vigilance <n>  Highest vigilance to tabulate (default: ${defaultOptions.maxVigilance})
   --help               Show this message`);
 }
 
@@ -203,11 +202,8 @@ function parseNonNegativeInteger(flag: string, raw: string | undefined): number 
 	return value;
 }
 
-function parseOptions(argv: ReadonlyArray<string>): Options {
-	const options = {
-		maxIntrigue: 6,
-		maxVigilance: 6
-	};
+function parseOptions(argv: ReadonlyArray<string>): PlotProbabilitiesOptions {
+	const options = { ...defaultOptions };
 
 	for (let index = 0; index < argv.length; index += 1) {
 		switch (argv[index]) {
@@ -231,38 +227,23 @@ function parseOptions(argv: ReadonlyArray<string>): Options {
 
 function main(): void {
 	const options = parseOptions(process.argv.slice(2));
-	const grid = computeGrid(options, plotBag);
 
-	console.log(formatBag(plotBag));
-	console.log('**Resolution:** `d = intrigue - vigilance`.\n');
 	console.log(
-		'- Each target (and the spy, if involved) draws one token and compares `d` with both thresholds.\n' +
-			'- Success: if `d >= success`, the plot succeeds against that actor.\n' +
-			'- Evasion: if `d >= evasion`, that actor does not detect the plot; otherwise it does.\n' +
-			'- The same draw resolves both checks for that actor; `P(clean success)` is read from the tokens themselves.\n' +
-			'- Each token is returned to the bag afterwards, so different actors draw independently.\n' +
-			'- The two thresholds have the same marginal distribution, so `P(success) = P(evasion)`.\n' +
-			'- The difference is capped to `-3..+3`, so at least 6.25% of the outcomes go against the expected side.\n'
+		'The deck is capped to `-3..+3`, so no difference guarantees success, failure, detection or' +
+			' cover: every level keeps all four combinations possible.\n'
 	);
-	console.log(
-		'**Range:** `d` is capped to `-3..+3`; at both caps, success/evasion is 93.75% and the opposite outcome has a 6.25% chance.\n'
-	);
-	console.log(
-		'**Multiple actors:** each target uses its own `d` and its own token, so success and detection are independent across actors. The spy is the exception: if the plot fails against the spy, it fails against every non-exempt target.\n'
-	);
+	console.log(formatDeckComposition());
+	console.log(formatSingleTargetGrid(options));
 
-	console.log(formatTable('P(plot succeeds)', grid, (probabilities) => probabilities.succeeds));
+	console.log('### Contra el regne\n');
 	console.log(
-		formatTable('P(plot is not detected)', grid, (probabilities) => probabilities.undetected)
+		'The kingdom pools its defence (average vigilance, rounded down), so every member contributes' +
+			' to blocking the plot. Detection is still resolved per member, so a single witness is' +
+			' enough to uncover it.\n'
 	);
-	console.log(
-		formatTable(
-			'P(plot succeeds and is not detected)',
-			grid,
-			(probabilities) => probabilities.succeedsUndetected
-		)
-	);
-	console.log(formatDifferenceTable(grid));
+	for (const scenario of kingdomScenarios) {
+		console.log(formatKingdomScenario(scenario, options));
+	}
 }
 
 main();
