@@ -1308,6 +1308,62 @@ cartes tindran efecte immediat, descartant la carta immediatament després
 de resoldre'n els efectes; d'altres poden tenir un impacte més durador i quedar en joc
 per un o més torns.
 
+## Fase d'accions #actions-phase
+
+En aquesta fase els jugadors executen les seves {actions}, una a una i per torn. Les
+accions no es planifiquen: cada jugador tria la seva quan li arriba el torn.
+
+Seguint l'[](#playing-order), el jugador actiu pot executar una acció d'entre les seves
+cartes, o passar.
+
+Per executar una acció, seguir els passos següents:
+
+1. Si vol, intercanviar cartes o recursos amb els demés jugadors ([Quan es pot fer un
+   intercanvi](#trading-timing))
+2. Anunciar la capacitat als demés jugadors, i ensenyar-los la carta si és una tàctica
+   o un actiu {visible}
+3. Validar que les [](#card-parameters) necessàries estiguin emplenades amb valors vàlids
+4. Pagar el [cost de la capacitat](#capability-cost)
+5. Executar els efectes de la capacitat
+6. Marcar la capacitat com a utilitzada ([](#marking-capabilities))
+7. Descartar la carta si és una tàctica
+
+A continuació, el torn passa al següent jugador en l'{playing-order}.
+
+### Passar #passing-action
+
+Un jugador també pot passar, sense executar cap acció. Quan ho fa, ja no pot tornar a
+actuar fins al torn següent.
+
+El director de joc anota l'ordre en què els jugadors passen: aquest serà
+l'[](#playing-order) del torn següent (veure [](#setting-player-order)).
+
+La fase conclou quan tots els jugadors han passat.
+
+```example
+L'ordre de joc és Jordi, Verònica, Joan i Marta. El Jordi executa una acció i la
+Verònica passa. El Joan executa dues accions seguides, perquè la Verònica ja no juga
+aquest torn. Finalment el Jordi passa, el Joan passa i la Marta passa: com que tots han
+passat, el torn passa a la planificació. L'ordre de joc del torn següent serà el de les
+passades: Verònica, Jordi, Joan i Marta.
+```
+
+### Validar les accions
+
+Abans de pagar el cost, el jugador actiu comprova que les caselles necessàries per
+executar la capacitat estiguin emplenades amb valors vàlids (exceptuant caselles
+opcionals o mútuament excloents). Si no ho estan, la capacitat no es pot declarar: el
+jugador ha de triar-ne una altra o passar. Com que l'error es detecta abans de pagar,
+no hi ha cap penalització.
+
+### Pagar el cost de la capacitat
+
+El jugador actiu retorna el conjunt necessari de recursos del seu cofre a la reserva
+general. Si no disposa de fons suficients, no pot declarar la capacitat.
+
+A l'hora de pagar el cost de la capacitat, utilitzar {favour-label} únicament com a
+últim recurs.
+
 ## Fase de planificació #planning-phase
 
 Durant aquesta fase, els jugadors decideixen en secret quins {secrets} activaran i en
@@ -1372,62 +1428,6 @@ fins que li tornin el cofre.
 
 Un cop tots els jugadors han entregat el seu cofre al director de joc, la fase conclou
 i es procedeix a la fase de secrets.
-
-## Fase d'accions #actions-phase
-
-En aquesta fase els jugadors executen les seves {actions}, una a una i per torn. Les
-accions no es planifiquen: cada jugador tria la seva quan li arriba el torn.
-
-Seguint l'[](#playing-order), el jugador actiu pot executar una acció d'entre les seves
-cartes, o passar.
-
-Per executar una acció, seguir els passos següents:
-
-1. Si vol, intercanviar cartes o recursos amb els demés jugadors ([Quan es pot fer un
-   intercanvi](#trading-timing))
-2. Anunciar la capacitat als demés jugadors, i ensenyar-los la carta si és una tàctica
-   o un actiu {visible}
-3. Validar que les [](#card-parameters) necessàries estiguin emplenades amb valors vàlids
-4. Pagar el [cost de la capacitat](#capability-cost)
-5. Executar els efectes de la capacitat
-6. Marcar la capacitat com a utilitzada ([](#marking-capabilities))
-7. Descartar la carta si és una tàctica
-
-A continuació, el torn passa al següent jugador en l'{playing-order}.
-
-### Passar #passing-action
-
-Un jugador també pot passar, sense executar cap acció. Quan ho fa, ja no pot tornar a
-actuar fins al torn següent.
-
-El director de joc anota l'ordre en què els jugadors passen: aquest serà
-l'[](#playing-order) del torn següent (veure [](#setting-player-order)).
-
-La fase conclou quan tots els jugadors han passat.
-
-```example
-L'ordre de joc és Jordi, Verònica, Joan i Marta. El Jordi executa una acció i la
-Verònica passa. El Joan executa dues accions seguides, perquè la Verònica ja no juga
-aquest torn. Finalment el Jordi passa, el Joan passa i la Marta passa: com que tots han
-passat, el torn passa a la planificació. L'ordre de joc del torn següent serà el de les
-passades: Verònica, Jordi, Joan i Marta.
-```
-
-### Validar les accions
-
-Abans de pagar el cost, el jugador actiu comprova que les caselles necessàries per
-executar la capacitat estiguin emplenades amb valors vàlids (exceptuant caselles
-opcionals o mútuament excloents). Si no ho estan, la capacitat no es pot declarar: el
-jugador ha de triar-ne una altra o passar. Com que l'error es detecta abans de pagar,
-no hi ha cap penalització.
-
-### Pagar el cost de la capacitat
-
-El jugador actiu retorna el conjunt necessari de recursos del seu cofre a la reserva
-general. Si no disposa de fons suficients, no pot declarar la capacitat.
-
-A l'hora de pagar el cost de la capacitat, utilitzar {favour-label} únicament com a
-últim recurs.
 
 ## Fase de secrets #secrets-phase
 
