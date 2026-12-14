@@ -20,13 +20,13 @@ export default {
 			title: 'Reorganitzar el consell',
 			type: 'action',
 			cost: { power: 2 },
-			effects: 'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members}.'
+			effects: 'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members} (excepte a tu).'
 		},
 		{
 			title: 'Sentenciar',
 			type: 'action',
 			effects:
-				'Resoldre un {duel} {power} contra 1+ {kingdom-members}. Cada {kingdom-members} que hagi apostat menys que el {king} és {exiled} o {executed}. Si el {king} és el perdedor del {duel} perd {prestige 1}.'
+				'Resoldre un {duel} {power} contra 1+ {kingdom-members}. Cada {kingdom-members} que hagi apostat menys que el {king} és {exiled} o {executed}. El {king} perd {prestige 1} per cada jugador que hagi apostat més {power} que ell.'
 		}
 	]
 } satisfies OfficeData;
