@@ -235,6 +235,10 @@ Cada indicador es representa amb un valor numèric entre l'1 (desastre) i el 5
 (excel·lència). A l'inici del joc els indicadors comencen amb un valor neutre de 3, però
 diferents cartes i efectes poden moure'ls en una o altra direcció.
 
+Els indicadors no poden sortir d'aquest rang: els augments per sobre de 5 no tenen cap
+efecte, i les reduccions per sota d'1 desencadenen una {insurrection} (veure
+[](#insurreccions)).
+
 ### Efectes sobre la producció
 
 Cada indicador està estretament vinculat a un tipus de recurs, com s'indica a
@@ -285,6 +289,29 @@ serà de {strength 9} (6 + 1 + 2).
 El regne té {stability} 4 i {grace} 5. La Marta utilitza un efecte que mou {stability} a 5
 i {grace} a 4. El pas de {stability} de 4 a 5 l'allunya del centre i costa 2; el pas de
 {grace} de 5 a 4 l'acosta i no costa res. La penalització total és de 2.
+```
+
+Els indicadors tampoc no poden superar el valor màxim de 5. Si un efecte intenta
+augmentar un indicador que ja és a 5, el pas es descarta: l'indicador es manté a 5, no té
+lloc cap efecte i no es paga cap penalització per fricció. Això s'aplica pas a pas: si un
+efecte mou un indicador múltiples vegades o en mou més d'un, els passos que superin el
+màxim no tenen efecte ni cost, però la resta de passos s'apliquen amb normalitat, i el
+cost base de l'efecte es paga igualment.
+
+```example
+El regne té {stability} 5 i {grace} 4. La Marta utilitza una acció que augmenta {stability}
+en 1 i {grace} en 1. L'augment de {stability} no té cap efecte ni comporta fricció, però
+{grace} augmenta a 5 pagant la fricció corresponent (2).
+```
+
+Pel que fa al valor mínim, intentar reduir un indicador que ja és a 1 té la mateixa
+penalització per fricció que passar de 2 a 1 (2 recursos). En comptes d'alterar el valor de
+l'indicador, es resoldrà una {insurrection} tal com s'explica a [](#insurreccions).
+
+```example
+El regne té {wealth} 1. La Dària utilitza un efecte que redueix {wealth} en 1. Com que
+intenta baixar per sota del mínim, haurà de pagar una penalització per fricció de 2
+recursos i, en comptes de reduir {wealth}, es resoldrà una {insurrection}.
 ```
 
 ## Cartes
