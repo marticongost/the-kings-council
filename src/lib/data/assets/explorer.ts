@@ -2,7 +2,7 @@ import type { AssetData } from '#lib/models/cards';
 
 export default {
 	title: 'Explorador',
-	properties: ['retinue', 'maritime'],
+	properties: ['retinue', 'maritime', 'knowledge'],
 	hidden: false,
 	capabilities: [
 		{

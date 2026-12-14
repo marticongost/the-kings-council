@@ -21,6 +21,7 @@ const triggerData: Record<string, TriggerData> = {
 	voting: { title: 'Quan votis una llei' },
 	afterVoting: { title: 'Quan conclogui una votació' },
 	ownerIsExecuted: { title: 'Quan siguis executat' },
+	kingdomMemberExecuted: { title: "Quan s'executi un membre del teu regne" },
 	playerDiscards: { title: 'Quan descartis una carta' },
 	spendingFavour: { title: 'Quan es gasti favor' },
 	afterProductionPhase: { title: 'En concloure la fase de producció' },
