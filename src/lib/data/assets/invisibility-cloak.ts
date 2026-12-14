@@ -8,7 +8,7 @@ export default {
 		{
 			title: 'Passar desapercebut',
 			type: 'constant',
-			effects: 'Repeteix els daus fallits en resoldre els {plots} que hagis iniciat.'
+			effects: '+1 a la {intrigue} als {plots} que iniciïs.'
 		}
 	]
 } satisfies AssetData;
