@@ -46,6 +46,7 @@ export const keywords = {
 	'danger-bag': 'Bossa de perill',
 	'danger-bags': 'Bosses de perill',
 	kingdom: undefined,
+	kingdoms: undefined,
 	player: undefined,
 	players: undefined,
 	visible: undefined,
