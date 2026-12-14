@@ -393,6 +393,25 @@ roben 3, col·locant-les a la {laws-pool}. Durant el joc, els jugadors podran pr
 en {votes} per intentar instaurar una de les lleis de la fila, tal i com s'explica a
 la secció [](#voting).
 
+##### Lleis de privilegi {augments}
+
+Algunes lleis tenen la propietat {privilege} i inclouen una capacitat constant amb la
+paraula clau {augments}, que indica el càrrec del regne que augmenta la llei. La
+capacitat constant no té cap efecte per si sola: la resta de capacitats de la llei es
+consideren una extensió de la carta d'aquest càrrec.
+
+És el jugador que ostenta el càrrec indicat al regne qui pot activar aquestes
+capacitats. La carta de la llei, però, roman a l'espai de lleis en vigor del regne i no
+es trasllada al cofre del jugador: així es pot revocar o comptar per objectius, i només
+el càrrec del regne que va aprovar la llei en rep els beneficis (el mateix càrrec en un
+altre regne no obté les seves capacitats).
+
+Si el càrrec canvia de mans, és el nou titular qui pot activar les capacitats de la
+llei. Si el càrrec no està assignat, les capacitats de la llei no es poden utilitzar, ni
+tan sols pel {king}. Les accions de la llei es marquen i només es poden activar un cop
+per torn com la resta de capacitats ([](#marking-capabilities)); les reaccions es regeixen
+pel seu disparador.
+
 ## Capacitats
 
 Les capacitats representen els diferents efectes associats a les cartes.
@@ -690,6 +709,8 @@ votació:
 
 - **A favor**: si l'opció "a favor" ha acumulat més {power} que l'opció "en contra", la
   carta de llei entra en joc i s'apliquen els seus efectes. Moure-la a la fila de lleis vigents, per recordar que està en vigor.
+  Una mateixa llei no pot estar en vigor més d'un cop en un mateix regne: si ja hi és, la
+  còpia addicional es descarta sense efecte.
 - **En contra**: Si l'opció "en contra" supera els vots de l'opció "a favor", la votació fracassa
   i la llei es descarta sense més efectes.
 - **Empat**: si les opcions "a favor" i "en contra" tenen exactament els mateixos vots, el {king}
