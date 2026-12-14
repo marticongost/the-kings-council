@@ -6,8 +6,9 @@ export default {
 	capabilities: [
 		{
 			type: 'reaction',
-			trigger: 'whenInstigatingDuel',
-			effects: 'Afegeix una marca {input tally 5}.'
+			trigger: 'afterResolvingDuel',
+			effects:
+				'Si has declarat el duel i hi has assignat almenys un recurs, afegeix una marca {input tally 5}.'
 		},
 		{
 			type: 'reaction',

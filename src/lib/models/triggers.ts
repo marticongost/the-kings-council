@@ -4,6 +4,7 @@ interface TriggerData {
 
 const triggerData: Record<string, TriggerData> = {
 	afterDuelDeclared: { title: 'En declarar-se un duel' },
+	afterResolvingDuel: { title: 'Després de resoldre un duel' },
 	afterResolvingAggression: { title: 'Després de resoldre una agressió' },
 	afterResolvingCrisis: { title: 'Després de resoldre una crisi' },
 	whenAcquired: { title: 'En ser adquirida' },
