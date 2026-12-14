@@ -107,6 +107,9 @@ Per cada regne, el seu {king} pren una còpia de cada **carta de càrrec** (exce
 {king}), formant la seva reserva de càrrecs. A continuació, pot assignar un o més d'aquests
 càrrecs als membres del seu regne.
 
+Cada regne té la seva pròpia reserva de càrrecs: un mateix càrrec pot estar assignat a
+jugadors de regnes diferents (per exemple, hi pot haver un {spy} en cada regne).
+
 El {king} no pot ocupar cap altre càrrec: no pot assignar-se a si mateix cap de les cartes
 de la seva reserva, ni pot rebre'n per cap altre efecte del joc. Si un efecte el converteix
 en {king} quan ja té altres càrrecs, ha de renunciar-hi, tal com s'explica a
@@ -785,8 +788,10 @@ Un complot implicarà sempre a múltiples actors:
 - El **destinatari** del complot, que pot ser el regne o un o més jugadors concrets, tal
   i com s'indicarà a la carta. En el cas d'un regne, es considerarà que el complot va
   dirigit a tots els membres del regne.
-- Opcionalment, l'**{spy}**, que pot intercedir en complots dirigits a jugadors del seu
-  regne
+- Opcionalment, els jugadors amb el càrrec d'**{spy}**, que poden detectar qualsevol
+  complot, fins i tot els dirigits a altres regnes o a jugadors d'altres regnes, i protegir
+  els jugadors del seu regne dels complots dirigits contra ells (vegeu
+  [](#countersurveillance))
 
 ### Declarar un complot
 
@@ -817,19 +822,36 @@ probable serà que els complots dirigits contra ells fallin i/o siguin detectats
 
 ### Contraespionatge #countersurveillance
 
-L'{spy} té un paper essencial en la resolució dels complots: a diferència
-dels demés jugadors, la seva {vigilance} té efectes sobre tots els complots dirigits a
-jugadors del seu regne - no només els que es dirigeixin contra ell.
+Els jugadors amb el càrrec d'{spy} tenen un paper essencial en la resolució dels complots.
+D'una banda, la seva {vigilance} té efectes sobre tots els complots dirigits a jugadors
+del seu regne - no només els que es dirigeixin contra ells mateixos. D'altra banda, els
+dona opcions a detectar qualsevol complot, sigui quin sigui el seu destinatari, fins i
+tot els dirigits a altres regnes o a jugadors d'altres regnes. Cada {spy} fa servir la
+seva pròpia {vigilance} de manera independent.
 
-Tanmateix, l'{spy} té la potestat de decidir a quins jugadors vol protegir
-i amb quins farà la vista grossa (_ex. Per què hauria de protegir al Jordi, si va
-guanyant?_). Per fer-ho, annota la llista de destinaris (el regne en conjunt, o un o més
-membres del seu regne) a la mateixa indicació de {vigilance}, a la casella
+Quan un complot va dirigit a un o més jugadors d'un regne, l'{spy} d'aquell regne hi
+intervé com un actor addicional: si el complot fracassa contra l'{spy} (perquè la fila
+del seu test mostra un cadenat), també fracassa contra tots els destinataris d'aquell
+regne, tret que els hagi marcat com a exempts de protecció. Aquesta protecció només
+s'aplica als complots dirigits a jugadors concrets. Quan un complot va dirigit al regne
+sencer, l'{spy} d'aquell regne no hi té cap tracte especial: participa en el test com
+qualsevol altre membre del regne, amb la seva {vigilance} i la seva carta.
+
+La detecció addicional de complots que no van dirigits a jugadors del seu regne és
+independent de l'èxit o el fracàs: la {vigilance} d'un {spy} no impedeix que aquell
+complot tingui èxit ni el fa fracassar, només determina si el detecta. Si un {spy} ja
+participa en el test com a destinatari, membre del regne objectiu o protector dels
+jugadors del seu regne, no cal cap test addicional per a ell. Altrament, el director de
+joc roba una carta addicional per a cada {spy} i només n'ha de consultar la campana
+(vegeu [](#plot-detection)). Si la carta no mostra cap campana, el director de joc no ha
+de donar cap informació a aquell {spy}: ni tan sols que s'ha resolt un complot. Si un
+{spy} és el conspirador, no fa cap tirada de detecció.
+
+Tanmateix, cada {spy} té la potestat de decidir a quins jugadors del seu regne vol
+protegir i amb quins farà la vista grossa (_ex. Per què hauria de protegir al Jordi, si
+va guanyant?_). Per fer-ho, anota la llista de destinaris (el regne en conjunt, o un o
+més membres del seu regne) a la mateixa indicació de {vigilance}, a la casella
 {input kingdom-members}: aquests jugadors quedaran exempts de la seva protecció.
-
-Aquesta protecció només s'aplica als complots dirigits a jugadors concrets. Quan un
-complot va dirigit al regne sencer, l'{spy} no hi té cap tracte especial: participa en el
-test com qualsevol altre membre del regne, amb la seva {vigilance} i la seva carta.
 
 ### Resultat d'un complot
 
@@ -874,15 +896,15 @@ al regne sencer.
 
 #### Contra jugadors
 
-Per a cada destinatari (i l'{spy}, si intervé), calcula la diferència: la {intrigue} que
-el conspirador ha destinat al complot menys la {vigilance} de l'actor.
+Per a cada destinatari (i el {spy} del seu regne, si intervé), calcula la diferència: la
+{intrigue} que el conspirador ha destinat al complot menys la {vigilance} de l'actor.
 
 La diferència es limita a l'interval de -3 a +3: si és superior a +3, es tracta com a +3;
 si és inferior a -3, es tracta com a -3. Així, cap diferència no garanteix l'èxit ni el
 fracàs absolut.
 
-A continuació, cada destinatari (i l'{spy}, si intervé) roba una carta de la baralla i
-consulta la fila que correspongui a la seva diferència:
+A continuació, cada destinatari (i el {spy} del seu regne, si intervé) roba una carta de
+la baralla i consulta la fila que correspongui a la seva diferència:
 
 - **Èxit:** si la fila mostra un cadenat, el complot fracassa contra aquell actor. Si no
   el mostra, el complot té èxit.
@@ -892,6 +914,10 @@ consulta la fila que correspongui a la seva diferència:
 Cada actor roba la seva pròpia carta, de manera que cada destinatari té el seu propi
 resultat: el complot pot tenir èxit contra uns i fracassar contra altres, i pot ser
 detectat per uns i passar desapercebut per altres.
+
+Cada {spy} que no participi ja en el test com a destinatari o protector dels jugadors del
+seu regne també fa la seva pròpia tirada de detecció amb la seva {vigilance}, independent
+de l'èxit o el fracàs del complot (vegeu [](#countersurveillance)).
 
 Com que cada carta resol les dues comprovacions d'un mateix actor, es poden donar les
 quatre combinacions descrites més amunt. Les cartes usades es deixen de banda, cap per
@@ -919,12 +945,11 @@ hi ha com a mínim un 6,25% de probabilitat del resultat contrari: cap complot n
 ni el fracàs garantits.
 
 ```example
-Amb una {intrigue} de 4 contra un destinatari amb {vigilance} 2 i un {spy} amb
-{vigilance} 3, les diferències són +2 i +1 respectivament. El destinatari roba una carta
-i consulta la fila +2: mostra un cadenat i una campana, així que el complot fracassa
+Amb una {intrigue} de 4 contra un destinatari amb {vigilance} 2 i el {spy} del seu regne
+amb {vigilance} 3, les diferències són +2 i +1 respectivament. El destinatari roba una
+carta i consulta la fila +2: mostra un cadenat i una campana, així que el complot fracassa
 contra ell i, a més, el detecta. L'{spy} roba una altra carta i consulta la fila +1: no
-mostra cap icona, així que el complot té èxit contra l'{spy} i passa desapercebut per a
-ell.
+mostra cap icona, així que no bloqueja el complot i aquest passa desapercebut per a ell.
 ```
 
 #### Contra el regne #plot-against-kingdom
@@ -944,6 +969,9 @@ A continuació, resol les dues comprovacions per separat:
 - **Detecció:** per a cada membre del regne que no sigui el conspirador, calcula la seva
   diferència individual ({intrigue} menys la seva {vigilance}) i roba una carta per
   determinar si detecta el complot.
+
+Cada {spy} que no sigui membre del regne objectiu també fa la seva tirada de detecció amb
+la seva {vigilance}, com en qualsevol altre complot (vegeu [](#countersurveillance)).
 
 La probabilitat d'èxit depèn només de la diferència entre la {intrigue} del complot i la
 defensa del regne, mentre que la detecció depèn de la diferència individual de cada
@@ -1004,18 +1032,24 @@ En un complot contra el regne, el complot té èxit o fracassa en conjunt, segon
 la diferència entre la {intrigue} i la defensa del regne: si mostra un cadenat, cap dels
 seus efectes s'aplica.
 
-Els tests resolts contra l'{spy} tenen un tractament especial quan el complot va dirigit a
-jugadors: si el complot fracassa contra l'{spy} (perquè la fila de l'{spy} mostra un
-cadenat), també fracassa contra tota la resta de destinataris - a menys que l'{spy} hagi
-indicat que estaven exempts de protecció, com s'explica a la secció
+Els tests resolts contra un {spy} tenen un tractament especial quan el complot va dirigit a
+jugadors del seu regne: si el complot fracassa contra l'{spy} (perquè la fila del seu test
+mostra un cadenat), també fracassa contra tots els destinataris d'aquell regne - a menys
+que l'{spy} hagi indicat que estaven exempts de protecció, com s'explica a la secció
 [](#countersurveillance).
 
-#### Detecció
+#### Detecció #plot-detection
 
 Un actor detecta el complot si la fila de la seva diferència mostra una campana. Si no la
 mostra, el complot passa desapercebut per a ell. Això val tant per als complots contra
 jugadors com per als complots contra el regne, on cada membre té la seva pròpia
 diferència.
+
+Quan un {spy} fa una tirada de detecció addicional perquè no participa ja en el test com a
+destinatari, membre del regne objectiu o protector dels jugadors del seu regne, només se
+n'ha de consultar la campana i cal ignorar-ne el cadenat: la seva {vigilance} no afecta
+l'èxit ni el fracàs del complot. Si la carta no mostra cap campana, no se li ha de donar
+cap informació.
 
 El director de joc escriurà una nota per cada actor que hagi detectat el complot,
 afegint-la al seu cofre en secret. La nota ha de fer constar:
@@ -1601,7 +1635,7 @@ i afegir-les al cofre del jugador rellevant:
 - Indicar a l'instigador del complot si el seu complot ha tingut èxit
 - Indicar al destinatari del complot la naturalesa dels complots que hagi detectat,
   i el seu instigador (si s'ha detectat)
-- Ídem per qualsevol complot que el {spy} hagi detectat.
+- Ídem per qualsevol complot que hagi detectat un {spy}.
 
 ## Fase d'adquisició #acquisition-phase
 

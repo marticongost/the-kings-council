@@ -13,7 +13,13 @@ export default {
 			title: 'Contraespionatge',
 			type: 'constant',
 			effects:
-				"La teva {vigilance} s'oposar a qualsevol {plot} al regne (no només els dirigits contra tu)."
+				"La teva {vigilance} s'oposa a qualsevol {plot} dirigit a jugadors del teu regne (no només els dirigits contra tu). A més, et permet intentar detectar {plots} dirigits contra altres {kingdoms} o els seus membres."
+		},
+		{
+			title: 'Maquinacions',
+			type: 'action',
+			cost: { intrigue: 1 },
+			effects: 'Guanyar una {tactic}.'
 		}
 	]
 } satisfies OfficeData;
