@@ -105,7 +105,12 @@ Repartir 3 recursos de cada tipus exceptuant el {favour} ({prestige}, {gold}, {p
 
 Per cada regne, el seu {king} pren una còpia de cada **carta de càrrec** (excepte la de
 {king}), formant la seva reserva de càrrecs. A continuació, pot assignar un o més d'aquests
-càrrecs a membres del seu regne.
+càrrecs als membres del seu regne.
+
+El {king} no pot ocupar cap altre càrrec: no pot assignar-se a si mateix cap de les cartes
+de la seva reserva, ni pot rebre'n per cap altre efecte del joc. Si un efecte el converteix
+en {king} quan ja té altres càrrecs, ha de renunciar-hi, tal com s'explica a
+[](#succession-struggle).
 
 Cada càrrec proporciona poder i responsabilitats addicionals al jugador que el rep. El
 {king} haurà de considerar curosament com distribuir aquestes potestats, equilibrant el
@@ -190,6 +195,11 @@ El favor reial només és produit pel {king}: a l'inici del torn, el jugador que
 indirecte sobre els afers del regne, i una eina de negociació important amb els seus
 consellers.
 
+El {favour} és un recurs intercanviable com qualsevol altre (veure [](#intercanvis)). Com
+que el {king} no pot donar-se favor a si mateix, fora dels efectes que n'atorguin
+explícitament, l'única manera que té d'obtenir-ne és intercanviar-lo amb els altres
+jugadors.
+
 ## Indicadors del regne
 
 El regne té un seguit d'_indicadors_ que reflecteixen la seva fortalesa en diferents
@@ -257,8 +267,10 @@ A continuació, la Dària utilitza un efecte de cost {intrigue 2} +
 l'indicador cap al centre (3), no haurà de pagar cap cost addicional.
 ```
 
-Si un mateix efecte fa avançar un indicador múltiples vegades, sumar la penalització per
-fricció de cada pas de forma separada.
+Cada pas de cada indicador que mogui un efecte té la seva pròpia penalització per fricció,
+determinada pel nou valor de l'indicador; només els passos que allunyen l'indicador del
+centre tenen cost. Si un mateix efecte avança un indicador múltiples vegades, o en mou més
+d'un, cal sumar la penalització de cada pas de tots ells de forma separada.
 
 ```example
 L'indicador de {wealth} ha quedat establert en 4. A continuació, el Gerard utilitza un
@@ -267,6 +279,12 @@ pas de 4 a 3 acosta l'indicador al centre, així que no suposa un cost addiciona
 tanmateix, el pas de 3 a 2 i de 2 a 1 l'allunyen, així que haurà de pagar la
 penalització associada a cada un d'aquests passos (1 i 2, respectivament). El cost total
 serà de {strength 9} (6 + 1 + 2).
+```
+
+```example
+El regne té {stability} 4 i {grace} 5. La Marta utilitza un efecte que mou {stability} a 5
+i {grace} a 4. El pas de {stability} de 4 a 5 l'allunya del centre i costa 2; el pas de
+{grace} de 5 a 4 l'acosta i no costa res. La penalització total és de 2.
 ```
 
 ## Cartes
@@ -541,7 +559,7 @@ Els jugadors poden comerciar amb:
 
 - Cartes de tàctica de la seva ma
 - Actius que posseeixin ({visible} visibles o {hidden} ocults)
-- Recursos ({gold}, {power}, {intrigue}, {strength}, {faith})
+- Recursos ({gold}, {power}, {intrigue}, {strength}, {faith}, {favour})
 - Informació (_ex. "et revelaré qui et va robar el torn anterior"_)
 - Promeses (_"ex. et donaré el primer {gold} que obtingui"_, _"votaré a favor teu quan
   es debati la llei X"_)
@@ -710,6 +728,10 @@ a qualsevol altre secret. Cal indicar-hi:
   {kingdom-member}, {players} o {kingdom-members}, segons el complot es pugui dirigir
   a un o múltiples destinataris i a jugadors del regne)
 - La {intrigue-label} que es vol destinar al complot, a la casella {input intrigue} (mínim 1)
+
+La {intrigue-label} destinada al complot és el seu cost: en resoldre'l a la fase de
+secrets, torna a la reserva general tant si el complot té èxit com si fracassa o és
+detectat.
 
 ### Vigilància
 
