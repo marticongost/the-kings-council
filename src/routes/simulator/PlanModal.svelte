@@ -64,6 +64,16 @@
 			font: 'inherit',
 			fontVariantNumeric: 'lining-nums',
 			cursor: 'pointer'
+		},
+		bidHint: {
+			flexShrink: 0,
+			fontFamily: css.fonts.number,
+			fontSize: '0.85em',
+			fontWeight: 900,
+			color: css.palette.sandal
+		},
+		bidHintInvalid: {
+			color: css.palette.red
 		}
 	});
 
@@ -74,6 +84,7 @@
 	import IconButton from '#lib/components/IconButton.svelte';
 	import InlineSvg from '#lib/components/InlineSvg.svelte';
 	import Panel from '#lib/components/Panel.svelte';
+	import { cx } from '@emotion/css';
 	import { provideCapabilityInputs, type CapabilityInputs } from '#lib/components/capabilityinputs';
 	import { getResource } from '#lib/models/resources';
 	import CapabilityPlanner from './CapabilityPlanner.svelte';
@@ -231,6 +242,11 @@
 							</div>
 
 							{#each player.acquisitions as acquisition, index (index)}
+								{@const payable = Math.min(
+									acquisition.gold,
+									player.resources.gold + player.resources.favour
+								)}
+								{@const effective = payable - simulator.assetsHeld(player)}
 								<div class={styles.indication}>
 									<span class={styles.indicationLabel}>Adquisició {index + 1}</span>
 									<select
@@ -259,6 +275,14 @@
 											<InlineSvg class={styles.indicationIcon} src="resources/gold.svg" />
 										{/snippet}
 									</Counter>
+									{#if acquisition.cardId && acquisition.gold > 0}
+										<span
+											class={cx(styles.bidHint, effective <= 0 && styles.bidHintInvalid)}
+											title={`Efectivitat de l'aposta: ${Math.max(0, payable)} − ${simulator.assetsHeld(player)} actius`}
+										>
+											→ {Math.max(0, effective)}
+										</span>
+									{/if}
 								</div>
 							{/each}
 

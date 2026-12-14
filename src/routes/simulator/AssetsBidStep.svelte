@@ -63,6 +63,12 @@
 			marginLeft: 'auto',
 			flexShrink: 0
 		},
+		effective: {
+			flexShrink: 0,
+			fontFamily: css.fonts.number,
+			fontWeight: 900,
+			color: css.palette.sandal
+		},
 		empty: {
 			margin: 0,
 			fontSize: '0.85em',
@@ -106,10 +112,15 @@
 		const rowsFor = (cardId: string) =>
 			offers
 				.filter((offer) => offer.cardId === cardId)
-				.map((offer) => ({ player: offer.player, gold: offer.gold }))
+				.map((offer) => ({
+					player: offer.player,
+					gold: offer.gold,
+					effective: offer.effective,
+					assets: offer.assets
+				}))
 				.sort(
 					(a, b) =>
-						b.gold - a.gold ||
+						b.effective - a.effective ||
 						a.player.resources.prestige - b.player.resources.prestige ||
 						(memberOrder.get(a.player.id) ?? Number.MAX_SAFE_INTEGER) -
 							(memberOrder.get(b.player.id) ?? Number.MAX_SAFE_INTEGER)
@@ -119,7 +130,7 @@
 		const result: Array<{
 			ref: { uid: string; cardId: string };
 			card: Card;
-			rows: Array<{ player: PlayerState; gold: number }>;
+			rows: Array<{ player: PlayerState; gold: number; effective: number; assets: number }>;
 			winner: PlayerState | null;
 			lost: boolean;
 		}> = [];
@@ -184,6 +195,14 @@
 								status={entry.winner?.id === row.player.id ? 'winner' : 'loser'}
 							>
 								<ResourceDisplay class={styles.bid} resource="gold" amount={row.gold} />
+								{#if row.effective !== row.gold}
+									<span
+										class={styles.effective}
+										title={`Aposta efectiva: ${row.effective} (${row.gold} − ${row.assets} actius)`}
+									>
+										→ {row.effective}
+									</span>
+								{/if}
 							</PlayerChip>
 						</li>
 					{/each}

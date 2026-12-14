@@ -407,6 +407,19 @@ cap avall.
 Els actius {hidden} només poden tenir secrets, reaccions i constants: cap de les seves
 capacitats no es declara en veu alta, així que no poden ser {actions}.
 
+Cada jugador pot tenir com a màxim **4 actius {visible}** i **4 actius {hidden}**; els
+dos límits són independents. En adquirir un actiu, el jugador ha de quedar dins del
+límit: si no té una casella lliure del tipus corresponent, descarta immediatament tants
+actius com calgui (el nou o d'altres) fins a tornar-hi, i escull quins es queda.
+Descartar un actiu no dona cap compensació. Els actius descartats es deixen a la pila de
+descarts d'actius, que es recicla quan el piló s'esgota (vegeu [](#prepare-market)).
+
+```example
+La Dària ja té 4 actius {visible}. Guanya una aposta per un actiu {visible} del mercat,
+però no hi cap: ha de descartar immediatament un dels actius visibles (el nou o un dels
+que ja tenia) i quedar-se'n només quatre.
+```
+
 La forma principal d'adquirir actius és la {assets-bid}, que es descriu a una secció
 posterior.
 
@@ -1127,6 +1140,8 @@ cada torn), cal seguir les següents indicacions:
   joc)
 - Les cartes de la fila es roben del piló comú d'{assets}, que barreja actius {visible}
   i {hidden}. Per tant, cada fila pot contenir qualsevol combinació dels dos tipus
+- Si el piló d'{assets} s'esgota, es barregen la pila de descarts d'actius per formar-ne
+  un de nou i es continua robant
 
 ```example
 En una partida de 6 jugadors cada fila del mercat hauria de contenir 5 cartes (6, -1 ja
@@ -1143,6 +1158,34 @@ seves apostes pel torn:
 - Es poden fer entre 0 i 2 apostes: una aposta _principal_ i una de _secundària_, només
   una de principal, o cap
 
+### Efectivitat de l'aposta #bid-effectiveness
+
+Una aposta no es compara pel {gold} escrit, sinó per la seva **efectivitat**: l'{gold}
+apostat menys el nombre total d'actius que l'apostant té quan es resol la ronda ({visible}
+visibles i {hidden} ocults). L'{favour} compta com a {gold}. Així, com més actius té un
+jugador, més difícil li és adquirir-ne de nous.
+
+- Una aposta amb efectivitat 0 o inferior no es fa: s'ignora i no compta com a aposta
+  per la compensació de la {assets-bid}.
+- El guanyador paga l'{gold} apostat, no l'efectivitat: la penalització redueix la
+  capacitat de guanyar l'aposta, no el seu cost.
+- La penalització s'aplica tant a les apostes principals com a les secundàries, i es
+  recalcula a l'inici de cada ronda. Per tant, guanyar l'aposta principal redueix
+  l'efectivitat de l'aposta secundària.
+- La capacitat màxima d'un jugador és, doncs, l'{gold} que té disponible més el
+  {favour}, menys el nombre d'actius que té.
+
+```example
+La Dària té 3 actius i aposta 5 {gold}. La seva aposta té efectivitat 2 (5 − 3). El
+Jordi, que no té cap actiu, aposta 3 {gold}: efectivitat 3. Tot i haver apostat menys
+or, el Jordi guanya l'aposta.
+```
+
+```example
+El Jordi té 1 actiu i guanya l'aposta principal, de manera que ara en té 2. La seva
+aposta secundària de 4 {gold} passa a tenir efectivitat 2 (4 − 2) en comptes de 3.
+```
+
 ### Resolució de les apostes #asset-bid-resolution
 
 Al final del torn, durant la fase de {assets-bid}, el director de joc mira en secret les
@@ -1155,31 +1198,36 @@ fila, comprova els apostants que l'han escollit com el seu objectiu principal:
   apostat més {gold} del que té disponible al cofre, la seva aposta es redueix al {gold}
   disponible (comptar el {favour} com a {gold} en realitzar els còmputs). Ignorar les
   apostes de valor 0.
+- Calcular l'efectivitat de cada aposta restant: l'{gold} apostat menys el nombre
+  d'actius que té el jugador (vegeu [](#bid-effectiveness)). Ignorar les apostes amb
+  efectivitat 0 o inferior.
 - Si no hi ha cap aposta principal per l'actiu, ignorar-lo
-- Si un jugador ha fet una aposta en {gold} més alta que la de qualsevol altre jugador -
-  o si és l'únic apostant - guanya l'aposta immediatament
-- Si dos o més jugadors han fet apostes per l'actiu del mateix valor en {gold}, el
+- Si un jugador té l'efectivitat més alta que la de qualsevol altre jugador - o si és
+  l'únic apostant - guanya l'aposta immediatament
+- Si dos o més jugadors han fet apostes per l'actiu amb la mateixa efectivitat, el
   guanyador de l'aposta serà el jugador amb el valor de {prestige} més baix. En cas que
   dos o més jugadors segueixin empatats, l'aposta acabarà en empat.
 
-El director de joc retorna a la reserva el {gold} invertit per cada un dels guanyadors,
-i afegeix la seva carta seleccionada al cofre del jugador. Les apostes no guanyadores no
-tenen cap cost.
+El director de joc retorna a la reserva l'{gold} invertit per cada un dels guanyadors
+(l'aposta, no l'efectivitat), i afegeix la seva carta seleccionada al cofre del jugador.
+Les apostes no guanyadores no tenen cap cost.
 
 A continuació, es resol una segona ronda d'apostes, corresponent a les **apostes
 secundàries**. Funciona exactament igual que la principal, però es tenen en compte
-únicament les apostes _secundàries_.
+únicament les apostes _secundàries_. Com que l'efectivitat es recalcula a l'inici de cada
+ronda, els actius adquirits a la primera ronda compten per les apostes secundàries.
 
 Això obre diverses possibilitats als jugadors:
 
 - Poden fer dos intents per adquirir un mateix actiu (fins i tot canviant el {gold}
   apostat en segona instància)
 - Poden intentar optar per un premi de consolació si el seu objectiu principal falla
-- Poden intentar adquirir múltiples actius (si tenen molts diners!)
+- Poden intentar adquirir múltiples actius, si tenen prou diners i els queden caselles
+  lliures
 
-Cada jugador que hagi fet com a mínim una aposta durant la {assets-bid} i no n'hagi
-guanyat cap rep 1 {favour} com a compensació. Els jugadors que no hagin apostat no
-reben aquesta compensació.
+Cada jugador que hagi fet com a mínim una aposta vàlida (amb efectivitat positiva)
+durant la {assets-bid} i no n'hagi guanyat cap rep 1 {favour} com a compensació. Els
+jugadors que no hagin apostat no reben aquesta compensació.
 
 Resoltes les dues rondes, les cartes que encara quedin a la primera fila es descarten,
 i es prepara el mercat de nou (fent que la segona fila passi a ser la primera, i robant

@@ -1,4 +1,11 @@
 import { cardsCatalog } from '#lib/data/catalog';
+import {
+	assetSlots,
+	assetsOverLimit,
+	bidEffectiveness,
+	canAcquireAsset,
+	type AssetSlots
+} from '#lib/models/assetcaps';
 import { ConcreteCapability, type CapabilityType } from '#lib/models/capabilities';
 import { CardCapability } from '#lib/models/cardcapabilities';
 import { type Card, type Crisis, type CardType } from '#lib/models/cards';
@@ -56,6 +63,7 @@ import {
 	planListOf,
 	zoneKey,
 	type Acquisition,
+	type AssetBidOffer,
 	type CardRef,
 	type CrisisDifficulty,
 	type DrawnCrisisToken,
@@ -1137,6 +1145,32 @@ export class SimulatorState {
 		return undefined;
 	}
 
+	/** The cards a player holds in hand: assets, tactics, the house and the goals. */
+	private heldCards(player: PlayerState): Array<Card> {
+		const cards: Array<Card> = [];
+		for (const ref of player.hand) {
+			const card = this.cardOf(ref);
+			if (card) cards.push(card);
+		}
+		return cards;
+	}
+
+	/** The assets a player holds, counted by visibility. */
+	assetSlotsOf(player: PlayerState): AssetSlots {
+		return assetSlots(this.heldCards(player));
+	}
+
+	/** The assets a player holds beyond the limit, by visibility; zero when they fit. */
+	assetsOverLimitOf(player: PlayerState): AssetSlots {
+		return assetsOverLimit(this.heldCards(player));
+	}
+
+	/** How many assets a player holds, of both visibilities, as the bid effectiveness counts them. */
+	assetsHeld(player: PlayerState): number {
+		const slots = this.assetSlotsOf(player);
+		return slots.visible + slots.hidden;
+	}
+
 	// Kingdoms
 
 	addKingdom(): string {
@@ -1880,11 +1914,12 @@ export class SimulatorState {
 
 	/**
 	 * The corrected offers of one bidding round: one per player, holding the asset they
-	 * declared and the gold they can actually pay. Favour counts as gold for the
-	 * correction, and offers of value zero (or with no asset) are ignored.
+	 * declared, the gold they can actually pay and the effectiveness bids are compared by.
+	 * Favour counts as gold for the correction, and bids whose effectiveness is zero or
+	 * less (or that name no asset) are ignored.
 	 */
-	assetBidOffers(index: number): Array<{ player: PlayerState; cardId: string; gold: number }> {
-		const offers: Array<{ player: PlayerState; cardId: string; gold: number }> = [];
+	assetBidOffers(index: number): Array<AssetBidOffer> {
+		const offers: Array<AssetBidOffer> = [];
 		for (const player of this.players) {
 			const acquisition = player.acquisitions[index];
 			if (!acquisition?.cardId) continue;
@@ -1892,23 +1927,25 @@ export class SimulatorState {
 				0,
 				Math.min(Math.round(acquisition.gold), player.resources.gold + player.resources.favour)
 			);
-			if (gold <= 0) continue;
-			offers.push({ player, cardId: acquisition.cardId, gold });
+			const assets = this.assetsHeld(player);
+			const effective = bidEffectiveness(gold, assets);
+			if (effective <= 0) continue;
+			offers.push({ player, cardId: acquisition.cardId, gold, effective, assets });
 		}
 		return offers;
 	}
 
 	/**
 	 * The single winner of an asset's bidding round, or null when there is none: the
-	 * highest offer wins, ties are broken by the lowest prestige, and a tie that
+	 * most effective bid wins, ties are broken by the lowest prestige, and a tie that
 	 * remains after that leaves the asset unresolved.
 	 */
 	assetBidWinner(index: number, cardId: string): PlayerState | null {
 		const offers = this.assetBidOffers(index).filter((offer) => offer.cardId === cardId);
 		if (offers.length === 0) return null;
 
-		const maxGold = Math.max(...offers.map((offer) => offer.gold));
-		const highest = offers.filter((offer) => offer.gold === maxGold);
+		const maxEffective = Math.max(...offers.map((offer) => offer.effective));
+		const highest = offers.filter((offer) => offer.effective === maxEffective);
 		if (highest.length === 1) return highest[0].player;
 
 		const minPrestige = Math.min(...highest.map((offer) => offer.player.resources.prestige));
@@ -2551,17 +2588,9 @@ export class SimulatorState {
 			}
 			this.market = [];
 
-			this.dealToMarket('asset', rowSize);
+			// Drawing through the deck helper recycles the discards once the asset pile runs out.
+			this.market.push(...this.drawFromDeck('asset', rowSize));
 		});
-	}
-
-	/** Deals up to `count` cards from a deck onto the market. */
-	private dealToMarket(deckId: DeckId, count: number): void {
-		const deck = this.decks[deckId];
-		for (let dealt = 0; dealt < count && deck.length > 0; dealt += 1) {
-			const ref = deck.pop();
-			if (ref) this.market.push(ref);
-		}
 	}
 
 	// Offices
@@ -2706,8 +2735,11 @@ export class SimulatorState {
 
 	private canPlace(card: Card, target: Zone): boolean {
 		switch (target.kind) {
-			case 'hand':
-				return true;
+			case 'hand': {
+				if (card.type !== 'asset') return true;
+				const player = this.players.find((candidate) => candidate.id === target.playerId);
+				return player ? canAcquireAsset(this.heldCards(player), card.hidden) : false;
+			}
 			case 'laws':
 				return card.type === 'law';
 			case 'market':

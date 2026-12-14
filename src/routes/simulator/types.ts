@@ -239,6 +239,18 @@ export interface Acquisition {
 	gold: number;
 }
 
+/** An asset bid, evaluated against the bidder's funds and the assets they hold. */
+export interface AssetBidOffer {
+	player: PlayerState;
+	cardId: string;
+	/** The gold bid, limited to what the player can pay (favour counted as gold). */
+	gold: number;
+	/** The gold bid minus the assets held: the value bids are compared by. */
+	effective: number;
+	/** Assets the player held when the bid was evaluated. */
+	assets: number;
+}
+
 /** The side of a law vote a player takes. */
 export type VoteSide = 'for' | 'against';
 

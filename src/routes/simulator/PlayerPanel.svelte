@@ -4,10 +4,12 @@
 	const getStyles = css.declare({
 		headerControls: {
 			marginLeft: 'auto',
-			...css.row('md')
+			...css.row('md'),
+			flexWrap: 'wrap'
 		},
 		indicators: {
-			...css.row('sm')
+			...css.row('sm'),
+			flexWrap: 'wrap'
 		},
 		indicator: {
 			...css.row('xs')
@@ -25,6 +27,9 @@
 			fontFamily: css.fonts.number,
 			position: 'relative',
 			top: '-0.1em'
+		},
+		overLimit: {
+			color: css.palette.red
 		},
 		buttons: {
 			...css.row('xs')
@@ -62,6 +67,8 @@
 	import IconButton from '#lib/components/IconButton.svelte';
 	import InlineSvg from '#lib/components/InlineSvg.svelte';
 	import Panel from '#lib/components/Panel.svelte';
+	import { cx } from '@emotion/css';
+	import { hiddenAssetLimit, visibleAssetLimit } from '#lib/models/assetcaps';
 	import type { Card } from '#lib/models/cards';
 	import { getResource } from '#lib/models/resources';
 	import Counter from './Counter.svelte';
@@ -88,6 +95,8 @@
 	const contributionTotal = $derived(
 		playerResourceTypes.reduce((sum, resource) => sum + (player.contribution[resource] ?? 0), 0)
 	);
+	const assets = $derived(simulator.assetSlotsOf(player));
+	const overflow = $derived(simulator.assetsOverLimitOf(player));
 
 	function onclick(event: MouseEvent) {
 		event.stopPropagation();
@@ -175,6 +184,26 @@
 				>
 					<InlineSvg class={styles.indicatorIcon} src="ui/crisis-defense.svg" />
 					<span class={styles.indicatorValue}>{contributionTotal}</span>
+				</span>
+				<span
+					class={styles.indicator}
+					title={`Actius visibles: ${assets.visible}/${visibleAssetLimit}`}
+					aria-label={`Actius visibles: ${assets.visible}/${visibleAssetLimit}`}
+				>
+					<InlineSvg class={styles.indicatorIcon} src="keywords/visible.svg" />
+					<span class={cx(styles.indicatorValue, overflow.visible > 0 && styles.overLimit)}>
+						{assets.visible}/{visibleAssetLimit}
+					</span>
+				</span>
+				<span
+					class={styles.indicator}
+					title={`Actius ocults: ${assets.hidden}/${hiddenAssetLimit}`}
+					aria-label={`Actius ocults: ${assets.hidden}/${hiddenAssetLimit}`}
+				>
+					<InlineSvg class={styles.indicatorIcon} src="keywords/hidden.svg" />
+					<span class={cx(styles.indicatorValue, overflow.hidden > 0 && styles.overLimit)}>
+						{assets.hidden}/{hiddenAssetLimit}
+					</span>
 				</span>
 			</div>
 			<div class={styles.buttons}>
