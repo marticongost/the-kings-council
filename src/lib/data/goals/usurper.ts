@@ -11,9 +11,14 @@ export default {
 		},
 		{
 			type: 'reaction',
-			trigger: 'gameEnd',
+			trigger: 'gameStart',
 			effects:
-				'Si durant la partida has estat coronat com a {king} del teu regne inicial, guanya {prestige 5}.'
+				'Escull un {input kingdom}. Marca la casella {input check} quan siguis coronat com a {king} del {kingdom} escollit.'
+		},
+		{
+			type: 'reaction',
+			trigger: 'gameEnd',
+			effects: 'Si la casella està marcada, guanya {prestige 5}.'
 		}
 	]
 } satisfies GoalData;

@@ -8,6 +8,12 @@
 		selected: {
 			outline: `2px solid ${css.palette.cedar}88`,
 			outlineOffset: '-2px'
+		},
+		hint: {
+			margin: 0,
+			fontSize: '0.85em',
+			fontStyle: 'italic',
+			color: css.text.subtleColor
 		}
 	});
 
@@ -74,6 +80,12 @@
 			/>
 		</div>
 	{/snippet}
+
+	<p class={styles.hint}>
+		Els jugadors sense regne no tenen indicadors ni poden complir objectius que depenguin d'un
+		regne. Les crisis que depenen d'un indicador se substitueixen per una altra crisi de la reserva
+		general.
+	</p>
 
 	<PlayerGroup {simulator} players={independents} emptyLabel="Cap jugador sense regne" />
 </Panel>

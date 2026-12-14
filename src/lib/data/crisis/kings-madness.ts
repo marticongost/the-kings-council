@@ -1,4 +1,5 @@
 import type { CrisisData } from '#lib/models/cards';
+import { kingdomlessCrisisReaction } from '../reusable-definitions';
 
 export default {
 	title: 'La bogeria del rei',
@@ -10,11 +11,5 @@ export default {
 	highestContributionReward: '{prestige 1}, inicia una {succession-struggle}',
 	penalty:
 		'Els {kingdom-stats} intercanvien el seu valor amb el següent indicador. Els subdits passen les seves {tactics} i {offices} al següent {kingdom-member}.',
-	capabilities: [
-		{
-			type: 'reaction',
-			trigger: 'whenRevealed',
-			effects: 'Si no hi ha {king}, descartar la carta i robar-ne una altra.'
-		}
-	]
+	capabilities: [kingdomlessCrisisReaction()]
 } satisfies CrisisData;

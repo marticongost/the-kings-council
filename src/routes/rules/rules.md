@@ -133,7 +133,11 @@ cartes en fila a l'espai dedicat del taulell.
 
 Separar les cartes de crisis i les cartes d'esdeveniment en dos pilons. Barrejar cada
 un dels pilons. Per cada regne, robar 4 cartes de crisis i 4 cartes d'esdeveniment;
-barrejar-les per formar la pila de destí del regne.
+barrejar-les per formar la pila de destí del regne. Si hi ha jugadors sense regne, el
+seu grup també rep una pila de destí, preparada de la mateixa manera.
+
+Les cartes de crisis que no es reparteixen formen la reserva general de crisis, d'on es
+poden substituir les crisis que no es poden resoldre (vegeu [](#kingdomless-players)).
 
 ## Recursos
 
@@ -383,6 +387,11 @@ estable!"_).
 
 Cada objectiu estableix una o més condicions a complir, i un número de punts de
 {prestige} prestigi que el seu propietari guanyarà si les compleix.
+
+Llevat que la mateixa carta indiqui una altra cosa, els objectius que fan referència a un
+regne (als seus {kingdom-stats}, als seus {kingdom-members}, a les seves lleis o a la seva
+posició respecte dels altres regnes) no es poden complir si el jugador no forma part de
+cap regne al final de la partida.
 
 #### Tàctiques
 
@@ -1097,6 +1106,10 @@ Consultant la carta de la crisi, veu que cal afegir {danger 3} al total. El
 {danger-label} final serà de 7 ({danger 1} + {danger 2} + {danger 1} + {danger 3}).
 ```
 
+Les crisis en la dificultat de les quals intervé un {kingdom-stat} no s'apliquen als
+jugadors sense regne: en revelar-se per a ells, la carta es descarta i se substitueix per
+una altra crisi de la reserva general de crisis (vegeu [](#kingdomless-players)).
+
 ### Resultat de la crisi #crisis-result
 
 Un cop s'hagin comptabilitzat tots els recursos, el director de joc els compara amb el
@@ -1342,6 +1355,21 @@ per cada repetició es paga independentment.
 Un cop els jugadors ja no puguin o vulguin seguir pagant per repetir els daus, els jugadors han
 d'acceptar els daus tal com hagin quedat i aplicar el resultat de la insurrecció.
 
+## Jugadors sense regne #kingdomless-players
+
+Els jugadors que no pertanyen a cap regne es tracten conjuntament com un regne anònim a
+efectes de l'[ordre de joc](#kingdom-playing-order) i de la [fase de destí](#fate-phase),
+però no tenen {king} ni {kingdom-stats}.
+
+Les crisis que depenen d'un {kingdom-stat} per establir el seu repte no es poden resoldre
+sense regne: en revelar-se per a aquest grup, la carta es descarta i se substitueix per
+una altra crisi de la reserva general de crisis. Així la pila de destí conserva sempre
+la mateixa mida, i la substitució no compta com una crisi resolta a efectes d'actualitzar
+la bossa de perill.
+
+Llevat que la mateixa carta indiqui una altra cosa, els objectius que fan referència a un
+regne no es poden complir si el jugador no forma part de cap regne al final de la partida.
+
 ## Execució de jugadors
 
 Algunes capacitats de les cartes poden resultar en un jugador sent executat. Quan això
@@ -1386,7 +1414,8 @@ A continuació s'explica cada una d'aquestes fases en detall.
 
 El director de joc revela una carta de la pila de destí per cada un dels regnes del
 joc. Si un o més jugadors no pertanyen a cap regne, es tracten com si formessin part
-d'un regne format per aquests jugadors.
+d'un regne format per aquests jugadors, sense {king} ni {kingdom-stats} (vegeu
+[](#kingdomless-players)).
 
 ```example
 Al principi del torn, hi ha 4 jugadors que formen part d'un regne, 3 que formen part
@@ -1697,7 +1726,9 @@ guanyador (veure a continuació).
 Els jugadors revelen tots els seus recursos i cartes {hidden}. A continuació, en
 {playing-order}, cada jugador s'alterna per activar una de les seves reaccions
 _Al final de la partida_ - incloent aquelles proporcionades pels seus objectius
-personals i col·lectius.
+personals i col·lectius. Llevat que la mateixa carta indiqui una altra cosa, els
+objectius que fan referència a un regne no es poden complir si el jugador no forma part
+de cap regne en aquest moment (vegeu [](#kingdomless-players)).
 
 Un cop els jugadors hagin resolt aquests efectes es compara el seu {prestige-label}.
 El jugador amb el valor més alt guanya. En cas d'empat els jugadors comparteixen la

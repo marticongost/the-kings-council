@@ -3,39 +3,50 @@ import type { ActionSpec, ConstantSpec, ReactionSpec } from '../models/capabilit
 import type { KingdomStatType } from '../models/kingdomstats.ts';
 import type { PropertyId } from '../models/properties.ts';
 
-export function highKingdomStatGoalReaction(stat: KingdomStatType): ReactionSpec {
+export const kingdomlessGoalClause =
+	'Si no formes part de cap regne al final de la partida, no pots complir aquest objectiu.';
+
+export function kingdomGoalReaction(effects: string): ReactionSpec {
 	return {
 		type: 'reaction',
 		trigger: 'gameEnd',
-		effects: `Guanya {prestige 2} si {${stat}} del teu regne és 4, o {prestige 4} si és 5.`
+		effects: `${effects} ${kingdomlessGoalClause}`
 	};
 }
 
-export function lowKingdomStatGoalReaction(stat: KingdomStatType): ReactionSpec {
+export function kingdomlessCrisisReaction(): ReactionSpec {
 	return {
 		type: 'reaction',
-		trigger: 'gameEnd',
-		effects: `Guanya {prestige 2} si {${stat}} del teu regne és 2, o {prestige 4} si és 1.`
+		trigger: 'whenRevealed',
+		effects: 'Si no hi ha {king}, substituir la carta per una altra crisi de la reserva general.'
 	};
+}
+
+export function highKingdomStatGoalReaction(stat: KingdomStatType): ReactionSpec {
+	return kingdomGoalReaction(
+		`Guanya {prestige 2} si {${stat}} del teu regne és 4, o {prestige 4} si és 5.`
+	);
+}
+
+export function lowKingdomStatGoalReaction(stat: KingdomStatType): ReactionSpec {
+	return kingdomGoalReaction(
+		`Guanya {prestige 2} si {${stat}} del teu regne és 2, o {prestige 4} si és 1.`
+	);
 }
 
 export function resourceHigherThanKingdomStatGoalReaction(
 	kingdomStat: KingdomStatType,
 	resource: ResourceType
 ): ReactionSpec {
-	return {
-		type: 'reaction',
-		trigger: 'gameEnd',
-		effects: `Si {${resource}} > {${kingdomStat}}, guanya tant {prestige} com la diferència (màxim 5).`
-	};
+	return kingdomGoalReaction(
+		`Si {${resource}} > {${kingdomStat}}, guanya tant {prestige} com la diferència (màxim 5).`
+	);
 }
 
 export function biggestHoarderGoalReaction(kind: string): ReactionSpec {
-	return {
-		type: 'reaction',
-		trigger: 'gameEnd',
-		effects: `Si tens més ${kind} que qualsevol altre jugador del teu regne i en tens com a mínim 1, guanya {prestige} igual a {kingdom-members} (màxim 5).`
-	};
+	return kingdomGoalReaction(
+		`Si tens més ${kind} que qualsevol altre jugador del teu regne i en tens com a mínim 1, guanya {prestige} igual a {kingdom-members} (màxim 5).`
+	);
 }
 
 export function biggestHoarderHouseReward(
