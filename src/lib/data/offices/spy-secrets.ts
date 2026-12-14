@@ -13,9 +13,8 @@ export default {
 		{
 			title: 'Conspirar',
 			type: 'secret',
-			cost: { intrigue: '{kingdom-stat-friction}' },
 			effects:
-				'Resoldre un {plot} {input intrigue} contra el teu regne. Si té èxit, incrementar {input kingdom-stat} en 1, disminuir {input kingdom-stat} en 1.'
+				'Resoldre un {plot} {input intrigue} contra el teu regne. Si té èxit, incrementar {input kingdom-stat} en 1 i disminuir {input kingdom-stat} en 1 (has de pagar {intrigue}={kingdom-stat-friction}).'
 		}
 	]
 } satisfies OfficeData;
