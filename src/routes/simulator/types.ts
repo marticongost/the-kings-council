@@ -324,6 +324,8 @@ export interface KingdomState {
 	crisisDifficulty: CrisisDifficulty | null;
 	/** The kingdom's crisis token bag, from which the difficulty of its crises is drawn. */
 	crisisBag: CrisisBag;
+	/** Crises the kingdom has resolved, which sets the composition of its bag. */
+	crisesResolved: number;
 	/** Any card attached to the kingdom, including its unassigned offices. */
 	cards: Array<CardRef>;
 	/** The kingdom's face-down fate deck, holding its crisis and event cards. */
@@ -359,6 +361,8 @@ export interface SerializedKingdom {
 	};
 	/** Tokens in the kingdom's crisis bag. */
 	crisisBag?: CrisisBag;
+	/** Crises the kingdom has resolved, which sets the composition of its bag. */
+	crisesResolved?: number;
 	cards?: Array<string>;
 	/** Card ids in the kingdom's fate deck. */
 	fate?: Array<string>;

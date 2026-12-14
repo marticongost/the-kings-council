@@ -1,26 +1,26 @@
 <script lang="ts" module>
 	import {
-		crisisBagForTurn,
+		crisisBagForCrisis,
 		getCrisisTokens,
-		perTurnCrisisBagChanges,
+		maxCrises,
+		perCrisisBagChanges,
 		type CrisisToken
 	} from '#lib/models/crisis-tokens';
-	import { maxTurn, minTurn } from '#lib/models/turns';
 	import * as css from '#lib/styles';
 
-	const turns = Array.from({ length: maxTurn - minTurn + 1 }, (_, index) => minTurn + index);
+	const crises = Array.from({ length: maxCrises }, (_, index) => index + 1);
 	const tokens = getCrisisTokens();
-	const bags = new Map(turns.map((turn) => [turn, crisisBagForTurn(turn)] as const));
+	const bags = new Map(crises.map((crisis) => [crisis, crisisBagForCrisis(crisis)] as const));
 
 	const getStyles = css.declare({
-		// Fixed layout, so every turn column gets the same width.
+		// Fixed layout, so every crisis column gets the same width.
 		dangerBagComposition: {
 			tableLayout: 'fixed'
 		},
 		tokenColumn: {
 			width: '9em'
 		},
-		turn: {
+		crisis: {
 			textAlign: 'center',
 			fontFamily: css.fonts.number
 		},
@@ -56,9 +56,9 @@
 
 	const styles = getStyles();
 
-	/** How many tokens of a kind a turn adds to the bag, or takes from it. */
-	function deltaOf(token: CrisisToken, turn: number): number {
-		const changes = perTurnCrisisBagChanges[turn];
+	/** How many tokens of a kind a crisis adds to the bag, or takes from it. */
+	function deltaOf(token: CrisisToken, crisis: number): number {
+		const changes = perCrisisBagChanges[crisis];
 		if (!changes) return 0;
 		return changes.additions.get(token) - changes.removals.get(token);
 	}
@@ -78,18 +78,18 @@
 <Table {...standardAttributes(attributes, styles.dangerBagComposition)}>
 	<colgroup>
 		<col class={styles.tokenColumn} />
-		{#each turns as turn (turn)}
+		{#each crises as crisis (crisis)}
 			<col />
 		{/each}
 	</colgroup>
 	<thead>
 		<tr>
 			<th rowspan="2">Fitxa</th>
-			<th colspan={turns.length}>Torn</th>
+			<th colspan={crises.length}>Crisi</th>
 		</tr>
 		<tr>
-			{#each turns as turn (turn)}
-				<th class={styles.turn}>{turn}</th>
+			{#each crises as crisis (crisis)}
+				<th class={styles.crisis}>{crisis}</th>
 			{/each}
 		</tr>
 	</thead>
@@ -99,10 +99,10 @@
 				<th class={styles.token}>
 					<CrisisTokenLabel {token} />
 				</th>
-				{#each turns as turn (turn)}
-					{@const delta = deltaOf(token, turn)}
+				{#each crises as crisis (crisis)}
+					{@const delta = deltaOf(token, crisis)}
 					<td class={styles.cell}>
-						<span class={styles.amount}>{bags.get(turn)?.[token.id] ?? 0}</span>
+						<span class={styles.amount}>{bags.get(crisis)?.[token.id] ?? 0}</span>
 						{#if delta !== 0}
 							<sup class={cx(styles.delta, delta > 0 ? styles.deltaGain : styles.deltaLoss)}>
 								{delta > 0 ? '+' : ''}{delta}

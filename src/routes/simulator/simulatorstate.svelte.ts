@@ -16,11 +16,13 @@ import { getResource } from '#lib/models/resources';
 import type { ResourceSpec } from '#lib/models/resourcesets';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import {
-	changeCrisisBagTurn,
-	crisisBagForTurn,
+	changeCrisisBag,
+	crisisBagForCrisis,
 	drawFromCrisisBag,
 	getCrisisToken,
+	initialCrisisBagCounts,
 	isCrisisTokenId,
+	maxCrises,
 	returnToCrisisBag,
 	type CrisisBag,
 	type CrisisToken
@@ -85,7 +87,10 @@ import {
 
 export const simulatorStorageKey = 'the-kings-council:simulator:v1';
 
-const snapshotVersion = 10;
+const snapshotVersion = 11;
+
+/** Snapshot version in which the crisis bag became per crisis instead of per turn. */
+const crisisBagVersion = 11;
 
 /** Snapshot version in which the crisis token set last changed. */
 const crisisTokensVersion = 9;
@@ -190,6 +195,7 @@ function copyGameState(state: GameStateCopy): GameStateCopy {
 					}
 				: null,
 			crisisBag: { ...kingdom.crisisBag },
+			crisesResolved: kingdom.crisesResolved,
 			cards: copyRefs(kingdom.cards),
 			fateDeck: copyRefs(kingdom.fateDeck)
 		})),
@@ -249,8 +255,11 @@ function startingResources(): PlayerResources {
 /** Tactic cards a new player is dealt. */
 const startingTacticCount = 3;
 
-/** Crisis and event cards dealt to the fate deck of each new kingdom. */
-const fateCardsPerType = 5;
+/**
+ * Crisis and event cards dealt to the fate deck of each new kingdom: one crisis card per
+ * crisis a kingdom faces, and as many event cards.
+ */
+const fateCardsPerType = maxCrises;
 
 /** Cards that live in a kingdom's fate deck instead of the shared piles. */
 function isFateCard(card: Card): boolean {
@@ -949,15 +958,11 @@ export class SimulatorState {
 
 	/**
 	 * Moves the game to another turn. Every kingdom takes back the tokens it drew for its
-	 * crisis, and its bag changes as the turns passed through indicate.
+	 * crisis.
 	 */
 	private changeTurn(turn: number): void {
-		const from = this.turn;
 		this.turn = turn;
-		for (const kingdom of this.kingdoms) {
-			this.returnCrisisTokens(kingdom);
-			changeCrisisBagTurn(kingdom.crisisBag, from, turn);
-		}
+		for (const kingdom of this.kingdoms) this.returnCrisisTokens(kingdom);
 	}
 
 	// Players
@@ -1184,8 +1189,9 @@ export class SimulatorState {
 				crisisDefense: 0,
 				crisisPaid: false,
 				crisisDifficulty: null,
-				// A kingdom joining later starts from the bag of the current turn.
-				crisisBag: crisisBagForTurn(this.turn),
+				// A kingdom joining later starts from the bag of the first crisis.
+				crisisBag: initialCrisisBagCounts(),
+				crisesResolved: 0,
 				cards: createOfficeRefs(),
 				fateDeck: this.drawFateDeck()
 			});
@@ -1350,14 +1356,17 @@ export class SimulatorState {
 	 * Fixes the difficulty of each kingdom's crisis the first time it is revealed, drawing a
 	 * token from the kingdom's bag for each of its members, so that later changes such as a
 	 * player leaving the kingdom do not alter it. Clears it with the crisis, returning the
-	 * drawn tokens to the bag, so that the next one is drawn when it is revealed.
+	 * drawn tokens to the bag and moving the bag on to its next composition, so that the
+	 * next crisis draws from the bag that follows.
 	 */
 	private fixCrisisDifficulties(): void {
 		for (const kingdom of this.kingdoms) {
 			const ref = kingdom.cards.find((candidate) => this.cardOf(candidate)?.type === 'crisis');
 			const crisis = ref ? this.cardOf(ref) : null;
 			if (!ref || crisis?.type !== 'crisis') {
+				const crisisOver = kingdom.crisisDifficulty !== null;
 				this.returnCrisisTokens(kingdom, true);
+				if (crisisOver) this.finishCrisis(kingdom);
 				continue;
 			}
 			if (kingdom.crisisDifficulty?.cardUid === ref.uid) continue;
@@ -1376,6 +1385,15 @@ export class SimulatorState {
 				tokens
 			};
 		}
+	}
+
+	/**
+	 * Moves a kingdom past a crisis it has resolved, once its tokens are back in the bag,
+	 * changing the composition of the bag for the crisis that comes next.
+	 */
+	private finishCrisis(kingdom: KingdomState): void {
+		kingdom.crisesResolved += 1;
+		changeCrisisBag(kingdom.crisisBag, kingdom.crisesResolved + 1);
 	}
 
 	/**
@@ -2818,6 +2836,7 @@ export class SimulatorState {
 								}
 							: undefined,
 					crisisBag: { ...kingdom.crisisBag },
+					crisesResolved: kingdom.crisesResolved,
 					cards: cardIds(kingdom.cards),
 					fate: cardIds(kingdom.fateDeck)
 				};
@@ -2859,6 +2878,8 @@ export class SimulatorState {
 		this.turn = clamp(asNumber(snapshot.turn, minTurn), minTurn, maxTurn);
 		/** Snapshots older than the crisis token rework hold tokens that no longer exist. */
 		const legacyTokens = version < crisisTokensVersion;
+		/** Older snapshots changed their bag every turn and kept no crisis count. */
+		const legacyBags = version < crisisBagVersion;
 
 		const usedKingdomIds = new SvelteSet<string>();
 		const kingdoms: Array<KingdomState> = [];
@@ -2874,6 +2895,10 @@ export class SimulatorState {
 				const record = asObject(raw);
 				if (!record) continue;
 				const bag = normalizeCrisisBag(record.crisisBag, legacyTokens);
+				// Older snapshots faced about one crisis every two turns.
+				const crisesResolved = legacyBags
+					? Math.floor(this.turn / 2)
+					: Math.max(0, Math.round(asNumber(record.crisesResolved, 0)));
 				const kingdom: KingdomState = {
 					id: uniqueId(record.id, usedKingdomIds),
 					name:
@@ -2884,8 +2909,9 @@ export class SimulatorState {
 					crisisDefense: normalizeCrisisDefense(record.crisisDefense),
 					crisisPaid: record.crisisPaid === true,
 					crisisDifficulty: null,
-					// Snapshots from older versions kept no bag, so they start from the first turn.
-					crisisBag: bag ?? crisisBagForTurn(this.turn),
+					// Snapshots from older versions kept no bag, so they start from the first crisis.
+					crisisBag: bag ?? crisisBagForCrisis(crisesResolved + 1),
+					crisesResolved,
 					// New snapshots store a general card list; older ones only kept the
 					// kingdom's unassigned offices, and the earliest had no offices at all.
 					cards: Array.isArray(record.cards)

@@ -1,5 +1,4 @@
 import { Counter, ReadonlyCounter } from '../counter.ts';
-import { minTurn } from './turns';
 
 const crisisTokensData = {
 	danger1: 'Perill 1',
@@ -75,41 +74,34 @@ export interface CrisisBagChanges {
 	removals: ReadonlyCounter<CrisisToken>;
 }
 
-export const perTurnCrisisBagChanges: Record<number, CrisisBagChanges> = {
+/** The crises a kingdom faces in a standard game, one per crisis card in its fate deck. */
+export const maxCrises = 4;
+
+/**
+ * The changes each crisis brings to a kingdom's bag, keyed by crisis number: the changes
+ * under 2 bring the bag to the composition of the second crisis, once the first one has
+ * been resolved, and so on. Each one raises the expected danger by a point at four
+ * members, neutral grace and an average challenge.
+ */
+export const perCrisisBagChanges: Record<number, CrisisBagChanges> = {
 	2: {
-		additions: makeBag({ danger2: 1 }),
-		removals: makeBag({ danger1: 1 })
+		additions: makeBag({ danger2: 3 }),
+		removals: makeBag({ danger1: 3 })
 	},
 	3: {
-		additions: makeBag({ danger2: 1 }),
-		removals: makeBag({ danger1: 1 })
+		additions: makeBag({ danger3: 2 }),
+		removals: makeBag({ danger1: 1, danger2: 1 })
 	},
 	4: {
-		additions: makeBag({ danger2: 1 }),
-		removals: makeBag({ danger1: 1 })
-	},
-	5: {
-		additions: makeBag({ danger3: 1 }),
-		removals: makeBag({ danger2: 1 })
-	},
-	6: {
-		additions: makeBag({ danger3: 1 }),
-		removals: makeBag({ danger2: 1 })
-	},
-	7: {
-		additions: makeBag({ danger3: 1 }),
-		removals: makeBag({ danger1: 1 })
-	},
-	8: {
 		additions: makeBag({ danger3: 2 }),
-		removals: makeBag({})
+		removals: makeBag({ danger1: 1, danger2: 1 })
 	}
 };
 
 /** How many tokens of each kind a kingdom's bag holds. */
 export type CrisisBag = Partial<Record<CrisisTokenId, number>>;
 
-/** A fresh bag, as every kingdom has before the first turn. */
+/** A fresh bag, as every kingdom has before its first crisis. */
 export function initialCrisisBagCounts(): CrisisBag {
 	const counts: CrisisBag = {};
 	for (const [token, count] of initialCrisisBag.entries()) {
@@ -131,35 +123,23 @@ function addToBag(bag: CrisisBag, id: CrisisTokenId, amount: number): void {
 	else delete bag[id];
 }
 
-/** Applies (or, with a negative direction, reverts) the changes that a turn brings to a bag. */
-function applyCrisisBagChanges(bag: CrisisBag, turn: number, direction: 1 | -1): void {
-	const changes = perTurnCrisisBagChanges[turn];
+/** Applies the changes that bring a bag to the composition it has for the given crisis. */
+export function changeCrisisBag(bag: CrisisBag, crisis: number): void {
+	const changes = perCrisisBagChanges[crisis];
 	if (!changes) return;
 
 	for (const [token, count] of changes.additions.entries()) {
-		addToBag(bag, token.id, direction * count);
+		addToBag(bag, token.id, count);
 	}
 	for (const [token, count] of changes.removals.entries()) {
-		addToBag(bag, token.id, -direction * count);
+		addToBag(bag, token.id, -count);
 	}
 }
 
-/**
- * Applies the changes of every turn between two turns, in order, so that a bag follows the
- * turn it belongs to. Going back reverts the changes of the turns being left behind.
- */
-export function changeCrisisBagTurn(bag: CrisisBag, fromTurn: number, toTurn: number): void {
-	if (toTurn > fromTurn) {
-		for (let turn = fromTurn + 1; turn <= toTurn; turn += 1) applyCrisisBagChanges(bag, turn, 1);
-	} else {
-		for (let turn = fromTurn; turn > toTurn; turn -= 1) applyCrisisBagChanges(bag, turn, -1);
-	}
-}
-
-/** A bag as it stands on a given turn, before any crisis has drawn from it. */
-export function crisisBagForTurn(turn: number): CrisisBag {
+/** A bag as it stands when a kingdom faces the given crisis, before drawing from it. */
+export function crisisBagForCrisis(crisis: number): CrisisBag {
 	const bag = initialCrisisBagCounts();
-	changeCrisisBagTurn(bag, minTurn, turn);
+	for (let number = 2; number <= crisis; number += 1) changeCrisisBag(bag, number);
 	return bag;
 }
 

@@ -132,7 +132,7 @@ cartes en fila a l'espai dedicat del taulell.
 ## 11. Preparar les piles de destí #prepare-fate-deck
 
 Separar les cartes de crisis i les cartes d'esdeveniment en dos pilons. Barrejar cada
-un dels pilons. Per cada regne, robar 5 cartes de crisis i 5 cartes d'esdeveniment;
+un dels pilons. Per cada regne, robar 4 cartes de crisis i 4 cartes d'esdeveniment;
 barrejar-les per formar la pila de destí del regne.
 
 ## Recursos
@@ -1055,10 +1055,12 @@ Cal tenir present:
 
 Cada regne compta amb una {danger-bag} que s'utilitza per establir la dificultat de les
 crisis a les que s'enfronta (com s'explica a continuació). Aquesta bossa conté diferents
-fitxes, representat dificultats i situacions variables.
+fitxes, representat dificultats i situacions variables. Els jugadors sense regne
+comparteixen una bossa pròpia.
 
-La composició de la bossa variarà al llarg de la partida, com s'indica a la taula
-següent:
+La composició de la bossa canvia després de cada crisi, de manera que cada crisi
+successiva és més perillosa que l'anterior. La taula següent indica la composició de la
+bossa per cada crisi:
 
 ```dangerBagComposition
 
@@ -1107,7 +1109,8 @@ Un cop s'hagin comptabilitzat tots els recursos, el director de joc els compara 
   regne i/o alguns dels seus membres pateixen el _càstig_ indicat per la crisi.
 
 A continuació, la crisi es descarta i les fitxes de perill tornen a la bossa de perill
-del seu regne.
+del seu regne. Un cop descartada, cal actualitzar la composició de la bossa per a la
+crisi següent, tal com s'indica a la secció [](#danger-bag).
 
 ## Subhasta d'actius
 
@@ -1381,14 +1384,9 @@ A continuació s'explica cada una d'aquestes fases en detall.
 
 ## Fase de destí #fate-phase
 
-En primer lloc, el director de joc modifica la composició de les {danger-bags} de cada
-regne (incloent una bossa conjunta destinada als jugadors sense regne, si s'escau).
-Consultar la secció [](#danger-bag) per determinar quines fitxes cal afegir i retirar
-a les bosses.
-
-A continuació, el director de joc revela una carta de la pila de destí per cada un dels
-regnes del joc. Si un o més jugadors no pertanyen a cap regne, es tracten com si
-formessin part d'un regne format per aquests jugadors.
+El director de joc revela una carta de la pila de destí per cada un dels regnes del
+joc. Si un o més jugadors no pertanyen a cap regne, es tracten com si formessin part
+d'un regne format per aquests jugadors.
 
 ```example
 Al principi del torn, hi ha 4 jugadors que formen part d'un regne, 3 que formen part
