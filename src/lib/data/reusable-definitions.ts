@@ -34,7 +34,7 @@ export function biggestHoarderGoalReaction(kind: string): ReactionSpec {
 	return {
 		type: 'reaction',
 		trigger: 'gameEnd',
-		effects: `Si ets el jugador amb més ${kind} del teu regne, guanya {prestige} igual a {kingdom-members} (màxim 5).`
+		effects: `Si tens més ${kind} que qualsevol altre jugador del teu regne i en tens com a mínim 1, guanya {prestige} igual a {kingdom-members} (màxim 5).`
 	};
 }
 
@@ -47,7 +47,7 @@ export function biggestHoarderHouseReward(
 	return {
 		title,
 		type: 'action',
-		effects: `Guanyar ${rewardMarkup} si cap altre {kingdom-member} té més {assets} {visible} amb la propietat {${property}} que tu.`
+		effects: `Guanyar ${rewardMarkup} si tens més {assets} {visible} amb la propietat {${property}} que qualsevol altre {kingdom-member} i en tens com a mínim 1.`
 	};
 }
 
