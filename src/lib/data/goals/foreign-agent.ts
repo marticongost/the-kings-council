@@ -6,6 +6,12 @@ export default {
 	capabilities: [
 		{
 			type: 'reaction',
+			trigger: 'whenRevealed',
+			effects:
+				'Si només hi ha un sol regne en joc, descarta aquesta carta i roba un altre objectiu col·lectiu.'
+		},
+		{
+			type: 'reaction',
 			trigger: 'gameStart',
 			effects: 'Escull un {input kingdom} que no sigui el teu.'
 		},
