@@ -1,5 +1,5 @@
 import type { CrisisData } from '#lib/models/cards';
-import { kingdomlessCrisisReaction } from '../reusable-definitions';
+import { kingdomlessCrisisNotice } from '../reusable-definitions';
 
 export default {
 	title: 'Càstig diví',
@@ -15,5 +15,5 @@ export default {
 	},
 	penalty:
 		'-1 als {kingdom-stats}. Els {kingdom-members} que menys hagin contribuit perden els seus {assets} {magic} o {illicit}. Els {kingdom-members} amb més {infamy} perden {prestige 1}.',
-	capabilities: [kingdomlessCrisisReaction()]
+	notice: kingdomlessCrisisNotice
 } satisfies CrisisData;

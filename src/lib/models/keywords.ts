@@ -45,6 +45,8 @@ export const keywords = {
 	'kingdom-stat-friction': undefined,
 	'danger-bag': 'Bossa de perill',
 	'danger-bags': 'Bosses de perill',
+	'half-rounding-down': '½↓',
+	'half-rounding-up': '½↑',
 	kingdom: undefined,
 	kingdoms: undefined,
 	player: undefined,

@@ -1,5 +1,5 @@
 import type { CrisisData } from '#lib/models/cards';
-import { kingdomlessCrisisReaction } from '../reusable-definitions';
+import { kingdomlessCrisisNotice } from '../reusable-definitions';
 
 export default {
 	title: 'Rebel·lió',
@@ -11,5 +11,5 @@ export default {
 	highestContributionReward: '{prestige 1}',
 	penalty:
 		'{stability -2}. Els {kingdom-members} que menys hagin contribuit perden una {tactic} aleatòria.',
-	capabilities: [kingdomlessCrisisReaction()]
+	notice: kingdomlessCrisisNotice
 } satisfies CrisisData;

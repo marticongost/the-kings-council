@@ -1,5 +1,5 @@
 import type { CrisisData } from '#lib/models/cards';
-import { kingdomlessCrisisReaction } from '../reusable-definitions';
+import { kingdomlessCrisisNotice } from '../reusable-definitions';
 
 export default {
 	title: 'Invasió',
@@ -11,5 +11,5 @@ export default {
 	penalty:
 		"El regne pateix {stability -1}. Cada {kingdom-member} perd un {asset} aleatori per cada fracció de 3 punts pels que s'hagi fracassat (arrodonint amunt).",
 	highestContributionReward: `{prestige 1}`,
-	capabilities: [kingdomlessCrisisReaction()]
+	notice: kingdomlessCrisisNotice
 } satisfies CrisisData;

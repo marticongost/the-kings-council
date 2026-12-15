@@ -27,7 +27,7 @@ export default {
 			title: 'Sentenciar',
 			type: 'action',
 			effects:
-				'Resoldre un {duel} {power} contra 1+ {kingdom-members}. Cada {kingdom-members} que hagi apostat menys que el {king} és {exiled} o {executed}. El {king} perd {prestige 1} per cada jugador que hagi apostat més {power} que ell.'
+				'{duel} {power} contra 1+ {kingdom-members}. Cada rival amb una aposta < que el {king} és {exiled} o {executed}. El {king} perd {prestige 1} per cada rival amb una aposta ≥ a la seva.'
 		}
 	]
 } satisfies OfficeData;

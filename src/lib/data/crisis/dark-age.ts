@@ -1,6 +1,6 @@
 import type { CrisisData } from '#lib/models/cards';
 import { kingdomStatTypes } from '#lib/models/kingdomstats';
-import { kingdomlessCrisisReaction } from '../reusable-definitions';
+import { kingdomlessCrisisNotice } from '../reusable-definitions';
 
 export default {
 	title: 'Era fosca',
@@ -19,6 +19,6 @@ export default {
 	},
 	highestContributionReward: '{prestige 1}, incrementar un {kingdom-stat}',
 	penalty:
-		'Tots els {kingdom-stats} amb valor > 3 es redueixen a 3. Durant la següent fase de producció el regne redueix els recursos produits a la meitat.',
-	capabilities: [kingdomlessCrisisReaction()]
+		'Els {kingdom-stats} > 3 es redueixen a 3. Durant la següent fase de producció el {kingdom} produeix {half-rounding-down} dels recursos.',
+	notice: kingdomlessCrisisNotice
 } satisfies CrisisData;

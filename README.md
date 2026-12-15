@@ -47,4 +47,7 @@ The card catalogue is validated against the rules of the game:
 npm test
 ```
 
+The tests also render every card in headless Chrome to check that its content fits within the card
+height, so Chrome must be installed.
+
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

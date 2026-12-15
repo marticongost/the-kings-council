@@ -27,7 +27,7 @@ export default {
 			type: 'action',
 			cost: { power: 1 },
 			effects:
-				'Escull: a) Robar una {law} i juntar-la amb les cartes a la fila; descartar una de les cartes de la fila b) Repetir la votació per una {law} en vigor, i descartar-la si fracassa.'
+				'Escull: a) Robar i afegir una {law} a la fila, descartar una carta de la fila b) Repetir la {vote} per una {law} en vigor, i descartar-la si fracassa.'
 		}
 	]
 } satisfies OfficeData;

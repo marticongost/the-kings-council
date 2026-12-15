@@ -113,6 +113,12 @@
 				paddingTop: css.spacing.md
 			}
 		},
+		notice: {
+			fontStyle: 'italic',
+			fontSize: '0.7em',
+			lineHeight: '1em',
+			marginBottom: css.spacing.xs
+		},
 		footer: {
 			...css.row('sm'),
 			...css.hpadding('sm'),
@@ -158,6 +164,7 @@
 	import { getCardIcon } from '#lib/cardattributes';
 	import CostDisplay from './CostDisplay.svelte';
 	import CrisisDetails from './CrisisDetails.svelte';
+	import EffectsText from './EffectsText.svelte';
 
 	interface Props extends StandardAttributeProps {
 		card: Card;
@@ -171,6 +178,7 @@
 
 <div
 	{...standardAttributes(attributes, styles.card)}
+	data-card-id={card.id}
 	data-type={card.type}
 	style:background-image={getBackgroundImage(card, artwork)}
 >
@@ -183,6 +191,11 @@
 		{/if}
 	</div>
 	<div class={styles.body}>
+		{#if card.notice}
+			<div class={styles.notice}>
+				<EffectsText effects={card.notice} />
+			</div>
+		{/if}
 		{#if card.type === 'crisis'}
 			<CrisisDetails crisis={card} />
 		{/if}

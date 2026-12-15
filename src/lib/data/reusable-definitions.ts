@@ -14,13 +14,11 @@ export function kingdomGoalReaction(effects: string): ReactionSpec {
 	};
 }
 
-export function kingdomlessCrisisReaction(): ReactionSpec {
-	return {
-		type: 'reaction',
-		trigger: 'whenRevealed',
-		effects: 'Si no hi ha {king}, reemplaçar per una crisi de la reserva.'
-	};
-}
+export const kingdomlessCrisisNotice =
+	'Si no hi ha {king}, reemplaçar per una altra crisi de la reserva.';
+
+export const kingdomlessDiscardNotice =
+	'Si no hi ha {king}, descartar la carta i robar-ne una altra.';
 
 export function highKingdomStatGoalReaction(stat: KingdomStatType): ReactionSpec {
 	return kingdomGoalReaction(

@@ -20,6 +20,8 @@ export type CardType = (typeof cardTypes)[number];
 
 export interface CardData {
 	title: string;
+	/** A short condition or reminder shown above the card's capabilities. */
+	notice?: string;
 	capabilities?: ReadonlyArray<CapabilitySpec>;
 	properties?: ReadonlyArray<PropertyId>;
 	/** Number of physical copies of this card included in its deck. */
@@ -29,14 +31,16 @@ export interface CardData {
 export abstract class BaseCard {
 	readonly id: string;
 	readonly title: string;
+	readonly notice?: string;
 	readonly capabilities: Array<Capability>;
 	readonly copies: number;
 	abstract readonly type: CardType;
 	private readonly ownProperties: ReadonlyArray<PropertyId>;
 
-	constructor(id: string, { title, capabilities, properties, copies = 1 }: CardData) {
+	constructor(id: string, { title, notice, capabilities, properties, copies = 1 }: CardData) {
 		this.id = id;
 		this.title = title;
+		this.notice = notice;
 		this.capabilities = capabilities ? capabilities.map(buildCapability) : [];
 		this.copies = copies;
 		this.ownProperties = properties ?? [];
