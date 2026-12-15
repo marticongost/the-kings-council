@@ -21,7 +21,7 @@ export default {
 			type: 'action',
 			cost: { power: 2 },
 			effects:
-				'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members} (incloent-te a tu mateix, però no el càrrec de {king}), respectant el límit de dos càrrecs.'
+				'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members} (incloent-te a tu mateix, però no el càrrec de {king}).'
 		},
 		{
 			title: 'Sentenciar',
