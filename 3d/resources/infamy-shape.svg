@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="73.279243mm"
+   height="73.280273mm"
+   viewBox="0 0 73.279243 73.280273"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   sodipodi:docname="infamy-shape.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.64000703"
+     inkscape:cx="-151.56084"
+     inkscape:cy="407.80802"
+     inkscape:window-width="3072"
+     inkscape:window-height="1227"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-35.293267,-29.091533)">
+    <path
+       id="rect1"
+       style="stroke-width:0.0139059;stroke-opacity:0.355732"
+       d="m 69.049863,29.091533 -19.6696,19.669601 -5.394503,-6.899321 v 27.817424 l -8.692493,-1.064535 19.669601,19.669602 -6.899838,5.3945 h 27.81639 l -1.064017,8.693006 19.6696,-19.669596 5.394503,6.89932 V 61.784112 l 8.693004,1.065051 -19.669595,-19.669601 6.89932,-5.394502 H 67.985329 Z"
+       sodipodi:nodetypes="ccccccccccccccccc" />
+  </g>
+</svg>
