@@ -134,8 +134,12 @@
 	/** Matches a trailing `#anchor-id` override at the end of a heading. */
 	const headingAnchor = '#([a-zA-Z][a-zA-Z0-9_-]*)';
 
-	/** Extracts a heading's display title and an optional `#anchor-id` override. */
-	function parseHeadingText(raw: string): { title: string; overrideId?: string } {
+	/** Extracts a heading's display title, raw effect label and optional `#anchor-id` override. */
+	function parseHeadingText(raw: string): {
+		title: string;
+		label: string;
+		overrideId?: string;
+	} {
 		const override = raw.match(new RegExp(`^(.*?)\\s+${headingAnchor}\\s*$`));
 		let body = raw;
 		let overrideId: string | undefined;
@@ -147,7 +151,8 @@
 			.replace(/\{[^}]*\}/g, ' ')
 			.replace(/\s+/g, ' ')
 			.trim();
-		return { title, overrideId };
+		const label = body.replace(/\s+/g, ' ').trim();
+		return { title, label, overrideId };
 	}
 
 	/** Removes a trailing `#anchor-id` override from a heading's inline tokens. */
@@ -177,6 +182,7 @@
 	import { SvelteMap } from 'svelte/reactivity';
 	import { cx } from '@emotion/css';
 	import EffectsChunks from './EffectsChunks.svelte';
+	import EffectsText from './EffectsText.svelte';
 	import InlineSvg from './InlineSvg.svelte';
 	import Table from './Table.svelte';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
@@ -205,19 +211,23 @@
 	const tokens = $derived(lexer(markdown));
 
 	const headings = $derived.by(() => {
-		const byToken = new SvelteMap<Token, { id: string; title: string; tokens: Token[] }>();
+		const byToken = new SvelteMap<
+			Token,
+			{ id: string; title: string; label: string; tokens: Token[] }
+		>();
 		const used = new SvelteMap<string, number>();
 
 		const visit = (blocks: Token[]): void => {
 			for (const token of blocks) {
 				if (token.type === 'heading') {
-					const { title, overrideId } = parseHeadingText(inlineText(token.tokens ?? []));
+					const { title, label, overrideId } = parseHeadingText(inlineText(token.tokens ?? []));
 					const base = slugify(overrideId ?? title) || `section-${byToken.size + 1}`;
 					const count = used.get(base) ?? 0;
 					used.set(base, count + 1);
 					byToken.set(token, {
 						id: count === 0 ? base : `${base}-${count}`,
 						title,
+						label,
 						tokens: stripHeadingAnchor(token.tokens ?? [])
 					});
 				}
@@ -231,10 +241,10 @@
 		return byToken;
 	});
 
-	const sectionTitles = $derived.by(() => {
+	const sectionLabels = $derived.by(() => {
 		const byId = new SvelteMap<string, string>();
 		for (const heading of headings.values()) {
-			byId.set(heading.id, heading.title);
+			byId.set(heading.id, heading.label);
 		}
 		return byId;
 	});
@@ -364,7 +374,7 @@
 				{@const sectionId = token.href.startsWith('#') ? token.href.slice(1) : undefined}
 				<a class={styles.link} href={token.href} title={token.title ?? undefined}>
 					{#if sectionId !== undefined && (token.tokens?.length ?? 0) === 0}
-						{sectionTitles.get(sectionId) ?? sectionId}
+						<EffectsText effects={sectionLabels.get(sectionId) ?? sectionId} />
 					{:else}
 						{@render renderInline(token.tokens ?? [])}
 					{/if}
