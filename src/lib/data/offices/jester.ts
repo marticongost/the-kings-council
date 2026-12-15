@@ -14,7 +14,7 @@ export default {
 			type: 'constant',
 			title: "L'ase dels cops",
 			effects:
-				'No pots participar en lleis. Perds els teus altres {offices} i no en pots guanyar de nous.'
+				'No pots participar en lleis. Aquest càrrec no és compatible amb cap altre: perds els teus altres {offices} i no en pots guanyar de nous.'
 		},
 		{
 			title: 'Ridiculitzar',

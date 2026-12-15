@@ -99,20 +99,24 @@ Remenar la baralla de **cartes de tàctica**, i repartir-ne 3 a cada jugador.
 ## 7. Repartir recursos inicials
 
 Repartir 3 recursos de cada tipus exceptuant el {favour} ({prestige}, {gold}, {power},
-{intrigue}, {strength}, {faith}) a cada jugador.
+{intrigue}, {strength}, {faith}) a cada jugador. L'{infamy} comença a zero per a tots els
+jugadors.
 
 ## 8. Nomenaments inicials
 
 Per cada regne, el seu {king} pren una còpia de cada **carta de càrrec** (excepte la de
-{king}), formant la seva reserva de càrrecs. A continuació, pot assignar un o més d'aquests
-càrrecs als membres del seu regne.
+{king}), formant la seva reserva de càrrecs. A continuació, pot assignar un o més
+d'aquests càrrecs als membres del seu regne, incloent-se a si mateix.
 
 Cada regne té la seva pròpia reserva de càrrecs: un mateix càrrec pot estar assignat a
 jugadors de regnes diferents (per exemple, hi pot haver un {spy} en cada regne).
 
-El {king} no pot ocupar cap altre càrrec: no pot assignar-se a si mateix cap de les cartes
-de la seva reserva, ni pot rebre'n per cap altre efecte del joc. Si un efecte el converteix
-en {king} quan ja té altres càrrecs, ha de renunciar-hi, tal com s'explica a
+Cap jugador no pot tenir més de dos càrrecs en total; el càrrec de {king} compta com un.
+Així, el {king} pot ocupar com a màxim un càrrec addicional, i la resta de membres del
+regne en poden tenir fins a dos. El {jester} no és compatible amb cap altre càrrec: el
+jugador que el rep perd els seus altres càrrecs i no en pot guanyar de nous, de manera
+que el {king} no pot rebre'l. Si un efecte converteix un jugador en {king} quan ja té
+altres càrrecs, ha de renunciar als que excedeixin aquest límit, tal com s'explica a
 [](#succession-struggle).
 
 Cada càrrec proporciona poder i responsabilitats addicionals al jugador que el rep. El
@@ -147,6 +151,12 @@ poden substituir les crisis que no es poden resoldre (vegeu [](#kingdomless-play
 Els jugadors poden acumular diferents tipus de recursos. Els recursos es poden guanyar,
 perdre, gastar i intercanviar durant la partida, a través de diferents accions i efectes
 del joc.
+
+### Límit de recursos #resource-cap
+
+Al final de cada torn, després de la fase de producció, cada jugador no pot conservar
+més de 8 unitats de cada tipus de recurs. L'excés es retorna a la reserva general.
+Aquest límit no s'aplica al {prestige} ni a l'{infamy}.
 
 ### {prestige-label}
 
@@ -189,8 +199,8 @@ particular, en crisis de caràcter religiós o moral.
 ### {favour-label}
 
 El favor reial representa l'autoritat i voluntat del monarca, i actua com un comodí que
-pot utilitzar-se per substituir qualsevol dels altres recursos - cosa que el fa altament
-valuós!
+pot utilitzar-se per substituir qualsevol dels altres recursos de cost (excepte
+l'{infamy}) - cosa que el fa altament valuós!
 
 ```example
 El Marc ha de pagar un efecte que costa {power 3}. Utilitza dues fitxes de {power} i una
@@ -206,6 +216,31 @@ El {favour} és un recurs intercanviable com qualsevol altre (veure [](#intercan
 que el {king} no pot donar-se favor a si mateix, fora dels efectes que n'atorguin
 explícitament, l'única manera que té d'obtenir-ne és intercanviar-lo amb els altres
 jugadors.
+
+### {infamy-label} #infamy
+
+L'infàmia representa la mala reputació i els actes reprovables d'un personatge. Comença
+a zero, es manté oculta com la resta de recursos i es revela al final de la partida. No
+es pot gastar per pagar costos i no compta pel [límit de recursos](#resource-cap), però
+és intercanviable com qualsevol altre recurs (veure [](#intercanvis)).
+
+Al final de la partida, després de resoldre totes les reaccions de final de partida i
+abans de comparar el prestigi, es revela l'infàmia de tots els jugadors. Els jugadors
+amb més infàmia reben les penalitzacions de prestigi següents, segons el nombre de
+jugadors de la partida (sense comptar el director de joc):
+
+| Jugadors | Posicions penalitzades | Penalització                                   |
+| -------: | ---------------------- | ---------------------------------------------- |
+|      4–7 | 1a                     | perd {prestige 3}                              |
+|     8–11 | 1a i 2a                | perd {prestige 3} i {prestige 2}               |
+|      12+ | 1a, 2a i 3a            | perd {prestige 3}, {prestige 2} i {prestige 1} |
+
+Només es tenen en compte els jugadors amb com a mínim 1 punt d'infàmia. Els jugadors
+empatats amb el mateix valor d'infàmia comparteixen la mateixa posició i reben la
+mateixa penalització; el següent valor distint ocupa la posició següent.
+
+Quan un mateix esdeveniment faci que un jugador guanyi infàmia per més d'un motiu, els
+punts se sumen.
 
 ## Indicadors del regne
 
@@ -630,7 +665,7 @@ Els jugadors poden comerciar amb:
 
 - Cartes de tàctica de la seva ma
 - Actius que posseeixin ({visible} visibles o {hidden} ocults)
-- Recursos ({gold}, {power}, {intrigue}, {strength}, {faith}, {favour})
+- Recursos ({gold}, {power}, {intrigue}, {strength}, {faith}, {favour}, {infamy})
 - Informació (_ex. "et revelaré qui et va robar el torn anterior"_)
 - Promeses (_"ex. et donaré el primer {gold} que obtingui"_, _"votaré a favor teu quan
   es debati la llei X"_)
@@ -710,6 +745,20 @@ La Marina és la següent en ordre, però el seu regne ja ha actuat, així que e
 que el grup de jugadors sense regne actuarà en segon lloc. Finalment, només queda el regne
 de Valkus per rebr el seu esdeveniment, així que ho farà en tercer lloc.
 ```
+
+## Empats
+
+Sempre que les regles no indiquin una altra cosa, és el {king} qui decideix com es resol
+un empat. Això inclou, per exemple, quins jugadors reben un recurs menys en un
+repartiment, o quina opció guanya en una votació.
+
+Aquesta regla no s'aplica quan una regla específica assigna la decisió a un altre
+jugador —com ara el responsable d'un repartiment, que decideix qui rep el recurs de
+menys— ni als empats que les regles resolen de manera específica (els duels, la subhasta
+d'actius o la lluita per la successió, entre d'altres).
+
+En partides amb més d'un regne, el {king} del regne pertinent decideix els empats que
+afectin el seu regne.
 
 ## Duels
 
@@ -1153,7 +1202,14 @@ Un cop s'hagin comptabilitzat tots els recursos, el director de joc els compara 
   jugador o jugadors que hagin aportat la major contribució reben la _recompensa_
   indicada a la carta.
 - **Fracàs:** si no s'ha assolit aquest llindar, la crisi desemboca en un fracàs. El
-  regne i/o alguns dels seus membres pateixen el _càstig_ indicat per la crisi.
+  regne i/o alguns dels seus membres pateixen el _càstig_ indicat per la crisi. A més,
+  el {king} guanya {infamy 1}.
+
+Quan una crisi fracassa, cada titular d'un càrrec responsable d'un dels recursos que la
+crisi accepta com a contribució també guanya {infamy 1}. Només es tenen en compte els
+recursos {power-label}, {gold-label}, {strength-label} i {faith-label} (que corresponen
+al {chancellor}, {treasurer}, {marshal} i {bishop}); la resta d'elements s'ignoren a
+aquest efecte.
 
 A continuació, la crisi es descarta i les fitxes de perill tornen a la bossa de perill
 del seu regne. Un cop descartada, cal actualitzar la composició de la bossa per a la
@@ -1358,9 +1414,9 @@ Quan això succeeixi, aplicar els següents efectes:
 Quan el {king} d'un regne perdi la seva posició, els membres del regne pugnaran per
 omplir el buit de poder i fer-se amb el tron. Per resoldre aquesta situació, resoldre
 un {duel} {any}; el vencedor es converteix en el nou {king}. En cas d'empat, l'antic
-{king} conserva la seva posició. Si el nou {king} tenia altres càrrecs ha de
-renunciar-hi - en aquest cas, les cartes de càrrec que tingués tornen a la reserva de
-càrrecs del nou {king}.
+{king} conserva la seva posició. Si el nou {king} ja tenia dos càrrecs, ha de renunciar
+a un d'ells per respectar el límit de dos càrrecs (el de {king} i un altre); la carta de
+càrrec a què renuncia torna a la reserva de càrrecs del nou {king}.
 
 Si el {king} era l'únic membre del regne no cal resoldre el duel: si el seu hereu encara
 forma part del regne, seguirà sent {king} automàticament; si ha estat expulsat, el regne
@@ -1370,6 +1426,17 @@ es disol i deixa d'existir.
 
 Cada vegada que un {kingdom-stat} anés a reduir-se per sota el seu valor mínim (1), en comptes
 d'alterar el seu valor es produirà una {insurrection} al regne.
+
+Quan es produeixi una {insurrection}, el {king} guanya {infamy 1}. Si el càrrec
+responsable del recurs vinculat a l'{kingdom-stat} que ha desencadenat la insurrecció
+està assignat, el seu titular també guanya {infamy 1}:
+
+- {stability-label} → {power-label} → {chancellor}
+- {wealth-label} → {gold-label} → {treasurer}
+- {might-label} → {strength-label} → {marshal}
+- {grace-label} → {faith-label} → {bishop}
+
+L'{spy} no rep infàmia per insurreccions, ja que cap {kingdom-stat} no hi està vinculat.
 
 Per resoldre-la, llançar 2 daus de 6 cares; considerar cada resultat per sobre del valor objectiu
 com un èxit. El valor objectiu és igual al número d'{kingdom-stats} amb valor 1. Determinar els
@@ -1675,7 +1742,11 @@ per la {intrigue-label} i el {favour-label}:
   estable sigui el regne, menys {intrigue-label} produirà, i viceversa.
 - El {king} serà més donat a repartir el seu {favour-label} si el regne prospera, i
   viceversa. El {favour-label} es calcula a partir del valor de l'indicador de regne més
-  baix (d'entre {wealth-label}, {stability-label}, {might-label} i {grace-label}.
+  baix (d'entre {wealth-label}, {stability-label}, {might-label} i {grace-label}).
+
+Si el càrrec responsable d'un recurs està vacant, el regne produeix només la meitat
+d'aquell recurs, arrodonint cap amunt. El {favour} no es veu afectat per aquesta regla,
+ja que el càrrec de {king} sempre està ocupat.
 
 ```example
 Comença la fase de producció. La partida té dos regnes:
@@ -1705,7 +1776,7 @@ repartir el recurs:
 
 ```
 
-Si el càrrec indicat està buit, el repartiment d'aquell recurs passarà a ser
+Si el càrrec indicat està buit, el repartiment d'aquell recurs passa a ser
 responsabilitat del {king}.
 
 El jugador responsable pren tots els recursos, i els reparteix de la forma adequada al
@@ -1720,14 +1791,10 @@ pot donar-se favor a sí mateix.
 
 #### Repartir altres recursos
 
-En primer lloc, el responsable del repartiment pot decidir si vol quedar-se una
-unitat del recurs per sí mateix (privilegis de gestionar la caixa!). Si ho fa, el recurs
-manllevat no es comptabilitza en el recompte.
-
-A continuació, reparteix els recursos restants entre els membres del regne (incloent ell
-mateix, tan equitativament com sigui possible. En cas que el total de recursos restants
-no sigui divisible pel nombre de membres del regne, el responsable del repartiment
-decideix quins jugadors rebran un recurs menys que els demés.
+El responsable reparteix els recursos entre els membres del regne (incloent-hi ell
+mateix), tan equitativament com sigui possible. En cas que el total no sigui divisible
+pel nombre de membres del regne, el responsable del repartiment decideix quins jugadors
+rebran un recurs menys que els demés.
 
 ### Jugadors sense regne
 
@@ -1742,6 +1809,10 @@ Jordi, per la seva banda, escull guanyar {power 2} i {faith 1}.
 ```
 
 ## Final del torn
+
+Abans de tancar el torn, cada jugador retorna a la reserva general l'excés de recursos
+per sobre de 8 de cada tipus, excepte el {prestige} i l'{infamy} (vegeu
+[](#resource-cap)).
 
 Si el torn actual no és l'últim, la partida continua:
 
@@ -1764,9 +1835,10 @@ personals i col·lectius. Llevat que la mateixa carta indiqui una altra cosa, el
 objectius que fan referència a un regne no es poden complir si el jugador no forma part
 de cap regne en aquest moment (vegeu [](#kingdomless-players)).
 
-Un cop els jugadors hagin resolt aquests efectes es compara el seu {prestige-label}.
-El jugador amb el valor més alt guanya. En cas d'empat els jugadors comparteixen la
-victòria.
+Un cop els jugadors hagin resolt aquests efectes, es revela l'infàmia de tots els
+jugadors i s'apliquen les penalitzacions de prestigi corresponents (vegeu [](#infamy)).
+A continuació es compara el seu {prestige-label}. El jugador amb el valor més alt guanya.
+En cas d'empat els jugadors comparteixen la victòria.
 
 # Apèndix
 

@@ -34,6 +34,7 @@
 		{ icon: 'favour', description: 'Recurs (Favor)' },
 		{ icon: 'any', description: 'Recurs (Qualsevol)' },
 		{ icon: 'prestige', description: 'Prestigi' },
+		{ icon: 'infamy', description: 'Recurs (Infàmia)' },
 		{ icon: 'stability', description: 'Indicador del regne (Estabilitat)' },
 		{ icon: 'wealth', description: 'Indicador del regne (Riquesa)' },
 		{ icon: 'might', description: 'Indicador del regne (Exèrcit)' },

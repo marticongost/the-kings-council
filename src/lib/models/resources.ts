@@ -6,7 +6,8 @@ export const resourceTypes = [
 	'gold',
 	'faith',
 	'any',
-	'favour'
+	'favour',
+	'infamy'
 ] as const;
 
 export type ResourceType = (typeof resourceTypes)[number];
@@ -35,7 +36,8 @@ for (const [type, title] of Object.entries({
 	gold: 'Diners',
 	faith: 'Fè',
 	any: 'Qualsevol',
-	favour: 'Favor'
+	favour: 'Favor',
+	infamy: 'Infàmia'
 } as Record<ResourceType, string>) as Array<[ResourceType, string]>) {
 	resources[type] = new Resource(type, title);
 }

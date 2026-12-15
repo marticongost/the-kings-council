@@ -13,8 +13,19 @@ export class ResourceSet {
 	readonly faith: ResourceSpec;
 	readonly any: ResourceSpec;
 	readonly favour: ResourceSpec;
+	readonly infamy: ResourceSpec;
 
-	constructor({ prestige, power, intrigue, strength, gold, faith, any, favour }: ResourceSetProps) {
+	constructor({
+		prestige,
+		power,
+		intrigue,
+		strength,
+		gold,
+		faith,
+		any,
+		favour,
+		infamy
+	}: ResourceSetProps) {
 		this.prestige = prestige ?? 0;
 		this.power = power ?? 0;
 		this.intrigue = intrigue ?? 0;
@@ -23,6 +34,7 @@ export class ResourceSet {
 		this.faith = faith ?? 0;
 		this.any = any ?? 0;
 		this.favour = favour ?? 0;
+		this.infamy = infamy ?? 0;
 	}
 
 	empty(): boolean {
@@ -34,7 +46,8 @@ export class ResourceSet {
 			!this.gold &&
 			!this.faith &&
 			!this.any &&
-			!this.favour
+			!this.favour &&
+			!this.infamy
 		);
 	}
 }
