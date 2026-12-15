@@ -18,7 +18,7 @@ export function kingdomlessCrisisReaction(): ReactionSpec {
 	return {
 		type: 'reaction',
 		trigger: 'whenRevealed',
-		effects: 'Si no hi ha {king}, substituir la carta per una altra crisi de la reserva general.'
+		effects: 'Si no hi ha {king}, reemplaçar per una crisi de la reserva.'
 	};
 }
 
