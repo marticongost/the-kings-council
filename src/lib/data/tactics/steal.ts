@@ -9,7 +9,7 @@ export default {
 		{
 			type: 'secret',
 			effects:
-				"Resol un {plot} {input intrigue} contra {input player}; si té èxit, el director de joc et revela dues de les seves cartes {tactic} i/o {object}, escollides aleatòriament, i pots quedar-te'n una."
+				"Resol un {plot} {input intrigue} contra {input player}; si té èxit, el director de joc et revela dues de les seves cartes {tactic} i/o {object}, escollides aleatòriament, i pots quedar-te'n una. Si ets detectat guanya {infamy 1}."
 		}
 	]
 } satisfies TacticData;

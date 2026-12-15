@@ -241,13 +241,13 @@ function emptyResources(): PlayerResources {
 	return resources;
 }
 
-/** New players start with three tokens of each resource type except favour. */
+/** New players start with three tokens of each resource type except favour and infamy. */
 const startingResourceCount = 3;
 
 function startingResources(): PlayerResources {
 	const resources = emptyResources();
 	for (const type of playerResourceTypes) {
-		resources[type] = type === 'favour' ? 0 : startingResourceCount;
+		resources[type] = type === 'favour' || type === 'infamy' ? 0 : startingResourceCount;
 	}
 	return resources;
 }
@@ -1100,7 +1100,7 @@ export class SimulatorState {
 		const player = this.players.find((candidate) => candidate.id === playerId);
 		if (!player) return;
 
-		const types = resource ? [resource] : playerResourceTypes;
+		const types = resource ? [resource] : playerResourceTypes.filter((type) => type !== 'infamy');
 		const scope = resource ? getResource(resource).title : 'Recursos';
 		const amount = `${delta >= 0 ? '+' : ''}${delta}`;
 		this.transaction(`${scope} de ${player.name}: ${amount}`, () => {
@@ -1113,7 +1113,7 @@ export class SimulatorState {
 		const player = this.players.find((candidate) => candidate.id === playerId);
 		if (!player) return;
 
-		const types = resource ? [resource] : playerResourceTypes;
+		const types = resource ? [resource] : playerResourceTypes.filter((type) => type !== 'infamy');
 		const scope = resource ? getResource(resource).title : 'Recursos';
 		this.transaction(`${scope} de ${player.name}: ${value}`, () => {
 			for (const type of types) this.setResource(playerId, type, value);

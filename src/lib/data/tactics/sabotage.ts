@@ -10,7 +10,7 @@ export default {
 			title: 'Un lamentable accident...',
 			type: 'secret',
 			effects:
-				'Resol un {plot} {input intrigue} contra {input player}; si té èxit, {disable} un dels seus {assets} {visible}.'
+				'Resol un {plot} {input intrigue} contra {input player}; si té èxit, {disable} un dels seus {assets} {visible}. Si ets detectat guanya {infamy 1}.'
 		}
 	]
 } satisfies TacticData;

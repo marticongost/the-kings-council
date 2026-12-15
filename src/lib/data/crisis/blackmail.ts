@@ -9,5 +9,5 @@ export default {
 		compute: () => 2
 	},
 	penalty:
-		'El regne pateix {stability -1}. El membre del regne amb més {prestige} revela els seus {assets} {hidden} als {kingdom-members}, i perd {prestige 1} per cada {asset} {hidden} amb les propietats {illicit} o {magic}.'
+		'El regne pateix {stability -1}. Els membres del regne amb més {infamy}, sempre que en tinguin com a mínim 1, revelen els seus {assets} {hidden} als {kingdom-members}, i perden {prestige 1} per cada {asset} {hidden} amb les propietats {illicit} o {magic}.'
 } satisfies CrisisData;

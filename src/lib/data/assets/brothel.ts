@@ -6,8 +6,13 @@ export default {
 	capabilities: [
 		{
 			type: 'reaction',
+			trigger: 'whenAcquired',
+			effects: 'Guanyar {infamy 1}.'
+		},
+		{
+			type: 'reaction',
 			trigger: 'turnStart',
-			effects: 'Guanyar {gold 1} o {intrigue 1}.'
+			effects: 'Guanyar {gold 1} i {intrigue 1}.'
 		},
 		{
 			title: 'Confidències',

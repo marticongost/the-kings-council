@@ -14,7 +14,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'turnEnd',
-			effects: `Ocult: {input check}. Si la casella està marcada, esborra-la. Si no, {discard} aquest actiu.`
+			effects: `Ocult: {input check}. Si la casella està marcada, esborra-la. Si no, guanyar {infamy 1} i {reveal} i {discard} aquest actiu.`
 		}
 	]
 } satisfies AssetData;

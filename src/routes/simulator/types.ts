@@ -16,7 +16,8 @@ export const playerResourceTypes = [
 	'faith',
 	'intrigue',
 	'favour',
-	'prestige'
+	'prestige',
+	'infamy'
 ] as const satisfies ReadonlyArray<ResourceType>;
 
 export type PlayerResourceType = (typeof playerResourceTypes)[number];

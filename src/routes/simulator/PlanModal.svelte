@@ -102,6 +102,8 @@
 	const { simulator }: Props = $props();
 
 	const plans = usePlans();
+	/** Infamy cannot be spent on costs, so it has no planned spend counter. */
+	const spendableResourceTypes = playerResourceTypes.filter((resource) => resource !== 'infamy');
 	const player = $derived(
 		simulator.players.find((candidate) => candidate.id === plans.playerId) ?? null
 	);
@@ -205,7 +207,7 @@
 				<div class={styles.lists}>
 					<PanelSection title="Recursos" ariaLabel="Recursos">
 						<div class={styles.resources}>
-							{#each playerResourceTypes as resource (resource)}
+							{#each spendableResourceTypes as resource (resource)}
 								<Counter
 									compact
 									value={player.plannedSpend[resource] ?? 0}

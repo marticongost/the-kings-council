@@ -10,7 +10,7 @@ export default {
 			type: 'secret',
 			cost: { power: 2 },
 			effects:
-				'Resol un {plot} {input intrigue} contra {input player}. Si el {plot} té èxit, el jugador escollit perd {prestige 1}.'
+				'Resol un {plot} {input intrigue} contra {input player}. Si el {plot} té èxit, el jugador escollit perd {prestige 1}. Si ets detectat, guanyar {infamy 1}.'
 		}
 	]
 } satisfies TacticData;

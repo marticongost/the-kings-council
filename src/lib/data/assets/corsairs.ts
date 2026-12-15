@@ -7,8 +7,8 @@ export default {
 		{
 			title: 'Saqueig',
 			type: 'action',
-			cost: { strength: 1 },
-			effects: 'Resol un {duel} {strength} contra un {player}. Si guanyes, roba-li {gold 2}.'
+			effects:
+				'Resol un {duel} {strength} contra un {player}. Si guanyes, roba-li {gold 3} i guanya {infamy 1}.'
 		}
 	]
 } satisfies AssetData;
