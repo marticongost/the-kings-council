@@ -15,8 +15,7 @@
 		{ resource: 'power', indicator: '{stability-label}' },
 		{ resource: 'strength', indicator: '{might-label}' },
 		{ resource: 'faith', indicator: '{grace-label}' },
-		{ resource: 'intrigue', indicator: '6 - {stability-label}' },
-		{ resource: 'favour', indicator: 'El més baix' }
+		{ resource: 'intrigue', indicator: '6 - {stability-label}' }
 	];
 </script>
 

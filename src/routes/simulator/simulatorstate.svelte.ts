@@ -133,7 +133,6 @@ function copyProduction(production: ProductionState): ProductionState {
 				{
 					extras: [...distribution.extras],
 					privilege: distribution.privilege,
-					assigned: { ...distribution.assigned },
 					applied: distribution.applied
 				}
 			])
@@ -363,15 +362,6 @@ function uniqueNumbers(values: unknown): Array<number> {
 	return unique;
 }
 
-/** Appends every value of `extra` that is not already present, keeping the first occurrence of each. */
-function uniqueAppend<T>(values: ReadonlyArray<T> | undefined, extra: ReadonlyArray<T>): Array<T> {
-	const next = [...(values ?? [])];
-	for (const value of extra) {
-		if (!next.includes(value)) next.push(value);
-	}
-	return next;
-}
-
 function normalizeInputs(value: unknown): Record<string, string> {
 	const record = asObject(value);
 	const inputs: Record<string, string> = {};
@@ -559,8 +549,6 @@ function normalizeResolution(value: unknown): ResolutionState {
 	return {
 		active: record?.active === true,
 		index: clamp(asNumber(record?.index, 0), 0, Number.POSITIVE_INFINITY),
-		assetBidBidders: uniqueStrings(record?.assetBidBidders),
-		assetBidWinners: uniqueStrings(record?.assetBidWinners),
 		resolvedAssetBids: uniqueNumbers(record?.resolvedAssetBids)
 	};
 }
@@ -574,16 +562,9 @@ function normalizeProduction(value: unknown): ProductionState {
 		for (const [key, raw] of Object.entries(distributions)) {
 			const distribution = asObject(raw);
 			if (!distribution) continue;
-			const assigned = asObject(distribution.assigned) ?? {};
-			const normalizedAssigned: Record<string, number> = {};
-			for (const [playerId, amount] of Object.entries(assigned)) {
-				const value = Math.max(0, Math.round(asNumber(amount, 0)));
-				if (value > 0) normalizedAssigned[playerId] = value;
-			}
 			state.distributions[key] = {
 				extras: uniqueStrings(distribution.extras),
 				privilege: distribution.privilege === true,
-				assigned: normalizedAssigned,
 				applied: distribution.applied === true
 			};
 		}
@@ -1501,19 +1482,9 @@ export class SimulatorState {
 			this.production.distributions[productionKey(kingdomId, resource)] ?? {
 				extras: [],
 				privilege: false,
-				assigned: {},
 				applied: false
 			}
 		);
-	}
-
-	/** The amount assigned to a player for one production step. */
-	productionAssignedTo(
-		kingdomId: string,
-		resource: ProductionResourceType,
-		playerId: string
-	): number {
-		return this.productionDistribution(kingdomId, resource).assigned[playerId] ?? 0;
 	}
 
 	private ensureProductionDistribution(
@@ -1523,33 +1494,10 @@ export class SimulatorState {
 		const key = productionKey(kingdomId, resource);
 		let distribution = this.production.distributions[key];
 		if (!distribution) {
-			distribution = { extras: [], privilege: false, assigned: {}, applied: false };
+			distribution = { extras: [], privilege: false, applied: false };
 			this.production.distributions[key] = distribution;
 		}
 		return distribution;
-	}
-
-	/** Assigns an amount of favour to a member of the kingdom. */
-	setProductionAssigned(
-		kingdomId: string,
-		resource: ProductionResourceType,
-		playerId: string,
-		value: number
-	): void {
-		const player = this.players.find((candidate) => candidate.id === playerId);
-		if (!player || !Number.isFinite(value)) return;
-
-		// The king can distribute favour, but never receives any.
-		if (resource === 'favour' && player.id === this.officeHolder(kingdomId, 'king')?.id) return;
-
-		const amount = Math.max(0, Math.round(value));
-		if (this.productionAssignedTo(kingdomId, resource, playerId) === amount) return;
-
-		this.transaction(`Producció de ${player.name}: ${amount}`, () => {
-			const distribution = this.ensureProductionDistribution(kingdomId, resource);
-			if (amount) distribution.assigned[playerId] = amount;
-			else delete distribution.assigned[playerId];
-		});
 	}
 
 	/**
@@ -1580,12 +1528,11 @@ export class SimulatorState {
 	/**
 	 * Seeds a production step with its default split the first time it is presented: the
 	 * responsible player keeps the privilege unit and receives the first remainder unit, while
-	 * the rest of the remainder is left for the user to assign. Favour is distributed freely,
-	 * so it has no default.
+	 * the rest of the remainder is left for the user to assign.
 	 */
 	initializeProductionStep(kingdomId: string, resource: ProductionResourceType): void {
 		const kingdom = this.kingdoms.find((candidate) => candidate.id === kingdomId);
-		if (!kingdom || resource === 'favour') return;
+		if (!kingdom) return;
 
 		const key = productionKey(kingdomId, resource);
 		if (this.production.distributions[key]) return;
@@ -1613,25 +1560,18 @@ export class SimulatorState {
 	resetProductionStep(kingdomId: string, resource: ProductionResourceType): void {
 		const distribution = this.production.distributions[productionKey(kingdomId, resource)];
 		if (!distribution) return;
-		if (
-			distribution.extras.length === 0 &&
-			!distribution.privilege &&
-			Object.keys(distribution.assigned).length === 0
-		) {
-			return;
-		}
+		if (distribution.extras.length === 0 && !distribution.privilege) return;
 
 		this.transaction(`Reinicia el repartiment de ${getResource(resource).title}`, () => {
 			distribution.extras = [];
 			distribution.privilege = false;
-			distribution.assigned = {};
 		});
 	}
 
-	/** The base amount every member of a non-favour split receives. */
+	/** The base amount every member of an even split receives. */
 	productionBase(kingdomId: string, resource: ProductionResourceType): number {
 		const kingdom = this.kingdoms.find((candidate) => candidate.id === kingdomId);
-		if (!kingdom || resource === 'favour') return 0;
+		if (!kingdom) return 0;
 
 		const members = this.membersInTurnOrder(kingdomId);
 		if (members.length === 0) return 0;
@@ -1641,10 +1581,10 @@ export class SimulatorState {
 		return Math.floor(Math.max(0, total - privilege) / members.length);
 	}
 
-	/** How many members receive the remainder unit of a non-favour split. */
+	/** How many members receive the remainder unit of an even split. */
 	productionExtraCount(kingdomId: string, resource: ProductionResourceType): number {
 		const kingdom = this.kingdoms.find((candidate) => candidate.id === kingdomId);
-		if (!kingdom || resource === 'favour') return 0;
+		if (!kingdom) return 0;
 
 		const members = this.membersInTurnOrder(kingdomId);
 		if (members.length === 0) return 0;
@@ -1654,7 +1594,7 @@ export class SimulatorState {
 		return Math.max(0, total - privilege) % members.length;
 	}
 
-	/** Moves a member into or out of the remainder recipients of a non-favour split. */
+	/** Moves a member into or out of the remainder recipients of an even split. */
 	setProductionExtra(
 		kingdomId: string,
 		resource: ProductionResourceType,
@@ -1696,16 +1636,6 @@ export class SimulatorState {
 		if (members.length === 0) return amounts;
 
 		const distribution = this.productionDistribution(kingdomId, resource);
-
-		if (resource === 'favour') {
-			const king = this.officeHolder(kingdomId, 'king');
-			for (const member of members) {
-				// The king can distribute favour, but never receives any.
-				if (member.id === king?.id) continue;
-				amounts[member.id] = distribution.assigned[member.id] ?? 0;
-			}
-			return amounts;
-		}
 
 		const total = this.productionAmount(kingdomId, resource);
 		const privilege = distribution.privilege ? 1 : 0;
@@ -1974,8 +1904,7 @@ export class SimulatorState {
 	/**
 	 * Resolves a bidding round: every market asset with a single winner moves to that
 	 * winner's hand, the winner pays the offer from their gold and favour, and the
-	 * asset leaves the market. Once no bidding round is left, players that bid but won
-	 * nothing are compensated with a favour.
+	 * asset leaves the market.
 	 */
 	resolveAssetBids(index: number): void {
 		if ((this.resolution.resolvedAssetBids ?? []).includes(index)) return;
@@ -1997,53 +1926,17 @@ export class SimulatorState {
 		}
 
 		if (wins.length === 0) {
-			const bidders = new SvelteSet(this.resolution.assetBidBidders ?? []);
-			for (const offer of offers) bidders.add(offer.player.id);
-			const winners = new SvelteSet(this.resolution.assetBidWinners ?? []);
-			const hasLosers = this.players.some(
-				(player) => bidders.has(player.id) && !winners.has(player.id)
-			);
-			const resolved = [...(this.resolution.resolvedAssetBids ?? []), index];
-			const pending = [0, 1].filter(
-				(round) => !resolved.includes(round) && this.assetBidOffers(round).length > 0
-			);
-
-			// Nothing changed hands, so only the scratch state advances. Later rounds keep
-			// collecting losers, and the compensation is paid once no round is left.
-			if (pending.length > 0 || !hasLosers) {
-				this.resolution = {
-					...this.resolution,
-					resolvedAssetBids: resolved,
-					assetBidBidders: [...bidders],
-					assetBidWinners: this.resolution.assetBidWinners
-				};
-				return;
-			}
-
-			this.transaction('Compensa les apostes perdudes', () => {
-				this.resolution = {
-					...this.resolution,
-					resolvedAssetBids: resolved,
-					assetBidBidders: [...bidders],
-					assetBidWinners: this.resolution.assetBidWinners
-				};
-				this.compensateAssetBidLosers();
-			});
+			this.resolution = {
+				...this.resolution,
+				resolvedAssetBids: [...(this.resolution.resolvedAssetBids ?? []), index]
+			};
 			return;
 		}
 
 		this.transaction(`Reparteix ${countOf(wins.length, 'actiu', 'actius')}`, () => {
 			this.resolution = {
 				...this.resolution,
-				resolvedAssetBids: [...(this.resolution.resolvedAssetBids ?? []), index],
-				assetBidBidders: uniqueAppend(
-					this.resolution.assetBidBidders,
-					offers.map((offer) => offer.player.id)
-				),
-				assetBidWinners: uniqueAppend(
-					this.resolution.assetBidWinners,
-					wins.map((win) => win.winner.id)
-				)
+				resolvedAssetBids: [...(this.resolution.resolvedAssetBids ?? []), index]
 			};
 
 			this.market = this.market.filter((ref) => !wins.some((win) => win.ref.uid === ref.uid));
@@ -2051,28 +1944,7 @@ export class SimulatorState {
 				this.payBidCost(winner, gold);
 				winner.hand.push(ref);
 			}
-
-			const pending = [0, 1].filter(
-				(round) =>
-					!(this.resolution.resolvedAssetBids ?? []).includes(round) &&
-					this.assetBidOffers(round).length > 0
-			);
-			if (pending.length === 0) this.compensateAssetBidLosers();
 		});
-	}
-
-	/**
-	 * Gives one favour to every player that bid for an asset during this market phase but
-	 * won none of their bids. Players that did not bid at all are left alone.
-	 */
-	private compensateAssetBidLosers(): void {
-		const bidders = new SvelteSet(this.resolution.assetBidBidders ?? []);
-		const winners = new SvelteSet(this.resolution.assetBidWinners ?? []);
-		for (const player of this.players) {
-			if (bidders.has(player.id) && !winners.has(player.id)) {
-				player.resources.favour += 1;
-			}
-		}
 	}
 
 	/** Pays a bid from a player's gold first, then their favour, as the rules allow. */
@@ -2854,7 +2726,6 @@ export class SimulatorState {
 						{
 							extras: [...distribution.extras],
 							privilege: distribution.privilege,
-							assigned: { ...distribution.assigned },
 							applied: distribution.applied
 						}
 					])

@@ -3,14 +3,13 @@ import type { OfficeType } from '#lib/models/offices';
 import { productionFactor } from '#lib/models/production';
 import type { PlayerResourceType } from './types';
 
-/** Player resources a kingdom produces, in the order they are distributed. Prestige is excluded. */
+/** Player resources a kingdom produces, in the order they are distributed. Prestige and favour are excluded. */
 export const productionResourceTypes = [
 	'gold',
 	'power',
 	'strength',
 	'faith',
-	'intrigue',
-	'favour'
+	'intrigue'
 ] as const satisfies ReadonlyArray<PlayerResourceType>;
 
 export type ProductionResourceType = (typeof productionResourceTypes)[number];
@@ -43,8 +42,6 @@ export function productionStatValue(
 			return stats.grace;
 		case 'intrigue':
 			return 6 - stats.stability;
-		case 'favour':
-			return Math.min(stats.wealth, stats.stability, stats.might, stats.grace);
 	}
 }
 
@@ -75,8 +72,6 @@ export function productionOffice(resource: ProductionResourceType): OfficeType {
 			return 'bishop';
 		case 'intrigue':
 			return 'spy';
-		case 'favour':
-			return 'king';
 	}
 }
 
@@ -87,12 +82,10 @@ export function productionKey(kingdomId: string, resource: ProductionResourceTyp
 
 /** The amounts assigned to each player of one production step, plus its applied flags. */
 export interface ProductionDistribution {
-	/** Player ids receiving the remainder unit of an even, non-favour split. */
+	/** Player ids receiving the remainder unit of an even split. */
 	extras: Array<string>;
-	/** Whether the responsible player kept the privilege unit (non-favour resources only). */
+	/** Whether the responsible player kept the privilege unit. */
 	privilege: boolean;
-	/** Free-form amounts for favour, keyed by player id. */
-	assigned: Record<string, number>;
 	/** Whether the distribution has already been paid out to the players. */
 	applied: boolean;
 }

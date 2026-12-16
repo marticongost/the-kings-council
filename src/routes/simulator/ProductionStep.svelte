@@ -94,19 +94,6 @@
 			listStyle: 'none',
 			minHeight: '2em'
 		},
-		rows: {
-			...css.column('xs'),
-			margin: 0,
-			padding: 0,
-			listStyle: 'none'
-		},
-		row: {
-			...css.row('md'),
-			alignItems: 'center',
-			justifyContent: 'space-between',
-			flexWrap: 'wrap',
-			gap: css.spacing.xs
-		},
 		actions: {
 			...css.row('sm'),
 			justifyContent: 'flex-end',
@@ -140,12 +127,11 @@
 	import IconButton from '#lib/components/IconButton.svelte';
 	import InlineSvg from '#lib/components/InlineSvg.svelte';
 	import ResourceDisplay from '#lib/components/ResourceDisplay.svelte';
-	import Counter from './Counter.svelte';
 	import PlayerChip from './PlayerChip.svelte';
 	import type { ProductionResourceType } from './production';
 	import { useTurnResolution } from './resolution.svelte';
 	import type { SimulatorState } from './simulatorstate.svelte';
-	import { playerDragMime, type PlayerDragPayload, type PlayerState } from './types';
+	import { playerDragMime, type PlayerDragPayload } from './types';
 
 	interface Props {
 		simulator: SimulatorState;
@@ -164,7 +150,6 @@
 	const responsible = $derived.by(() =>
 		kingdom ? simulator.productionResponsible(kingdomId, resource) : null
 	);
-	const isFavour = $derived.by(() => resource === 'favour');
 	const applied = $derived.by(() => simulator.productionDistribution(kingdomId, resource).applied);
 	const privilege = $derived.by(
 		() => simulator.productionDistribution(kingdomId, resource).privilege
@@ -178,27 +163,18 @@
 
 	const rows = $derived.by(() => {
 		if (!kingdom) return [];
-		const assigned = simulator.productionDistribution(kingdomId, resource).assigned;
 		const extrasList = extras;
 		return members.map((member) => ({
 			member,
-			assigned: assigned[member.id] ?? 0,
 			inExtras: extrasList.includes(member.id)
 		}));
 	});
-
-	/** Favour recipients: every member except the king, who cannot receive favour. */
-	const favourRecipients = $derived.by(() =>
-		isFavour ? rows.filter((row) => row.member.id !== responsible?.id) : rows
-	);
 
 	const assignedTotal = $derived.by(() =>
 		kingdom ? simulator.productionAssignedTotal(kingdomId, resource) : 0
 	);
 	const canApply = $derived(!applied && assignedTotal === total);
-	const canReset = $derived(
-		!applied && (privilege || extras.length > 0 || (isFavour && assignedTotal > 0))
-	);
+	const canReset = $derived(!applied && (privilege || extras.length > 0));
 
 	let baseOver = $state(false);
 	let extraOver = $state(false);
@@ -206,10 +182,6 @@
 	onMount(() => {
 		simulator.initializeProductionStep(kingdomId, resource);
 	});
-
-	function setAssigned(player: PlayerState, value: number) {
-		simulator.setProductionAssigned(kingdomId, resource, player.id, value);
-	}
 
 	function togglePrivilege(event: Event) {
 		const target = event.currentTarget;
@@ -284,7 +256,7 @@
 			{:else}
 				<span>Cap càrrec assignat</span>
 			{/if}
-			{#if !isFavour && responsible}
+			{#if responsible}
 				<label class={styles.privilege}>
 					<input
 						class={styles.checkbox}
@@ -297,39 +269,53 @@
 			{/if}
 		</div>
 
-		{#if isFavour}
-			<ol class={styles.rows}>
-				{#each favourRecipients as row (row.member.id)}
-					<li class={styles.row}>
-						<PlayerChip {simulator} player={row.member} draggable={false} large />
-						<Counter
-							compact
-							value={row.assigned}
-							min={0}
-							max={total}
-							label={`${getResource(resource).title} de ${row.member.name}`}
-							onchange={(value) => setAssigned(row.member, value)}
-						/>
-					</li>
-				{/each}
-			</ol>
-		{:else}
-			<div class={styles.columns}>
+		<div class={styles.columns}>
+			<div
+				class={cx(styles.column, baseOver && styles.columnOver)}
+				role="group"
+				aria-label="Base de la producció"
+				ondragover={(event) => ondragover(event, false)}
+				ondragleave={(event) => ondragleave(event, false)}
+				ondrop={(event) => ondrop(event, false)}
+			>
+				<div class={styles.columnHeader}>
+					<span class={styles.columnLabel}>Base</span>
+					<ResourceDisplay class={styles.columnIndicator} {resource} amount={base} />
+				</div>
+				<ol class={styles.columnList}>
+					{#each rows as row (row.member.id)}
+						{#if !row.inExtras}
+							<li>
+								<PlayerChip
+									{simulator}
+									player={row.member}
+									draggable={true}
+									large
+									dragHint="Arrossega per canviar la columna"
+								/>
+							</li>
+						{/if}
+					{/each}
+				</ol>
+			</div>
+
+			{#if extra > 0}
 				<div
-					class={cx(styles.column, baseOver && styles.columnOver)}
+					class={cx(styles.column, extraOver && styles.columnOver)}
 					role="group"
-					aria-label="Base de la producció"
-					ondragover={(event) => ondragover(event, false)}
-					ondragleave={(event) => ondragleave(event, false)}
-					ondrop={(event) => ondrop(event, false)}
+					aria-label="Extra de la producció"
+					ondragover={(event) => ondragover(event, true)}
+					ondragleave={(event) => ondragleave(event, true)}
+					ondrop={(event) => ondrop(event, true)}
 				>
 					<div class={styles.columnHeader}>
-						<span class={styles.columnLabel}>Base</span>
-						<ResourceDisplay class={styles.columnIndicator} {resource} amount={base} />
+						<span class={styles.columnLabel}>Extra</span>
+						<ResourceDisplay class={styles.columnIndicator} {resource} amount={base + 1} />
+						<span class={styles.columnCount}>{extras.length}/{extra}</span>
 					</div>
 					<ol class={styles.columnList}>
 						{#each rows as row (row.member.id)}
-							{#if !row.inExtras}
+							{#if row.inExtras}
 								<li>
 									<PlayerChip
 										{simulator}
@@ -343,40 +329,8 @@
 						{/each}
 					</ol>
 				</div>
-
-				{#if extra > 0}
-					<div
-						class={cx(styles.column, extraOver && styles.columnOver)}
-						role="group"
-						aria-label="Extra de la producció"
-						ondragover={(event) => ondragover(event, true)}
-						ondragleave={(event) => ondragleave(event, true)}
-						ondrop={(event) => ondrop(event, true)}
-					>
-						<div class={styles.columnHeader}>
-							<span class={styles.columnLabel}>Extra</span>
-							<ResourceDisplay class={styles.columnIndicator} {resource} amount={base + 1} />
-							<span class={styles.columnCount}>{extras.length}/{extra}</span>
-						</div>
-						<ol class={styles.columnList}>
-							{#each rows as row (row.member.id)}
-								{#if row.inExtras}
-									<li>
-										<PlayerChip
-											{simulator}
-											player={row.member}
-											draggable={true}
-											large
-											dragHint="Arrossega per canviar la columna"
-										/>
-									</li>
-								{/if}
-							{/each}
-						</ol>
-					</div>
-				{/if}
-			</div>
-		{/if}
+			{/if}
+		</div>
 
 		<div class={styles.actions}>
 			<IconButton

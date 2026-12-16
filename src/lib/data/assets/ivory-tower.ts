@@ -6,7 +6,7 @@ export default {
 	properties: ['land', 'magic'],
 	hidden: true,
 	capabilities: [
-		productionPerProperty('magic', 'favour'),
+		productionPerProperty('magic', 'any'),
 		{
 			type: 'reaction',
 			trigger: 'turnStart',

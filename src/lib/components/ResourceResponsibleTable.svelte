@@ -16,8 +16,7 @@
 		{ resource: 'power', office: 'chancellor' },
 		{ resource: 'strength', office: 'marshal' },
 		{ resource: 'faith', office: 'bishop' },
-		{ resource: 'intrigue', office: 'spy' },
-		{ resource: 'favour', office: 'king' }
+		{ resource: 'intrigue', office: 'spy' }
 	];
 </script>
 

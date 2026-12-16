@@ -208,9 +208,9 @@ de {favour}.
 ```
 
 El favor reial només és produit pel {king}: a l'inici del torn, el jugador que controla el
-{king} el reparteix entre els demés membres del regne, proporcionant-li un control
-indirecte sobre els afers del regne, i una eina de negociació important amb els seus
-consellers.
+{king} en reparteix una quantitat igual a {kingdom-members} - 2 entre els demés membres
+del regne, proporcionant-li un control indirecte sobre els afers del regne, i una eina de
+negociació important amb els seus consellers.
 
 El {favour} és un recurs intercanviable com qualsevol altre (veure [](#intercanvis)). Com
 que el {king} no pot donar-se favor a si mateix, fora dels efectes que n'atorguin
@@ -1271,8 +1271,7 @@ apostat menys el nombre total d'actius que l'apostant té quan es resol la ronda
 visibles i {hidden} ocults). L'{favour} compta com a {gold}. Així, com més actius té un
 jugador, més difícil li és adquirir-ne de nous.
 
-- Una aposta amb efectivitat 0 o inferior no es fa: s'ignora i no compta com a aposta
-  per la compensació de la {assets-bid}.
+- Una aposta amb efectivitat 0 o inferior no es fa: s'ignora i no compta com a aposta.
 - El guanyador paga l'{gold} apostat, no l'efectivitat: la penalització redueix la
   capacitat de guanyar l'aposta, no el seu cost.
 - La penalització s'aplica tant a les apostes principals com a les secundàries, i es
@@ -1330,10 +1329,6 @@ Això obre diverses possibilitats als jugadors:
 - Poden intentar optar per un premi de consolació si el seu objectiu principal falla
 - Poden intentar adquirir múltiples actius, si tenen prou diners i els queden caselles
   lliures
-
-Cada jugador que hagi fet com a mínim una aposta vàlida (amb efectivitat positiva)
-durant la {assets-bid} i no n'hagi guanyat cap rep 1 {favour} com a compensació. Els
-jugadors que no hagin apostat no reben aquesta compensació.
 
 Resoltes les dues rondes, les cartes que encara quedin a la primera fila es descarten,
 i es prepara el mercat de nou (fent que la segona fila passi a ser la primera, i robant
@@ -1728,25 +1723,21 @@ Cada regne produeix recursos segons el nombre de membres i el valor del seu
 
 ```
 
-Es produeixen recursos de tots els tipus, exceptuant el {prestige-label}, utilitzant
-per cada tipus de recurs el seu {kingdom-stat} associat:
+Es produeixen recursos de tots els tipus, exceptuant el {prestige-label} i el
+{favour-label}, que no es produeix en aquesta fase: el {favour} el reparteix el {king} a
+l'inici del torn. Per a cada tipus de recurs produït s'utilitza el seu {kingdom-stat}
+associat:
 
 ```resourceKingdomStatTable
 
 ```
 
-Cal fer notar que tots els recursos estan vinculats 1:1 amb un {kingdom-stat}, excepte
-per la {intrigue-label} i el {favour-label}:
-
-- La {intrigue-label} és inversament proporcional a l'{stability-label} del regne. Com més
-  estable sigui el regne, menys {intrigue-label} produirà, i viceversa.
-- El {king} serà més donat a repartir el seu {favour-label} si el regne prospera, i
-  viceversa. El {favour-label} es calcula a partir del valor de l'indicador de regne més
-  baix (d'entre {wealth-label}, {stability-label}, {might-label} i {grace-label}).
+Cal fer notar que tots els recursos estan vinculats 1:1 amb un {kingdom-stat}, excepte la
+{intrigue-label}, que és inversament proporcional a l'{stability-label} del regne. Com més
+estable sigui el regne, menys {intrigue-label} produirà, i viceversa.
 
 Si el càrrec responsable d'un recurs està vacant, el regne produeix només la meitat
-d'aquell recurs, arrodonint cap amunt. El {favour} no es veu afectat per aquesta regla,
-ja que el càrrec de {king} sempre està ocupat.
+d'aquell recurs, arrodonint cap amunt.
 
 ```example
 Comença la fase de producció. La partida té dos regnes:
@@ -1756,12 +1747,12 @@ Comença la fase de producció. La partida té dos regnes:
   i {grace} 2
 
 Consultant la taula, veiem que el primer regne produirà {gold 6}, {power 8},
-{strength 5}, {faith 8}, {intrigue 2} i {favour 5}.
+{strength 5}, {faith 8} i {intrigue 2}.
 
 Per contra, tot i tenir dos membres més, el segon regne produirà menys quantitat de la
-majoria de recursos: {gold 5}, {power 3}, {strength 3}, {faith 5}, {intrigue 13} i
-{favour 3}. En canvi, produrià una gran quantitat d'{intrigue-label} - resultat de
-tenir l'{stability-label} tan baixa!
+majoria de recursos: {gold 5}, {power 3}, {strength 3}, {faith 5} i {intrigue 13}. En
+canvi, produrià una gran quantitat d'{intrigue-label} - resultat de tenir
+l'{stability-label} tan baixa!
 ```
 
 ### Repartiment
@@ -1782,14 +1773,7 @@ responsabilitat del {king}.
 El jugador responsable pren tots els recursos, i els reparteix de la forma adequada al
 tipus de recurs que s'estigui repartint, com s'indica a continuació.
 
-#### Repartir favor
-
-Si el recurs a repartir és el {favour-label}, es reparteix lliurement entre els
-membres del regne. No cal mantenir cap equitat, a menys que així es desitgi (al cap de
-vall, el {king} és el {king} i dona el seu favor a qui ell vulgui!). Tanmateix, el {king} no
-pot donar-se favor a sí mateix.
-
-#### Repartir altres recursos
+#### Repartir recursos
 
 El responsable reparteix els recursos entre els membres del regne (incloent-hi ell
 mateix), tan equitativament com sigui possible. En cas que el total no sigui divisible
