@@ -158,7 +158,8 @@
 	const siteName = 'El Consell del Rei';
 	const trail = $derived(getCurrentTrail(page.url.pathname));
 	const currentEntry = $derived(trail.at(-1));
-	const documentTitle = $derived(currentEntry ? `${currentEntry.title} · ${siteName}` : siteName);
+	const pageTitle = $derived(page.data.title ?? currentEntry?.title);
+	const documentTitle = $derived(pageTitle ? `${pageTitle} · ${siteName}` : siteName);
 	const fullBleed = $derived(page.data.fullBleed === true);
 	let unfolded = $state(false);
 
@@ -196,7 +197,7 @@
 							<li class={styles.breadcrumbItem}>
 								{#if index === trail.length - 1}
 									<span class={styles.breadcrumbCurrent} aria-current="page">
-										{entry.title}
+										{pageTitle ?? entry.title}
 									</span>
 								{:else if entry.url}
 									<a class={styles.breadcrumbLink} href={entry.url}>
@@ -210,7 +211,7 @@
 					</ol>
 				</nav>
 			{/if}
-			<h1 class={styles.pageTitle}>{currentEntry.title}</h1>
+			<h1 class={styles.pageTitle}>{pageTitle ?? currentEntry.title}</h1>
 		</div>
 	{/if}
 {/snippet}

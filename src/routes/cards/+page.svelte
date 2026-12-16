@@ -1,9 +1,8 @@
 <script lang="typescript">
 	import CardBrowser from '#lib/components/CardBrowser.svelte';
-	import { cardsCatalog } from '#lib/data/catalog';
-	import { isFateCard } from '#lib/models/cards';
+	import { sectionCards } from '#lib/cardroutes';
 
-	const cards = cardsCatalog.all().filter((card) => !isFateCard(card));
+	const cards = sectionCards('cards');
 </script>
 
 <CardBrowser {cards} />

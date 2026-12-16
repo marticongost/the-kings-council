@@ -2,7 +2,16 @@
 	import * as css from '#lib/styles';
 
 	const getStyles = css.declare({
-		cardGrid: css.cards.listing
+		cardGrid: css.cards.listing,
+		cardLink: {
+			display: 'block',
+			color: 'inherit',
+			textDecoration: 'none',
+			'&:focus-visible': {
+				outline: css.focus.outline,
+				outlineOffset: '2px'
+			}
+		}
 	});
 
 	const styles = getStyles();
@@ -15,6 +24,7 @@
 	import { getCardSheetLayout, splitIntoSheets } from '#lib/cardsheets';
 	import CardFront from './CardFront.svelte';
 	import CardSheet from './CardSheet.svelte';
+	import { cardHref } from '#lib/cardroutes';
 
 	interface Props extends StandardAttributeProps {
 		cards: Array<Card>;
@@ -53,7 +63,9 @@
 	{#each sheets as sheetCards, index (index)}
 		<CardSheet layout={sheetLayout} cardCount={sheetCards.length}>
 			{#each sheetCards as card (card.id)}
-				<CardFront {card} />
+				<a class={styles.cardLink} href={cardHref(card)}>
+					<CardFront {card} />
+				</a>
 			{/each}
 		</CardSheet>
 	{/each}
