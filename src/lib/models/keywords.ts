@@ -47,6 +47,8 @@ export const keywords = {
 	'danger-bags': 'Bosses de perill',
 	'half-rounding-down': '½↓',
 	'half-rounding-up': '½↑',
+	'third-rounding-up': '⅓↑',
+	'third-rounding-down': '⅓↓',
 	kingdom: undefined,
 	kingdoms: undefined,
 	player: undefined,
