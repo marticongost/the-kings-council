@@ -8,6 +8,7 @@ export default {
 		text: '{danger 2}',
 		compute: () => 2
 	},
+	notice: 'Si cap {kingdom-member} té {infamy}, reemplaçar per una altra crisi de la reserva.',
 	penalty:
-		'El regne pateix {stability -1}. Els membres del regne amb més {infamy}, sempre que en tinguin com a mínim 1, revelen els seus {assets} {hidden} als {kingdom-members}, i perden {prestige 1} per cada {asset} {hidden} amb les propietats {illicit} o {magic}.'
+		'Els {kingdom-members} amb més {infamy}, sempre que en tinguin 1+, revelen els seus {assets} {hidden} als {kingdom-members}, i perden {prestige 1} per cada {asset} {hidden} amb les propietats {illicit} o {magic}.'
 } satisfies CrisisData;

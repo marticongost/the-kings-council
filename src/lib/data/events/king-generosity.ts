@@ -7,7 +7,7 @@ export default {
 			type: 'reaction',
 			trigger: 'whenRevealed',
 			effects:
-				"El {king} revela tantes cartes com {kingdom-members}, i en dona una a cada un. El {king} escull quina carta donar a cada jugador, i s'assigna una de les cartes a si mateix."
+				"El {king} revela tants {assets} de la reserva com {kingdom-members}, i en dona una a cada un. El {king} escull quina carta donar a cada {kingdom-member}, i s'assigna una de les cartes a si mateix."
 		}
 	]
 } satisfies EventData;

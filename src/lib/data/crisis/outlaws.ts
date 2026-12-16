@@ -8,6 +8,6 @@ export default {
 		compute: () => 1
 	},
 	penalty:
-		'El regne pateix {stability -1} i {wealth -1}. Els {kingdom-members} que menys hagin contribuit perden un {asset} {object} aleatori.',
+		'El regne pateix {wealth -1}. Els {kingdom-members} que menys hagin contribuit perden un {asset} {object} aleatori.',
 	highestContributionReward: `{prestige 1}, {power 2}`
 } satisfies CrisisData;

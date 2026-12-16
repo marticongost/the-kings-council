@@ -12,8 +12,8 @@ export default {
 		{
 			title: 'Collita',
 			type: 'action',
-			cost: { gold: '2 + {kingdom-stat-friction}' },
-			effects: 'El teu regne guanya {stability 1}.'
+			cost: { strength: '3 + {kingdom-stat-friction}' },
+			effects: 'El teu regne guanya {wealth 1}.'
 		}
 	]
 } satisfies AssetData;

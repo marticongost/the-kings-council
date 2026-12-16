@@ -9,5 +9,5 @@ export default {
 	},
 	highestContributionReward: '{prestige 1}, {power 2}',
 	penalty:
-		'El regne pateix {stability -1} i {wealth -1}. Els {kingdom-members} que menys hagin contribuit perden la meitat del seu {gold}.'
+		'El regne pateix {wealth -1}. Els {kingdom-members} que menys hagin contribuit perden la meitat del seu {gold}.'
 } satisfies CrisisData;

@@ -9,5 +9,5 @@ export default {
 	},
 	highestContributionReward: '{prestige 2}, robar carta ({land})',
 	penalty:
-		"El regne pateix {stability -2}, {wealth -2} i {might -2}. Els jugadors que menys hagin contribuit perden {prestige 1} i un {asset} {land} aleatori per cada 3 punts pels que s'hagi fracassat (arrodonint amunt)."
+		"El regne pateix {stability -2}, {wealth -2} i {might -2}. Els jugadors que menys hagin contribuit perden {prestige 1} i un {asset} {land} aleatori per {third-rounding-up} dels punts pels que s'hagi fracassat."
 } satisfies CrisisData;

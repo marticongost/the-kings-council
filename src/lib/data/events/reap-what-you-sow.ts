@@ -7,7 +7,7 @@ export default {
 			type: 'reaction',
 			trigger: 'whenRevealed',
 			effects:
-				"Cada {kingdom-member} perd {prestige 1} per cada 3 punts d'{infamy} que tingui (arrodonint amunt)."
+				"Cada {kingdom-member} perd {prestige 1} per {third-rounding-up} d'{infamy} que tingui."
 		}
 	]
 } satisfies EventData;

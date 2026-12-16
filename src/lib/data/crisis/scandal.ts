@@ -9,5 +9,5 @@ export default {
 	},
 	highestContributionReward: '{prestige 1}',
 	penalty:
-		'El regne pateix {stability -2}. Els jugadors amb més {infamy} del regne, sempre que en tinguin com a mínim 1, perden els seus {offices} i {prestige 1}.'
+		'El regne pateix {stability -1}. Els jugadors amb més {infamy} del regne, sempre que en tinguin com a mínim 1, perden els seus {offices} i {prestige 1}.'
 } satisfies CrisisData;

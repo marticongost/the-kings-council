@@ -8,5 +8,5 @@ export default {
 		compute: () => 1
 	},
 	highestContributionReward: '{prestige 1}',
-	penalty: 'El regne pateix {stability -2}.'
+	penalty: 'El regne pateix {wealth -2}.'
 } satisfies CrisisData;

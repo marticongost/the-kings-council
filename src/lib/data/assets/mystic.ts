@@ -13,7 +13,7 @@ export default {
 		{
 			title: 'Ensenyament',
 			type: 'action',
-			cost: { gold: '2 + {kingdom-stat-friction}' },
+			cost: { gold: '3 + {kingdom-stat-friction}' },
 			effects: 'El teu regne guanya {grace 1}.'
 		}
 	]

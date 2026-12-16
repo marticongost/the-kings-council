@@ -9,7 +9,7 @@ export default {
 		compute: (_state, kingdom) => Math.max(1, kingdom.stats.wealth - 2)
 	},
 	penalty:
-		"El regne pateix {stability -1}. Cada {kingdom-member} perd un {asset} aleatori per cada fracció de 3 punts pels que s'hagi fracassat (arrodonint amunt).",
+		"El regne pateix {wealth -1} i {might -1}. Cada {kingdom-member} perd un {asset} aleatori per cada fracció de 3 punts pels que s'hagi fracassat (arrodonint amunt).",
 	highestContributionReward: `{prestige 1}`,
 	notice: kingdomlessCrisisNotice
 } satisfies CrisisData;

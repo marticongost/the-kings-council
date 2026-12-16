@@ -1,8 +1,12 @@
 import type { GoalData } from '#lib/models/cards';
-import { lowKingdomStatGoalReaction } from '../reusable-definitions';
+import { kingdomGoalReaction } from '../reusable-definitions';
 
 export default {
 	title: 'Heretge',
 	goalType: 'collective',
-	capabilities: [lowKingdomStatGoalReaction('grace')]
+	capabilities: [
+		kingdomGoalReaction(
+			'Guanya {prestige 3} si {grace} del teu regne és 2, o {prestige 5} si és 1.'
+		)
+	]
 } satisfies GoalData;
