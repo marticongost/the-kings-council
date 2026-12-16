@@ -243,6 +243,13 @@ mateixa penalització; el següent valor distint ocupa la posició següent.
 Quan un mateix esdeveniment faci que un jugador guanyi infàmia per més d'un motiu, els
 punts se sumen.
 
+### {any-label} #any-resource
+
+El símbol {any} representa qualsevol dels recursos {gold}, {power}, {strength}, {faith} o
+{intrigue}, o una combinació d'ells. Quan una carta o efecte indica {any}, el jugador pot
+triar-ne el tipus o tipus lliurement. El {favour} pot substituir-los com a la resta de
+casos, però l'{infamy} no s'hi pot utilitzar.
+
 ## Indicadors del regne
 
 El regne té un seguit d'_indicadors_ que reflecteixen la seva fortalesa en diferents
@@ -510,9 +517,9 @@ Moltes capacitats tenen un cost associat. Per tal d'executar una d'aquestes capa
 caldrà retornar recursos suficients del cofre del jugador a la reserva general.
 
 Quan un cost indica {any}, el jugador pot pagar-lo amb qualsevol dels recursos {gold},
-{power}, {strength}, {faith} o {intrigue}, repartits com vulgui. El {favour} pot
-substituir qualsevol d'aquests recursos com a la resta de costos, però l'{infamy} no s'hi
-pot utilitzar.
+{power}, {strength}, {faith} o {intrigue}, repartits com vulgui (vegeu
+[](#any-resource)). El {favour} pot substituir qualsevol d'aquests recursos com a la resta
+de costos, però l'{infamy} no s'hi pot utilitzar.
 
 Cal tenir present que el pagament no es durà a terme fins al mateix punt en que la capacitat
 sigui executada; planificar els secrets no té cap cost, i els jugadors poden fer-ho fins

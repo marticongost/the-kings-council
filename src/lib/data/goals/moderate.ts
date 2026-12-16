@@ -6,7 +6,7 @@ export default {
 	goalType: 'collective',
 	capabilities: [
 		kingdomGoalReaction(
-			'Si el teu regne té 2 indicadors a nivell 3, guanya {prestige 1}. Si en té 3, guanya {prestige 2}. Si els té tots 4, guanya {prestige 3}.'
+			'Guanya {prestige} 1/2/4 segons el teu regne tingui 2/3/4 {kingdom-stats} a nivell 3.'
 		)
 	]
 } satisfies GoalData;

@@ -22,7 +22,7 @@ export const kingdomlessDiscardNotice =
 
 export function highKingdomStatGoalReaction(stat: KingdomStatType): ReactionSpec {
 	return kingdomGoalReaction(
-		`Guanya {prestige 2} si {${stat}} del teu regne és 4, o {prestige 4} si és 5.`
+		`Guanya {prestige 2} si {${stat}} del teu regne és 4, o {prestige 5} si és 5.`
 	);
 }
 
