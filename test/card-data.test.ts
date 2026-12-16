@@ -38,9 +38,9 @@ function describeCapability(cardId: string, index: number, type: CapabilityType)
 	return `${cardId} (capability #${index + 1}, ${type})`;
 }
 
-/** Whether the capability text contains an `{input …}` or `{perm-input …}` mark. */
-function usesInputMark(text: string): boolean {
-	return /\{\s*(?:perm-)?input(?:\s|\})/.test(text);
+/** Whether the capability text contains an ephemeral `{input …}` mark. */
+function usesEphemeralInputMark(text: string): boolean {
+	return /\{\s*input(?:\s|\})/.test(text);
 }
 
 describe('cards catalogue', () => {
@@ -152,11 +152,12 @@ describe('actions', () => {
 		).toEqual([]);
 	});
 
-	it('do not use input marks', () => {
+	it('do not use ephemeral input marks', () => {
 		const offenders = cards.flatMap((card) =>
 			card.capabilities.flatMap((capability, index) =>
 				capability.type === 'action' &&
-				(usesInputMark(capability.effects) || usesInputMark(capability.restrictions ?? ''))
+				(usesEphemeralInputMark(capability.effects) ||
+					usesEphemeralInputMark(capability.restrictions ?? ''))
 					? [describeCapability(card.id, index, capability.type)]
 					: []
 			)
@@ -164,7 +165,7 @@ describe('actions', () => {
 
 		expect(
 			offenders,
-			'Only secrets, reactions and indications hold blanks, so an action cannot use input marks.'
+			'Only secrets, reactions and indications hold blanks, so an action cannot use ephemeral input marks.'
 		).toEqual([]);
 	});
 });

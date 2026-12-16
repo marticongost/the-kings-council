@@ -106,7 +106,8 @@ jugadors.
 
 Per cada regne, el seu {king} pren una còpia de cada **carta de càrrec** (excepte la de
 {king}), formant la seva reserva de càrrecs. A continuació, pot assignar un o més
-d'aquests càrrecs als membres del seu regne, incloent-se a si mateix.
+d'aquests càrrecs als membres del seu regne, incloent-se a si mateix. Els jugadors no
+poden refusar els càrrecs que el {king} els assigna.
 
 Cada regne té la seva pròpia reserva de càrrecs: un mateix càrrec pot estar assignat a
 jugadors de regnes diferents (per exemple, hi pot haver un {spy} en cada regne).
@@ -508,6 +509,11 @@ Les capacitats representen els diferents efectes associats a les cartes.
 Moltes capacitats tenen un cost associat. Per tal d'executar una d'aquestes capacitats,
 caldrà retornar recursos suficients del cofre del jugador a la reserva general.
 
+Quan un cost indica {any}, el jugador pot pagar-lo amb qualsevol dels recursos {gold},
+{power}, {strength}, {faith} o {intrigue}, repartits com vulgui. El {favour} pot
+substituir qualsevol d'aquests recursos com a la resta de costos, però l'{infamy} no s'hi
+pot utilitzar.
+
 Cal tenir present que el pagament no es durà a terme fins al mateix punt en que la capacitat
 sigui executada; planificar els secrets no té cap cost, i els jugadors poden fer-ho fins
 i tot si no disposen dels fons necessaris per l'execució de la capacitat en aquell moment
@@ -547,6 +553,10 @@ compte o text lliure. Segons el seu contorn, es distingeixen dues menes de marqu
   recordar decisions o progressos que duren tota la partida, com les marques de compte o
   les caselles de verificació dels objectius, o els valors escollits en iniciar-se la
   partida, en revelar-se una carta o en adquirir-la.
+
+Les marques de compte tenen un nombre fix de caselles: no se'n poden marcar més de les
+impreses, i una capacitat que en requereixi marcar una no es pot executar si ja estan
+totes marcades.
 
 ### Tipus de capacitats
 
@@ -663,9 +673,10 @@ això, les indicacions i els secrets només s'anoten a les cartes que es poden m
 amagades.
 
 Si una carta ha de canviar de propietari, per un intercanvi, un robatori o qualsevol
-altre efecte, cal esborrar-ne abans totes les anotacions: la planificació pertany al seu
-propietari i no viatja amb la carta. Un secret que encara no s'ha resolt deixa
-d'executar-se en el moment en què la seva carta surt del cofre del seu propietari.
+altre efecte, cal esborrar-ne abans totes les marques temporals: la planificació pertany
+al seu propietari i no viatja amb la carta. Un secret que encara no s'ha resolt deixa
+d'executar-se en el moment en què la seva carta surt del cofre del seu propietari. Les
+marques permanents, en canvi, es conserven i viatgen amb la carta.
 
 En canvi, quan una capacitat permet a un jugador mirar les cartes d'un altre, no cal
 esborrar res: qui mira hi pot veure també les anotacions, i això forma part de la
@@ -706,8 +717,8 @@ moments:
   declarar la seva acció, i únicament amb el jugador actiu
 
 En qualsevol altre moment, els intercanvis només són permesos si una carta ho indica
-específicament. Si una carta canvia de mans, cal esborrar-ne abans les anotacions, tal com
-s'explica a [](#annotations).
+específicament. Si una carta canvia de mans, cal esborrar-ne abans les marques temporals,
+tal com s'explica a [](#annotations).
 
 ```example
 El Ricard decreta un duel de {strength} contra el Tomàs: el vencedor haurà de donar
@@ -1688,13 +1699,18 @@ Per resoldre cada secret, el director de joc:
 2. Retorna a la reserva general els recursos que costi la capacitat, trets del cofre del
    seu propietari
 3. Executa els efectes de la capacitat
-4. Esborra totes les marques del secret, inclòs el seu número d'ordre
+4. Esborra les marques temporals de la capacitat del secret, inclòs el seu número d'ordre
+
+Quan tots els secrets s'han resolt, es resolen les {reactions} el disparador de les quals
+és el final de la fase de secrets, en ordre de joc. Aquestes reaccions no s'apliquen als
+actius que el jugador ha adquirit durant el mateix torn.
 
 ### Validació dels secrets
 
 Un secret sense número, o amb un número que no sigui un enter positiu (_ex. #0, #-1,
 #0.5), no s'executa: es tracta com un secret avortat. El director de joc n'esborra les
-marques i ho indica al seu propietari tal com s'explica a continuació.
+marques temporals de la capacitat i ho indica al seu propietari tal com s'explica a
+continuació.
 
 ### Abortar secrets
 

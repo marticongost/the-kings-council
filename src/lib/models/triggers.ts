@@ -12,6 +12,7 @@ const triggerData: Record<string, TriggerData> = {
 	whenRevealed: { title: 'En ser revelada' },
 	eventRevealed: { title: 'Quan es reveli un esdeveniment' },
 	turnStart: { title: 'Inici del torn' },
+	endOfSecretsPhase: { title: 'Final de la fase de secrets' },
 	turnEnd: { title: 'Final del torn' },
 	gameStart: { title: 'Inici de la partida' },
 	gameEnd: { title: 'Final de la partida' },

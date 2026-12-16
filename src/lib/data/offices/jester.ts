@@ -8,7 +8,7 @@ export default {
 			type: 'reaction',
 			trigger: 'turnStart',
 			effects:
-				'Guanya {power 1} o {intrigue 1}. Si ets el {kingdom-member} amb menys {prestige}, guanya {prestige 1}.'
+				'Guanya {power 1} o {intrigue 1}. Si cap altre {kingdom-member} té menys {prestige} que tu, guanya {prestige 1}.'
 		},
 		{
 			type: 'constant',

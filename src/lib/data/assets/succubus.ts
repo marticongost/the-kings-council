@@ -9,17 +9,17 @@ export default {
 			title: 'Satisfer',
 			type: 'secret',
 			cost: { any: 1 },
-			effects: 'Fes una marca a la casella "Satisfet".'
+			effects: 'Marca "Satisfet" i una casella {perm-input tally 2,2,2,2}.'
 		},
 		{
 			type: 'reaction',
-			trigger: 'turnEnd',
-			effects: `Satisfet: {input check}. Si la casella està marcada, esborra-la. Si no, guanyar {infamy 1} i {discard} aquest actiu.`
+			trigger: 'endOfSecretsPhase',
+			effects: `Satisfet: {input check}. Si la casella està marcada, esborra-la; si no, guanyar {infamy 1} i {discard} aquest actiu.`
 		},
 		{
 			type: 'reaction',
 			trigger: 'gameEnd',
-			effects: 'Guanyar {prestige 2}.'
+			effects: 'Guanyar {prestige 1} per cada grup complet que hagis emplenat.'
 		}
 	]
 } satisfies AssetData;
