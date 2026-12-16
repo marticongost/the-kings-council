@@ -8,7 +8,7 @@ export default {
 			type: 'reaction',
 			trigger: 'afterResolvingDuel',
 			effects:
-				'Si has declarat el duel i hi has assignat almenys un recurs, afegeix una marca {input tally 5}.'
+				'Si has declarat el duel i hi has assignat almenys un recurs, afegeix una marca {perm-input tally 5}.'
 		},
 		{
 			type: 'reaction',

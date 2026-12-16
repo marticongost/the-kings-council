@@ -7,7 +7,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'afterResolvingCrisis',
-			effects: 'Si no has contribuit a la crisi, afegeix una marca {input tally 4}.'
+			effects: 'Si no has contribuit a la crisi, afegeix una marca {perm-input tally 4}.'
 		},
 		{
 			type: 'reaction',

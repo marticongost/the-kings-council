@@ -7,7 +7,7 @@ export interface CapabilityInputChoice {
 }
 
 /**
- * Values of the `{input …}` marks of a capability. Values are keyed by the path of the input,
+ * Values of the `{input …}` and `{perm-input …}` marks of a capability. Values are keyed by the path of the input,
  * so every rendered input reads its own entry.
  */
 export interface CapabilityInputValues {
@@ -16,7 +16,7 @@ export interface CapabilityInputValues {
 	kingdoms: Array<CapabilityInputChoice>;
 }
 
-/** State backing the `{input …}` marks of a capability while they are being edited. */
+/** State backing the input marks of a capability while they are being edited. */
 export interface CapabilityInputs extends CapabilityInputValues {
 	setValue(key: string, value: string): void;
 }
@@ -34,7 +34,7 @@ export function useCapabilityInputs(): CapabilityInputs | null {
 }
 
 /**
- * Presents the values of the `{input …}` marks of a capability without editing them, e.g. to
+ * Presents the values of the input marks of a capability without editing them, e.g. to
  * show a card of a plan as it was filled in.
  */
 export function provideCapabilityInputValues(values: CapabilityInputValues): void {

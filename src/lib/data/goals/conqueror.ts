@@ -7,7 +7,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'afterResolvingAggression',
-			effects: `Si has estat l'instigador de l'agressió i has guanyat un duel de {strength}, afegeix una marca {input tally 3}.`
+			effects: `Si has estat l'instigador de l'agressió i has guanyat un duel de {strength}, afegeix una marca {perm-input tally 3}.`
 		},
 		{
 			type: 'reaction',

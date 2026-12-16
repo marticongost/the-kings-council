@@ -1,10 +1,13 @@
 <script lang="ts" module>
 	import * as css from '#lib/styles';
 
+	const { is } = css.traits('permanent');
+
 	const getStyles = css.declare({
 		input: {
 			display: 'inline-block',
-			border: `1px dashed ${css.palette.dawn}`,
+			border: `1px dashed ${css.palette.wood}`,
+			[is('permanent')]: { borderStyle: 'solid' },
 			verticalAlign: 'middle',
 			height: '1.5em',
 			borderRadius: '0.3em',
@@ -25,7 +28,7 @@
 			height: '1em'
 		},
 		// A `kingdom-stat` input is a row of checks, one per kingdom stat, like a sequence of
-		// `{input check}{stability} …` marks.
+		// `{input check}{stability} …` marks. The border is dashed for ephemeral marks and solid for permanent ones.
 		kingdomStatInput: {
 			display: 'inline-flex',
 			alignItems: 'center',
@@ -49,14 +52,15 @@
 			width: '1em',
 			height: '1em',
 			borderRadius: '0.8em',
-			border: `1px dashed ${css.palette.dawn}`
+			border: `1px dashed ${css.palette.wood}`,
+			[is('permanent')]: { borderStyle: 'solid' }
 		},
 		// A mark that only presents what the reader writes by hand needs a white surface to write on.
 		staticKingdomStatCheck: {
 			backgroundColor: css.palette.white
 		},
 		kingdomStatCheckTicked: {
-			backgroundColor: css.palette.dawn
+			backgroundColor: css.palette.wood
 		},
 		tallyInput: {
 			display: 'inline-flex',
@@ -80,7 +84,8 @@
 			height: '1em',
 			margin: 0,
 			padding: 0,
-			border: `1px dashed ${css.palette.dawn}`,
+			border: `1px dashed ${css.palette.wood}`,
+			[is('permanent')]: { borderStyle: 'solid' },
 			backgroundColor: 'transparent'
 		},
 		tallySquareStart: {
@@ -91,7 +96,7 @@
 			borderTopRightRadius: '0.25em',
 			borderBottomRightRadius: '0.25em'
 		},
-		// Adjacent squares overlap by a border so their dashed edges coincide.
+		// Adjacent squares overlap by a border so their edges coincide.
 		tallySquareJoined: {
 			marginLeft: '-1px'
 		},
@@ -99,7 +104,7 @@
 			backgroundColor: css.palette.white
 		},
 		tallySquareTicked: {
-			backgroundColor: css.palette.dawn
+			backgroundColor: css.palette.wood
 		},
 		editableTallySquare: {
 			cursor: 'pointer'
@@ -163,7 +168,7 @@
 			backgroundColor: css.palette.white
 		},
 		presentedCheck: {
-			backgroundColor: css.palette.dawn
+			backgroundColor: css.palette.wood
 		},
 		presentedValue: {
 			verticalAlign: 'middle',
@@ -205,7 +210,7 @@
 			backgroundColor: 'transparent',
 			cursor: 'pointer',
 			'&:checked': {
-				backgroundColor: css.palette.dawn
+				backgroundColor: css.palette.wood
 			}
 		},
 		numberInput: {
@@ -259,15 +264,13 @@
 		},
 		popupCheckbox: {
 			margin: 0,
-			accentColor: css.palette.dawn
+			accentColor: css.palette.wood
 		},
 		popupEmpty: {
 			padding: '0.1em 0.2em',
 			color: css.text.subtleColor
 		}
 	});
-
-	const styles = getStyles();
 </script>
 
 <script lang="ts">
@@ -285,13 +288,22 @@
 		format: InputChunk['format'];
 		/** Sizes of the groups of squares of a `tally` input. */
 		counts?: Array<number>;
+		/** Renders the mark with a solid border, as it lasts the whole game. */
+		permanent?: boolean;
 		/** Renders a form control instead of an empty mark. */
 		editable?: boolean;
 		/** Identifies this input in the state provided by `provideCapabilityInputs`. */
 		inputKey?: string;
 	}
 
-	const { format, counts = [defaultTallyCount], editable = false, inputKey }: Props = $props();
+	const {
+		format,
+		counts = [defaultTallyCount],
+		permanent = false,
+		editable = false,
+		inputKey
+	}: Props = $props();
+	const styles = $derived(getStyles({ permanent }));
 
 	const inputs = useCapabilityInputs();
 	const givenValues = useCapabilityInputValues();

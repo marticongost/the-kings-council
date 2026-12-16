@@ -15,7 +15,7 @@
 
 	interface Props extends StandardAttributeProps {
 		effects: string;
-		/** Renders the `{input …}` marks as form controls. */
+		/** Renders the `{input …}` and `{perm-input …}` marks as form controls. */
 		editable?: boolean;
 		/** Prefix identifying the input marks in the state provided by `provideCapabilityInputs`. */
 		inputKey?: string;

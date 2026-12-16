@@ -7,7 +7,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'turnEnd',
-			effects: 'Si no formes part de cap reialme, afegeix una marca {input tally 3,2,2,1,1}.'
+			effects: 'Si no formes part de cap reialme, afegeix una marca {perm-input tally 3,2,2,1,1}.'
 		},
 		{
 			type: 'reaction',

@@ -13,7 +13,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'gameStart',
-			effects: 'Escull un {input kingdom} que no sigui el teu.'
+			effects: 'Escull un {perm-input kingdom} que no sigui el teu.'
 		},
 		{
 			type: 'reaction',

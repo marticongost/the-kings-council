@@ -527,9 +527,26 @@ Les capacitats dels càrrecs, de les cases, dels actius i de les accions comunes
 poden activar un cop per torn. Per recordar-ho, quan una d'aquestes capacitats s'executa
 el seu propietari ratlla sencerament la casella que acompanya el seu títol.
 
-Les marques es fan amb el mateix rotulador que les dades de les caselles, i s'esborren en
-començar el torn següent. Les indicacions no es marquen: només s'omplen. Les reaccions es
-regeixen pel seu disparador, i els secrets s'esborren quan s'executen o s'aborten.
+Aquestes ratllades es fan amb el mateix rotulador que les dades de les caselles, i
+s'esborren en començar el torn següent. Les indicacions no es marquen: només s'omplen. Les
+reaccions es regeixen pel seu disparador, i els secrets s'esborren quan s'executen o
+s'aborten.
+
+### Marques temporals i permanents #input-marks
+
+Algunes capacitats inclouen caselles perquè els jugadors hi escriguin valors amb el
+rotulador: noms de jugadors, quantitats de recursos, caselles de verificació, marques de
+compte o text lliure. Segons el seu contorn, es distingeixen dues menes de marques:
+
+- Les **marques temporals** tenen el contorn puntejat. S'omplen durant el torn i
+  s'esborren sempre al final del torn, de manera que només serveixen per als valors que
+  cal tenir en compte aquell mateix torn, com els paràmetres d'un secret o d'una
+  indicació.
+- Les **marques permanents** tenen el contorn continu. Es conserven durant tota la
+  partida, tret que algun efecte indiqui esborrar-les o canviar-les. Serveixen per
+  recordar decisions o progressos que duren tota la partida, com les marques de compte o
+  les caselles de verificació dels objectius, o els valors escollits en iniciar-se la
+  partida, en revelar-se una carta o en adquirir-la.
 
 ### Tipus de capacitats
 
@@ -554,7 +571,8 @@ resoldrà els efectes en privat, darrere la seva pantalla, a la [](#secrets-phas
 
 La majoria de secrets tenen caselles habilitades perquè els jugadors especifiquin diferents
 paràmetres per la seva execució. Els jugadors utilitzen un rotulador per introduir els valors
-necessaris. El director de joc esborrarà aquestes marques després de la seva execució.
+necessaris. El director de joc esborrarà aquestes marques temporals després de la seva
+execució.
 
 #### Reaccions {reaction}
 

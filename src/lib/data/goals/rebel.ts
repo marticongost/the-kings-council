@@ -8,7 +8,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'uprisingInOwnKingdom',
-			effects: 'Afegeix una marca {input tally 3}.'
+			effects: 'Afegeix una marca {perm-input tally 3}.'
 		},
 		kingdomGoalReaction('Guanya 3/4/5 {prestige} segons el número de marques que hagis col·locat.')
 	]

@@ -38,9 +38,9 @@ function describeCapability(cardId: string, index: number, type: CapabilityType)
 	return `${cardId} (capability #${index + 1}, ${type})`;
 }
 
-/** Whether the capability text contains an `{input …}` mark. */
+/** Whether the capability text contains an `{input …}` or `{perm-input …}` mark. */
 function usesInputMark(text: string): boolean {
-	return /\{\s*input(?:\s|\})/.test(text);
+	return /\{\s*(?:perm-)?input(?:\s|\})/.test(text);
 }
 
 describe('cards catalogue', () => {
@@ -164,7 +164,7 @@ describe('actions', () => {
 
 		expect(
 			offenders,
-			'Only secrets and indications hold blanks, so an action cannot use input marks.'
+			'Only secrets, reactions and indications hold blanks, so an action cannot use input marks.'
 		).toEqual([]);
 	});
 });

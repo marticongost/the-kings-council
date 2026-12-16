@@ -8,7 +8,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'whenAcquired',
-			effects: 'Escollir un {input player}.'
+			effects: 'Escollir un {perm-input player}.'
 		},
 		{
 			title: 'Ocultar',

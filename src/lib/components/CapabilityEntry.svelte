@@ -41,7 +41,7 @@
 
 	interface Props extends StandardAttributeProps {
 		cardCapability: CardCapability;
-		/** Renders the `{input …}` marks of the capability as form controls. */
+		/** Renders the `{input …}` and `{perm-input …}` marks of the capability as form controls. */
 		editable?: boolean;
 		/** Prefix identifying the capability's input marks in the surrounding input state. */
 		inputKey?: string;

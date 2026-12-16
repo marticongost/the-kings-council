@@ -7,7 +7,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'afterResolvingAggression',
-			effects: `Si has estat el major contribuent (o empatat al capdavant), afegeix una marca {input tally 5}.`
+			effects: `Si has estat el major contribuent (o empatat al capdavant), afegeix una marca {perm-input tally 5}.`
 		},
 		{
 			type: 'reaction',

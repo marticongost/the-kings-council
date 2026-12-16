@@ -6,7 +6,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'lawSuggested',
-			effects: 'Escollir un {kingdom-stat}: {input text}.'
+			effects: 'Escollir un {kingdom-stat}: {perm-input text}.'
 		},
 		{
 			title: 'A qualsevol cost',

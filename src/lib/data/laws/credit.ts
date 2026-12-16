@@ -7,7 +7,7 @@ export default {
 		{
 			type: 'constant',
 			title: 'Privilegi',
-			effects: '{augments} el {treasurer} del regne. Deute: {input number}.'
+			effects: '{augments} el {treasurer} del regne. Deute: {perm-input number}.'
 		},
 		{
 			type: 'action',

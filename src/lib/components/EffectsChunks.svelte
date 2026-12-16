@@ -32,7 +32,7 @@
 
 	interface Props {
 		chunks: Array<Chunk>;
-		/** Renders the `{input …}` chunks as form controls. */
+		/** Renders the `{input …}` and `{perm-input …}` chunks as form controls. */
 		editable?: boolean;
 		/** Prefix identifying the input chunks in the state provided by `provideCapabilityInputs`. */
 		inputKey?: string;
@@ -77,6 +77,7 @@
 		<CapabilityInput
 			format={chunk.format}
 			counts={chunk.counts}
+			permanent={chunk.permanent}
 			{editable}
 			inputKey={inputKey === undefined ? undefined : `${inputKey}:${index}`}
 		/>

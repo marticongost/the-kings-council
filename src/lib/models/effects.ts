@@ -82,6 +82,8 @@ export interface InputChunk {
 	format: (typeof inputFormats)[number];
 	/** Sizes of the groups of squares of a `tally` input. */
 	counts?: Array<number>;
+	/** Whether the mark lasts the whole game instead of being erased at the end of the turn. */
+	permanent: boolean;
 }
 
 export interface InvalidChunk {
@@ -170,7 +172,7 @@ function dangerBuilder({ params, args }: BuilderInput): Chunk {
 	return { type: 'danger', count };
 }
 
-function buildInput({ params, args }: BuilderInput): Chunk {
+function buildInput({ params, args }: BuilderInput, permanent: boolean): Chunk {
 	const format: string = (params.format || args[0]) ?? 'text';
 	if (!isInputFormat(format)) {
 		return {
@@ -188,14 +190,15 @@ function buildInput({ params, args }: BuilderInput): Chunk {
 				message: `Tally counts must be positive integers, got '${raw}' instead`
 			};
 		}
-		return { type: 'input', format, counts };
+		return { type: 'input', format, counts, permanent };
 	}
 
-	return { type: 'input', format };
+	return { type: 'input', format, permanent };
 }
 
 const builders: Partial<Record<string, ChunkBuilder>> = {
-	input: buildInput
+	input: (input) => buildInput(input, false),
+	'perm-input': (input) => buildInput(input, true)
 };
 
 for (const resourceType of resourceTypes) {

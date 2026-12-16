@@ -13,7 +13,7 @@ export default {
 			type: 'reaction',
 			trigger: 'gameStart',
 			effects:
-				'Escull un {input kingdom}. Marca la casella {input check} quan siguis coronat com a {king} del {kingdom} escollit.'
+				'Escull un {perm-input kingdom}. Marca la casella {perm-input check} quan siguis coronat com a {king} del {kingdom} escollit.'
 		},
 		{
 			type: 'reaction',

@@ -7,7 +7,7 @@ export default {
 		{
 			type: 'reaction',
 			trigger: 'afterVoting',
-			effects: 'Si la teva opció ha estat la guanyadora, afegeix una marca {input tally 5}.'
+			effects: 'Si la teva opció ha estat la guanyadora, afegeix una marca {perm-input tally 5}.'
 		},
 		{
 			type: 'reaction',
