@@ -1,3 +1,4 @@
+import type { Locale } from '#lib/i18n/locales';
 import {
 	Asset,
 	Common,
@@ -21,22 +22,37 @@ import {
 } from '#lib/models/cards';
 
 class CardsCatalog {
-	private cards: Record<string, Card> = {};
+	private definitions = new Map<string, (locale: Locale) => Card>();
+	private cardsByLocale = new Map<Locale, Map<string, Card>>();
 
-	load<D>(records: Record<string, D>, cardConstructor: new (id: string, data: D) => Card) {
+	load<D>(
+		records: Record<string, D>,
+		cardConstructor: new (id: string, data: D, locale: Locale) => Card
+	) {
 		for (const [path, data] of Object.entries(records)) {
 			const id = pathToId(path);
-			const card = new cardConstructor(id, data);
-			this.cards[id] = card;
+			this.definitions.set(id, (locale) => new cardConstructor(id, data, locale));
 		}
 	}
 
-	all(): Array<Card> {
-		return Object.values(this.cards);
+	private cardsFor(locale: Locale): Map<string, Card> {
+		let cards = this.cardsByLocale.get(locale);
+		if (!cards) {
+			cards = new Map();
+			for (const [id, create] of this.definitions) {
+				cards.set(id, create(locale));
+			}
+			this.cardsByLocale.set(locale, cards);
+		}
+		return cards;
 	}
 
-	byId(id: string): Card | undefined {
-		return this.cards[id];
+	all(locale: Locale): Array<Card> {
+		return [...this.cardsFor(locale).values()];
+	}
+
+	byId(id: string, locale: Locale): Card | undefined {
+		return this.cardsFor(locale).get(id);
 	}
 }
 

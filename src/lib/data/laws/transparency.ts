@@ -1,13 +1,15 @@
 import type { LawData } from '#lib/models/cards';
 
 export default {
-	title: 'Llei de transparència',
+	title: { ca: 'Llei de transparència', en: 'Law of Transparency' },
 	capabilities: [
 		{
-			title: 'Transparència',
+			title: { ca: 'Transparència', en: 'Transparency' },
 			type: 'constant',
-			effects:
-				'Mentre estigui en vigor, tots els membres del regne han de jugar amb els recursos visibles.'
+			effects: {
+				ca: 'Mentre estigui en vigor, tots els membres del regne han de jugar amb els recursos visibles.',
+				en: 'While in effect, all kingdom members must play with visible resources.'
+			}
 		}
 	]
 } satisfies LawData;

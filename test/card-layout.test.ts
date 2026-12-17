@@ -3,13 +3,14 @@ import { chromium, type Browser, type Page } from 'playwright-core';
 import { createServer, type ViteDevServer } from 'vite';
 import { cardsCatalog } from '#lib/data/catalog';
 
-const routes = ['/cards', '/fate-cards'] as const;
+const routes = ['/ca/cards', '/en/cards', '/ca/fate-cards', '/en/fate-cards'] as const;
 
 /** Subpixel layout rounding can leave a fraction of a pixel of apparent overflow. */
 const tolerancePx = 0.5;
 
 interface RenderedCard {
 	id: string;
+	route: string;
 	height: number;
 	contentHeight: number;
 }
@@ -49,7 +50,7 @@ describe('card layout', () => {
 			});
 
 			rendered.push(
-				...(await page.evaluate(() => {
+				...(await page.evaluate((route) => {
 					return [...document.querySelectorAll<HTMLElement>('[data-card-id]')].map((card) => {
 						const height = card.getBoundingClientRect().height;
 						const previousHeight = card.style.height;
@@ -61,15 +62,15 @@ describe('card layout', () => {
 						card.style.height = previousHeight;
 						card.style.alignSelf = previousAlignSelf;
 
-						return { id: card.dataset.cardId!, height, contentHeight };
+						return { id: card.dataset.cardId!, route, height, contentHeight };
 					});
-				}))
+				}, route))
 			);
 		}
 
 		const renderedIds = new Set(rendered.map((card) => card.id));
 		const missing = cardsCatalog
-			.all()
+			.all('ca')
 			.map((card) => card.id)
 			.filter((id) => !renderedIds.has(id));
 		expect(
@@ -82,11 +83,11 @@ describe('card layout', () => {
 			.filter((card) => card.excess > tolerancePx)
 			.sort((a, b) => b.excess - a.excess);
 		const report = overflowing
-			.map((card) => `${card.id}: ${card.excess.toFixed(1)}px over`)
+			.map((card) => `${card.route} ${card.id}: ${card.excess.toFixed(1)}px over`)
 			.join('\n');
 
 		expect(
-			overflowing.map((card) => card.id),
+			overflowing.map((card) => `${card.route} ${card.id}`),
 			`Card content exceeds the card height:\n${report}`
 		).toEqual([]);
 	}, 60_000);

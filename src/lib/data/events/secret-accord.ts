@@ -1,13 +1,15 @@
 import type { EventData } from '#lib/models/cards';
 
 export default {
-	title: 'Acord secret',
+	title: { ca: 'Acord secret', en: 'Secret Accord' },
 	capabilities: [
 		{
 			type: 'reaction',
 			trigger: 'whenRevealed',
-			effects:
-				'{duel} {intrigue} entre tots els {kingdom-members}. Els vencedors guanyen {prestige 1}.'
+			effects: {
+				ca: '{duel} {intrigue} entre tots els {kingdom-members}. Els vencedors guanyen {prestige 1}.',
+				en: '{duel} {intrigue} among all {kingdom-members}. The winners gain {prestige 1}.'
+			}
 		}
 	]
 } satisfies EventData;

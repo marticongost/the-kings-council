@@ -1,32 +1,39 @@
 import type { OfficeData } from '#lib/models/cards';
-import { getOfficeName } from '#lib/models/offices';
 
 export default {
-	title: getOfficeName('marshal'),
+	title: { ca: 'Comandant', en: 'Marshal' },
 	capabilities: [
 		{
-			title: 'Guardià del regne',
+			title: { ca: 'Guardià del regne', en: 'Guardian of the Kingdom' },
 			type: 'constant',
-			effects: 'Reparteixes la {strength-label} produida pel regne.'
+			effects: {
+				ca: 'Reparteixes la {strength-label} produida pel regne.',
+				en: 'You distribute the {strength-label} produced by the kingdom.'
+			}
 		},
 		{
-			title: 'Preparacions de guerra',
+			title: { ca: 'Preparacions de guerra', en: 'War Preparations' },
 			type: 'action',
 			cost: { strength: '3 + {kingdom-stat-friction}' },
-			effects: 'El teu regne guanya {might 1}.'
+			effects: { ca: 'El teu regne guanya {might 1}.', en: 'Your kingdom gains {might 1}.' }
 		},
 		{
-			title: 'Conscripció',
+			title: { ca: 'Conscripció', en: 'Conscription' },
 			type: 'action',
 			cost: { power: '1 + {kingdom-stat-friction}' },
-			effects:
-				'Moure {might} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.'
+			effects: {
+				ca: 'Moure {might} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.',
+				en: 'Move {might} one space in any direction. Change {stability} one space in the opposite direction.'
+			}
 		},
 		{
-			title: 'Hostilitats',
+			title: { ca: 'Hostilitats', en: 'Hostilities' },
 			type: 'action',
 			cost: { strength: 1 },
-			effects: '{duel} {strength} contra un {kingdom-member}. El perdedor és {executed}.'
+			effects: {
+				ca: '{duel} {strength} contra un {kingdom-member}. El perdedor és {executed}.',
+				en: '{duel} {strength} against a {kingdom-member}. The loser is {executed}.'
+			}
 		}
 	]
 } satisfies OfficeData;

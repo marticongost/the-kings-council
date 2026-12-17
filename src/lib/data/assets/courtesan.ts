@@ -1,14 +1,14 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: 'Cortesana',
+	title: { ca: 'Cortesana', en: 'Courtesan' },
 	properties: ['retinue'],
 	capabilities: [
 		{
-			title: 'Seducció',
+			title: { ca: 'Seducció', en: 'Seduction' },
 			type: 'action',
 			cost: { power: 1 },
-			effects: 'Guanyar {intrigue 2}.'
+			effects: { ca: 'Guanyar {intrigue 2}.', en: 'Gain {intrigue 2}.' }
 		}
 	]
 } satisfies AssetData;

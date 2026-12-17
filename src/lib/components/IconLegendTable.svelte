@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { LocalizedText } from '#lib/i18n/localized';
 	import { parse } from '#lib/models/effects';
 	import * as css from '#lib/styles';
 
@@ -13,41 +14,107 @@
 
 	const styles = getStyles();
 
-	const rows: Array<{ icon: string; description: string }> = [
-		{ icon: 'visible', description: 'Carta visible als altres jugadors' },
-		{ icon: 'hidden', description: 'Carta només visible al seu propietari' },
-		{ icon: 'player', description: 'Un jugador' },
-		{ icon: 'players', description: 'Múltiples jugadors' },
-		{ icon: 'kingdom', description: 'Regne' },
-		{ icon: 'kingdom-member', description: 'Un membre del regne' },
-		{ icon: 'kingdom-members', description: 'Múltiples membres del regne' },
+	const rows: Array<{ icon: string; description: LocalizedText }> = [
+		{
+			icon: 'visible',
+			description: {
+				ca: 'Carta visible als altres jugadors',
+				en: 'Card visible to the other players'
+			}
+		},
+		{
+			icon: 'hidden',
+			description: {
+				ca: 'Carta només visible al seu propietari',
+				en: 'Card visible only to its owner'
+			}
+		},
+		{ icon: 'player', description: { ca: 'Un jugador', en: 'A player' } },
+		{ icon: 'players', description: { ca: 'Múltiples jugadors', en: 'Multiple players' } },
+		{ icon: 'kingdom', description: { ca: 'Regne', en: 'Kingdom' } },
+		{
+			icon: 'kingdom-member',
+			description: { ca: 'Un membre del regne', en: 'A kingdom member' }
+		},
+		{
+			icon: 'kingdom-members',
+			description: { ca: 'Múltiples membres del regne', en: 'Multiple kingdom members' }
+		},
 		{
 			icon: 'kingdom-stat-friction',
-			description: 'Fricció (cost addicional) per modificar un {kingdom-stat}'
+			description: {
+				ca: 'Fricció (cost addicional) per modificar un {kingdom-stat}',
+				en: 'Friction (additional cost) to modify a {kingdom-stat}'
+			}
 		},
-		{ icon: 'danger', description: 'Perill - risc i càstig creixent a mida que avança el joc' },
-		{ icon: 'gold', description: 'Recurs (Or)' },
-		{ icon: 'power', description: 'Recurs (Poder)' },
-		{ icon: 'strength', description: 'Recurs (Força)' },
-		{ icon: 'faith', description: 'Recurs (Fè)' },
-		{ icon: 'intrigue', description: 'Recurs (Intriga)' },
-		{ icon: 'favour', description: 'Recurs (Favor)' },
-		{ icon: 'any', description: 'Recurs (Qualsevol)' },
-		{ icon: 'prestige', description: 'Prestigi' },
-		{ icon: 'infamy', description: 'Recurs (Infàmia)' },
-		{ icon: 'half-rounding-down', description: 'Fracció ½ arrodonida cap avall' },
-		{ icon: 'half-rounding-up', description: 'Fracció ½ arrodonida cap amunt' },
-		{ icon: 'third-rounding-up', description: 'Fracció ⅓ arrodonida cap amunt' },
-		{ icon: 'third-rounding-down', description: 'Fracció ⅓ arrodonida cap avall' },
-		{ icon: 'stability', description: 'Indicador del regne (Estabilitat)' },
-		{ icon: 'wealth', description: 'Indicador del regne (Riquesa)' },
-		{ icon: 'might', description: 'Indicador del regne (Exèrcit)' },
-		{ icon: 'grace', description: 'Indicador del regne (Gràcia)' },
-		{ icon: 'action', description: 'Capacitat (Acció)' },
-		{ icon: 'secret', description: 'Capacitat (Secret)' },
-		{ icon: 'reaction', description: 'Capacitat (Reacció)' },
-		{ icon: 'indication', description: 'Capacitat (Indicació)' },
-		{ icon: 'constant', description: 'Capacitat (Constant)' }
+		{
+			icon: 'danger',
+			description: {
+				ca: 'Perill - risc i càstig creixent a mida que avança el joc',
+				en: 'Danger - risk and punishment grow as the game progresses'
+			}
+		},
+		{ icon: 'gold', description: { ca: 'Recurs (Or)', en: 'Resource (Gold)' } },
+		{ icon: 'power', description: { ca: 'Recurs (Poder)', en: 'Resource (Power)' } },
+		{ icon: 'strength', description: { ca: 'Recurs (Força)', en: 'Resource (Strength)' } },
+		{ icon: 'faith', description: { ca: 'Recurs (Fè)', en: 'Resource (Faith)' } },
+		{ icon: 'intrigue', description: { ca: 'Recurs (Intriga)', en: 'Resource (Intrigue)' } },
+		{ icon: 'favour', description: { ca: 'Recurs (Favor)', en: 'Resource (Favour)' } },
+		{ icon: 'any', description: { ca: 'Recurs (Qualsevol)', en: 'Resource (Any)' } },
+		{ icon: 'prestige', description: { ca: 'Prestigi', en: 'Prestige' } },
+		{ icon: 'infamy', description: { ca: 'Recurs (Infàmia)', en: 'Resource (Infamy)' } },
+		{
+			icon: 'half-rounding-down',
+			description: {
+				ca: 'Fracció ½ arrodonida cap avall',
+				en: 'Fraction ½ rounded down'
+			}
+		},
+		{
+			icon: 'half-rounding-up',
+			description: { ca: 'Fracció ½ arrodonida cap amunt', en: 'Fraction ½ rounded up' }
+		},
+		{
+			icon: 'third-rounding-up',
+			description: { ca: 'Fracció ⅓ arrodonida cap amunt', en: 'Fraction ⅓ rounded up' }
+		},
+		{
+			icon: 'third-rounding-down',
+			description: { ca: 'Fracció ⅓ arrodonida cap avall', en: 'Fraction ⅓ rounded down' }
+		},
+		{
+			icon: 'stability',
+			description: {
+				ca: 'Indicador del regne (Estabilitat)',
+				en: 'Kingdom stat (Stability)'
+			}
+		},
+		{
+			icon: 'wealth',
+			description: { ca: 'Indicador del regne (Riquesa)', en: 'Kingdom stat (Wealth)' }
+		},
+		{
+			icon: 'might',
+			description: { ca: 'Indicador del regne (Exèrcit)', en: 'Kingdom stat (Might)' }
+		},
+		{
+			icon: 'grace',
+			description: { ca: 'Indicador del regne (Gràcia)', en: 'Kingdom stat (Grace)' }
+		},
+		{ icon: 'action', description: { ca: 'Capacitat (Acció)', en: 'Capability (Action)' } },
+		{ icon: 'secret', description: { ca: 'Capacitat (Secret)', en: 'Capability (Secret)' } },
+		{
+			icon: 'reaction',
+			description: { ca: 'Capacitat (Reacció)', en: 'Capability (Reaction)' }
+		},
+		{
+			icon: 'indication',
+			description: { ca: 'Capacitat (Indicació)', en: 'Capability (Indication)' }
+		},
+		{
+			icon: 'constant',
+			description: { ca: 'Capacitat (Constant)', en: 'Capability (Constant)' }
+		}
 	];
 </script>
 
@@ -55,24 +122,28 @@
 	import EffectsChunks from './EffectsChunks.svelte';
 	import Table, { type Props as TableProps } from './Table.svelte';
 	import { standardAttributes } from './utils';
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
+	import Text from './Text.svelte';
 
 	export type Props = Omit<TableProps, 'children'>;
 
 	const { ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 </script>
 
 <Table {...standardAttributes(attributes, styles.iconLegendTable)}>
 	<thead>
 		<tr>
-			<th class={styles.icon}>Icona</th>
-			<th>Significat</th>
+			<th class={styles.icon}><Text ca="Icona" en="Icon" /></th>
+			<th><Text ca="Significat" en="Meaning" /></th>
 		</tr>
 	</thead>
 	<tbody>
 		{#each rows as row (row.icon)}
 			<tr>
 				<td class={styles.icon}><EffectsChunks chunks={parse(`{${row.icon}}`)} /></td>
-				<td><EffectsChunks chunks={parse(row.description)} /></td>
+				<td><EffectsChunks chunks={parse(translate(row.description, locale))} /></td>
 			</tr>
 		{/each}
 	</tbody>

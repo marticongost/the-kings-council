@@ -1,13 +1,15 @@
 import type { CrisisData } from '#lib/models/cards';
 
 export default {
-	title: 'Plaga',
-	test: '{any}',
+	title: { ca: 'Plaga', en: 'Plague' },
+	test: { ca: '{any}', en: '{any}' },
 	challenge: {
-		text: '{danger 3}',
+		text: { ca: '{danger 3}', en: '{danger 3}' },
 		compute: () => 3
 	},
-	highestContributionReward: '{prestige 1}',
-	penalty:
-		'El regne pateix {stability -1} i {wealth -1}. Els {kingdom-members} perden la meitat de les seves cartes {retinue} (arrodonint cap a dalt), seleccionades aleatòriament.'
+	highestContributionReward: { ca: '{prestige 1}', en: '{prestige 1}' },
+	penalty: {
+		ca: 'El regne pateix {stability -1} i {wealth -1}. Els {kingdom-members} perden la meitat de les seves cartes {retinue} (arrodonint cap a dalt), seleccionades aleatòriament.',
+		en: 'The kingdom suffers {stability -1} and {wealth -1}. The {kingdom-members} lose half their {retinue} cards (rounding up), chosen at random.'
+	}
 } satisfies CrisisData;

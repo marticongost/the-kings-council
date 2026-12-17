@@ -2,7 +2,12 @@ import type { GoalData } from '#lib/models/cards';
 import { biggestHoarderGoalReaction } from '../reusable-definitions';
 
 export default {
-	title: 'Magnètic',
+	title: { ca: 'Magnètic', en: 'Magnetic' },
 	goalType: 'personal',
-	capabilities: [biggestHoarderGoalReaction('cartes amb el tret {retinue}')]
+	capabilities: [
+		biggestHoarderGoalReaction({
+			ca: 'cartes amb el tret {retinue}',
+			en: 'cards with the {retinue} trait'
+		})
+	]
 } satisfies GoalData;

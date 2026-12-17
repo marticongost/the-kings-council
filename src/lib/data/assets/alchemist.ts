@@ -1,20 +1,26 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: 'Alquimista',
+	title: { ca: 'Alquimista', en: 'Alchemist' },
 	properties: ['magic', 'retinue', 'knowledge'],
 	hidden: true,
 	capabilities: [
 		{
-			title: 'Pedra filosofal',
+			title: { ca: 'Pedra filosofal', en: "Philosopher's stone" },
 			type: 'secret',
-			effects: '{discard} un {asset}. Guanyar {gold 3}.'
+			effects: {
+				ca: '{discard} un {asset}. Guanyar {gold 3}.',
+				en: '{discard} an {asset}. Gain {gold 3}.'
+			}
 		},
 		{
-			title: 'Transmutació',
+			title: { ca: 'Transmutació', en: 'Transmutation' },
 			type: 'secret',
 			cost: { gold: 2 },
-			effects: '{discard} un {asset}. Robar un {asset} aleatori.'
+			effects: {
+				ca: '{discard} un {asset}. Robar un {asset} aleatori.',
+				en: '{discard} an {asset}. Draw a random {asset}.'
+			}
 		}
 	]
 } satisfies AssetData;

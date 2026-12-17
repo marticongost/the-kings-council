@@ -16,6 +16,7 @@
 </script>
 
 <script lang="ts">
+	import Text from './Text.svelte';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 
 	type Props = StandardAttributeProps;
@@ -25,5 +26,5 @@
 
 <span {...standardAttributes(attributes, styles.dangerLabel)}>
 	<InlineSvg class={styles.icon} src="keywords/danger.svg" />
-	<span class={styles.name}>Perill</span>
+	<span class={styles.name}><Text ca="Perill" en="Danger" /></span>
 </span>

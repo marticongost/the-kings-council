@@ -136,6 +136,8 @@
 
 <script lang="ts">
 	import { getCrisisTokenIcon } from '#lib/cardattributes';
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
 	import { getCrisisToken } from '#lib/models/crisis-tokens';
 	import type { KingdomStatType } from '#lib/models/kingdomstats';
 	import { productionAmount } from '#lib/models/production';
@@ -164,6 +166,8 @@
 	}
 
 	const { players, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
+	const retributionLabel = $derived(translate({ ca: 'Retribució', en: 'Retribution' }, locale));
 
 	const identity = (value: number): number => value;
 
@@ -253,7 +257,7 @@
 										style="--svg-height: 6.3mm"
 										src={retributionIcon}
 										role="img"
-										aria-label="Retribució"
+										aria-label={retributionLabel}
 									/>
 									<DangerDisplay danger={retributionDanger(value)} />
 								</div>

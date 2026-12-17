@@ -23,15 +23,17 @@
 	import { getCardBackArtwork } from '#lib/cardback-artwork';
 	import { getCardBackSheet, type CardBackType } from '#lib/cardbacks';
 	import { sheetHeight, sheetWidth } from '#lib/cardsheets';
+	import { getLocale } from '#lib/context/locale';
 
 	interface Props extends StandardAttributeProps {
 		type: CardBackType;
 	}
 
 	const { type, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 
 	const sheet = $derived(getCardBackSheet(type));
-	const artwork = $derived(getCardBackArtwork(type));
+	const artwork = $derived(getCardBackArtwork(type, locale));
 	const symbolId = $derived(`card-back-sheet-${type}`);
 	const cellId = $derived(`card-back-sheet-${type}-cell`);
 

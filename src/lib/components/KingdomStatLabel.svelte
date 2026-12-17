@@ -15,6 +15,7 @@
 </script>
 
 <script lang="ts">
+	import { getLocale } from '#lib/context/locale';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 
 	interface Props extends StandardAttributeProps {
@@ -23,11 +24,12 @@
 	}
 
 	const { stat, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 </script>
 
 <span {...standardAttributes(attributes, styles.kingdomStatDisplay)}>
 	<KingdomStatIcon class={styles.icon} {stat} />
 	<span class={styles.name}>
-		{getKingdomStat(stat).title}
+		{getKingdomStat(stat, locale).title}
 	</span>
 </span>

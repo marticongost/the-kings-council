@@ -22,6 +22,7 @@
 <script lang="ts">
 	import EffectsChunks from './EffectsChunks.svelte';
 	import ResourceLabel from './ResourceLabel.svelte';
+	import Text from './Text.svelte';
 	import Table, { type Props as TableProps } from './Table.svelte';
 	import { standardAttributes } from './utils';
 
@@ -33,8 +34,8 @@
 <Table {...standardAttributes(attributes, styles.resourceKingdomStatTable)}>
 	<thead>
 		<tr>
-			<th>Recurs</th>
-			<th class={styles.indicator}>Indicador</th>
+			<th><Text ca="Recurs" en="Resource" /></th>
+			<th class={styles.indicator}><Text ca="Indicador" en="Stat" /></th>
 		</tr>
 	</thead>
 	<tbody>

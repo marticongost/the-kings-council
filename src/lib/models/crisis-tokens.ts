@@ -1,12 +1,13 @@
+import type { LocalizedText } from '#lib/i18n/localized';
 import { Counter, ReadonlyCounter } from '../counter.ts';
 
 const crisisTokensData = {
-	danger1: 'Perill 1',
-	danger2: 'Perill 2',
-	danger3: 'Perill 3',
-	retribution: 'Retribució',
-	challenge: 'Repte'
-} as const;
+	danger1: { ca: 'Perill 1', en: 'Danger 1' },
+	danger2: { ca: 'Perill 2', en: 'Danger 2' },
+	danger3: { ca: 'Perill 3', en: 'Danger 3' },
+	retribution: { ca: 'Retribució', en: 'Retribution' },
+	challenge: { ca: 'Repte', en: 'Challenge' }
+} as const satisfies Record<string, LocalizedText>;
 
 export type CrisisTokenId = keyof typeof crisisTokensData;
 
@@ -19,9 +20,9 @@ export type VariableCrisisToken = CrisisToken & { readonly id: VariableCrisisTok
 
 export class CrisisToken {
 	readonly id: CrisisTokenId;
-	readonly title: string;
+	readonly title: LocalizedText;
 
-	constructor(id: CrisisTokenId, title: string) {
+	constructor(id: CrisisTokenId, title: LocalizedText) {
 		this.id = id;
 		this.title = title;
 	}
@@ -38,7 +39,9 @@ export class CrisisToken {
 
 const crisisTokens = {} as Record<CrisisTokenId, CrisisToken>;
 
-for (const [id, title] of Object.entries(crisisTokensData) as [[CrisisTokenId, string]]) {
+for (const [id, title] of Object.entries(crisisTokensData) as Array<
+	[CrisisTokenId, LocalizedText]
+>) {
 	crisisTokens[id] = new CrisisToken(id, title);
 }
 

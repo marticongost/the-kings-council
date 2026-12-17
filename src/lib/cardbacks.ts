@@ -1,4 +1,6 @@
 import { getCardSheetLayout, type CardSheetLayout } from '#lib/cardsheets';
+import type { Locale } from '#lib/i18n/locales';
+import { translate, type LocalizedText } from '#lib/i18n/localized';
 import { miniPortrait, tall, tarot, type CardSize } from '#lib/styles/cards';
 
 /**
@@ -23,19 +25,23 @@ export const cardBackTypes = [
 export type CardBackType = (typeof cardBackTypes)[number];
 
 /** Human-readable title of every card back type, for menus and headings. */
-export const cardBackTypeTitles: Record<CardBackType, string> = {
-	asset: 'Actiu',
-	'collective-goal': 'Objectiu col·lectiu',
-	'common-actions': 'Accions comunes',
-	'common-indications': 'Indicacions',
-	fate: 'Destí',
-	house: 'Casa',
-	law: 'Llei',
-	office: 'Càrrec',
-	'personal-goal': 'Objectiu personal',
-	plot: 'Complot',
-	tactic: 'Tàctica'
+export const cardBackTypeTitles: Record<CardBackType, LocalizedText> = {
+	asset: { ca: 'Actiu', en: 'Asset' },
+	'collective-goal': { ca: 'Objectiu col·lectiu', en: 'Collective goal' },
+	'common-actions': { ca: 'Accions comunes', en: 'Common actions' },
+	'common-indications': { ca: 'Indicacions', en: 'Indications' },
+	fate: { ca: 'Destí', en: 'Fate' },
+	house: { ca: 'Casa', en: 'House' },
+	law: { ca: 'Llei', en: 'Law' },
+	office: { ca: 'Càrrec', en: 'Office' },
+	'personal-goal': { ca: 'Objectiu personal', en: 'Personal goal' },
+	plot: { ca: 'Complot', en: 'Plot' },
+	tactic: { ca: 'Tàctica', en: 'Tactic' }
 };
+
+export function getCardBackTitle(type: CardBackType, locale: Locale): string {
+	return translate(cardBackTypeTitles[type], locale);
+}
 
 const cardBackTypeSet: ReadonlySet<string> = new Set(cardBackTypes);
 

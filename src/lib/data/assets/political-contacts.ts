@@ -1,15 +1,15 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: 'Contactes polítics',
+	title: { ca: 'Contactes polítics', en: 'Political contacts' },
 	properties: ['illicit', 'retinue'],
 	hidden: true,
 	capabilities: [
 		{
-			title: 'Engreixar la roda',
+			title: { ca: 'Engreixar la roda', en: 'Grease the wheels' },
 			type: 'secret',
 			cost: { gold: 1 },
-			effects: 'Guanyar {power 2}.'
+			effects: { ca: 'Guanyar {power 2}.', en: 'Gain {power 2}.' }
 		}
 	]
 } satisfies AssetData;

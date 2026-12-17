@@ -145,8 +145,14 @@
 
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.png?url';
+	import LanguageSwitcher from '#lib/components/LanguageSwitcher.svelte';
 	import Navigation from '#lib/components/Navigation.svelte';
-	import { entries, getCurrentTrail } from '#lib/navigation';
+	import { setLocale } from '#lib/context/locale';
+	import { fallbackLocale, locales } from '#lib/i18n/locales';
+	import { translate } from '#lib/i18n/localized';
+	import { localeFromPathname, switchLocalePath } from '#lib/i18n/paths';
+	import { storeLocale } from '#lib/i18n/preferred-locale';
+	import { getCurrentTrail, navigationEntries } from '#lib/navigation';
 	import { globalStyles } from '#lib/styles';
 	import { injectGlobal } from '@emotion/css';
 	import { page } from '$app/state';
@@ -155,18 +161,45 @@
 
 	let { children } = $props();
 
-	const siteName = 'El Consell del Rei';
-	const trail = $derived(getCurrentTrail(page.url.pathname));
+	const localeFromUrl = $derived(localeFromPathname(page.url.pathname));
+	const locale = $derived(localeFromUrl ?? fallbackLocale);
+	setLocale(() => locale);
+
+	const t = (ca: string, en: string) => translate({ ca, en }, locale);
+	const entries = $derived(Array.from(navigationEntries(locale)));
+	const trail = $derived(getCurrentTrail(page.url.pathname, locale));
 	const currentEntry = $derived(trail.at(-1));
 	const pageTitle = $derived(page.data.title ?? currentEntry?.title);
+	const siteName = $derived(t('El Consell del Rei', "The King's Council"));
 	const documentTitle = $derived(pageTitle ? `${pageTitle} · ${siteName}` : siteName);
 	const fullBleed = $derived(page.data.fullBleed === true);
+	const hasLocale = $derived(localeFromUrl !== undefined);
+	const alternateLinks = $derived(
+		hasLocale
+			? locales.map((alternate) => ({
+					locale: alternate,
+					href: switchLocalePath(page.url.pathname, alternate)
+				}))
+			: []
+	);
 	let unfolded = $state(false);
 
 	let mainElement = $state<HTMLElement>();
 	let contentElement = $state<HTMLElement>();
 	/** Width the main scrollbar takes, so the header content can align with the page content. */
 	let scrollbarWidth = $state(0);
+
+	$effect(() => {
+		if (typeof document !== 'undefined') {
+			document.documentElement.lang = locale;
+		}
+	});
+
+	// Visiting a locale-prefixed URL (including by editing the URL) makes that locale the
+	// preferred one for future unprefixed redirects.
+	$effect(() => {
+		if (localeFromUrl) storeLocale(localeFromUrl);
+	});
 
 	$effect(() => {
 		const main = mainElement;
@@ -191,7 +224,7 @@
 	{#if currentEntry}
 		<div class={styles.pageHeader}>
 			{#if trail.length > 1}
-				<nav aria-label="Fil d'Ariadna">
+				<nav aria-label={t("Fil d'Ariadna", 'Breadcrumb')}>
 					<ol class={styles.breadcrumbList}>
 						{#each trail as entry, index (index)}
 							<li class={styles.breadcrumbItem}>
@@ -218,42 +251,52 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>{documentTitle}</title>
+	{#if hasLocale}
+		<title>{documentTitle}</title>
+		{#each alternateLinks as alternate (alternate.locale)}
+			<link rel="alternate" hreflang={alternate.locale} href={alternate.href} />
+		{/each}
+	{/if}
 </svelte:head>
 
-<div class={styles.layout} style="--scrollbar-width: {scrollbarWidth}px">
-	<header class={styles.header}>
-		<div class={styles.headerContent}>
-			<div class={styles.logoWrapper}>
-				<img class={styles.logo} src={logoUrl} alt="The King's Council" />
+{#if hasLocale}
+	<div class={styles.layout} style="--scrollbar-width: {scrollbarWidth}px">
+		<header class={styles.header}>
+			<div class={styles.headerContent}>
+				<div class={styles.logoWrapper}>
+					<img class={styles.logo} src={logoUrl} alt={siteName} />
+				</div>
+				<LanguageSwitcher />
+				<Navigation {entries} bind:unfolded />
 			</div>
-			<Navigation {entries} bind:unfolded />
-		</div>
-	</header>
+		</header>
 
-	{#if unfolded}
-		<button
-			class={styles.backdrop}
-			type="button"
-			aria-label="Tanca el menú"
-			onclick={() => (unfolded = false)}
-		></button>
-	{/if}
-
-	<main class={styles.main} bind:this={mainElement}>
-		{#if fullBleed}
-			<div class={styles.pageHeaderBar}>
-				{@render pageHeader()}
-			</div>
+		{#if unfolded}
+			<button
+				class={styles.backdrop}
+				type="button"
+				aria-label={t('Tanca el menú', 'Close menu')}
+				onclick={() => (unfolded = false)}
+			></button>
 		{/if}
-		<div
-			class={fullBleed ? styles.mainContentFullBleed : styles.mainContent}
-			bind:this={contentElement}
-		>
-			{#if !fullBleed}
-				{@render pageHeader()}
+
+		<main class={styles.main} bind:this={mainElement}>
+			{#if fullBleed}
+				<div class={styles.pageHeaderBar}>
+					{@render pageHeader()}
+				</div>
 			{/if}
-			{@render children()}
-		</div>
-	</main>
-</div>
+			<div
+				class={fullBleed ? styles.mainContentFullBleed : styles.mainContent}
+				bind:this={contentElement}
+			>
+				{#if !fullBleed}
+					{@render pageHeader()}
+				{/if}
+				{@render children()}
+			</div>
+		</main>
+	</div>
+{:else}
+	{@render children()}
+{/if}

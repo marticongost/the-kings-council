@@ -1,5 +1,4 @@
 <script lang="ts" module>
-	import { keywords } from '#lib/models/keywords';
 	import * as css from '#lib/styles';
 
 	const getStyles = css.declare({
@@ -18,8 +17,10 @@
 </script>
 
 <script lang="ts">
+	import { getLocale } from '#lib/context/locale';
 	import type { Chunk } from '#lib/models/effects';
 	import { getCrisisToken } from '#lib/models/crisis-tokens';
+	import { getKeywordLabel } from '#lib/models/keywords';
 	import CapabilityInput from './CapabilityInput.svelte';
 	import CrisisTokenLabel from './CrisisTokenLabel.svelte';
 	import DangerDisplay from './DangerDisplay.svelte';
@@ -39,6 +40,7 @@
 	}
 
 	const { chunks, editable = false, inputKey }: Props = $props();
+	const locale = $derived(getLocale());
 
 	function exhaustiveCheck(value: never): never {
 		throw new Error(`Missing branches (${value})`);
@@ -53,11 +55,11 @@
 	{:else if chunk.type === 'text'}
 		<span class={styles.text}>{chunk.text}</span>
 	{:else if chunk.type === 'keyword'}
-		{@const label = keywords[chunk.keyword]}
+		{@const label = getKeywordLabel(chunk.keyword, locale)}
 		{#if label === undefined}
 			<InlineSvg class={styles.keywordIcon} src="keywords/{chunk.keyword}.svg" />
 		{:else}
-			<strong class={styles.keyword}>{keywords[chunk.keyword]}</strong>
+			<strong class={styles.keyword}>{label}</strong>
 		{/if}
 	{:else if chunk.type === 'danger'}
 		<DangerDisplay danger={chunk.count} />

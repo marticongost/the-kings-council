@@ -1,7 +1,7 @@
 import { type TacticData } from '#lib/models/cards';
 
 export default {
-	title: 'Devastar',
+	title: { ca: 'Devastar', en: 'Devastate' },
 	copies: 2,
 	discardBonus: { power: 1 },
 	properties: ['agression'],
@@ -9,8 +9,10 @@ export default {
 		{
 			type: 'action',
 			cost: { strength: 2 },
-			effects:
-				'Resol un {duel} {strength} contra un {player}. Si guanyes, {discard} una de les seves {land} {visible}.'
+			effects: {
+				ca: 'Resol un {duel} {strength} contra un {player}. Si guanyes, {discard} una de les seves {land} {visible}.',
+				en: 'Resolve a {duel} {strength} against a {player}. If you win, {discard} one of their {land} {visible}.'
+			}
 		}
 	]
 } satisfies TacticData;

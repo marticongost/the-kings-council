@@ -1,33 +1,41 @@
 import type { OfficeData } from '#lib/models/cards';
-import { getOfficeName } from '#lib/models/offices';
 
 export default {
-	title: getOfficeName('king'),
+	title: { ca: 'Rei', en: 'King' },
 	capabilities: [
 		{
 			type: 'reaction',
 			trigger: 'turnStart',
-			effects: 'Reparteix {favour} igual a {kingdom-members} - 2 entre els teus súbdits.'
+			effects: {
+				ca: 'Reparteix {favour} igual a {kingdom-members} - 2 entre els teus súbdits.',
+				en: 'Distribute {favour} equal to {kingdom-members} - 2 among your subjects.'
+			}
 		},
 		{
-			title: 'Tirania',
+			title: { ca: 'Tirania', en: 'Tyranny' },
 			type: 'action',
 			cost: { power: 1 },
-			effects:
-				'1+ {kingdom-members} que escullis et donen una {card} o un {resource} de la seva el·lecció.'
+			effects: {
+				ca: '1+ {kingdom-members} que escullis et donen una {card} o un {resource} de la seva el·lecció.',
+				en: '1+ {kingdom-members} of your choice give you a {card} or a {resource} of their choice.'
+			}
 		},
 		{
-			title: 'Reorganitzar el consell',
+			title: { ca: 'Reorganitzar el consell', en: 'Reorganise the Council' },
 			type: 'action',
 			cost: { power: 2 },
-			effects:
-				'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members} (incloent-te a tu mateix, però no el càrrec de {king}).'
+			effects: {
+				ca: 'Assigna, reassigna o retira 1+ {offices} dels {kingdom-members} (incloent-te a tu mateix, però no el càrrec de {king}).',
+				en: 'Assign, reassign or remove 1+ {offices} from the {kingdom-members} (including yourself, but not the {king} office).'
+			}
 		},
 		{
-			title: 'Sentenciar',
+			title: { ca: 'Sentenciar', en: 'Sentence' },
 			type: 'action',
-			effects:
-				'{duel} {power} contra 1+ {kingdom-members}. Cada rival amb una aposta < que el {king} és {exiled} o {executed}. El {king} perd {prestige 1} per cada rival amb una aposta ≥ a la seva.'
+			effects: {
+				ca: '{duel} {power} contra 1+ {kingdom-members}. Cada rival amb una aposta < que el {king} és {exiled} o {executed}. El {king} perd {prestige 1} per cada rival amb una aposta ≥ a la seva.',
+				en: "{duel} {power} against 1+ {kingdom-members}. Each rival with a bid < the {king}'s is {exiled} or {executed}. The {king} loses {prestige 1} for each rival with a bid ≥ theirs."
+			}
 		}
 	]
 } satisfies OfficeData;

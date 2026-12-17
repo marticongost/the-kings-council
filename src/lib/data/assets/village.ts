@@ -1,13 +1,13 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: 'Poble',
+	title: { ca: 'Poble', en: 'Village' },
 	properties: ['land'],
 	capabilities: [
 		{
 			type: 'reaction',
 			trigger: 'turnStart',
-			effects: 'Guanyar {any 1}.'
+			effects: { ca: 'Guanyar {any 1}.', en: 'Gain {any 1}.' }
 		}
 	]
 } satisfies AssetData;

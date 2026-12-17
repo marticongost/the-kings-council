@@ -18,6 +18,7 @@
 
 <script lang="ts">
 	import { productionAmount } from '#lib/models/production';
+	import Text from './Text.svelte';
 	import Table, { type Props as TableProps } from './Table.svelte';
 	import { standardAttributes } from './utils';
 
@@ -29,8 +30,8 @@
 <Table {...standardAttributes(attributes, styles.kingdomProductionTable)}>
 	<thead>
 		<tr>
-			<th rowspan="2">Membres</th>
-			<th colspan="5">Indicador</th>
+			<th rowspan="2"><Text ca="Membres" en="Members" /></th>
+			<th colspan="5"><Text ca="Indicador" en="Stat" /></th>
 		</tr>
 		<tr>
 			{#each indicatorValues as value (value)}

@@ -50,4 +50,22 @@ npm test
 The tests also render every card in headless Chrome to check that its content fits within the card
 height, so Chrome must be installed.
 
+## Localisation
+
+The game supports Catalan (`ca`, source language) and English (`en`). Canonical pages are prefixed
+with the locale (`/ca/rules`, `/en/rules`). Visiting a locale-prefixed page or using the language
+switcher records that locale in `localStorage` under `the-kings-council:locale`.
+
+Unprefixed paths (including `/` and dynamic card/card-back URLs) are prerendered as Svelte redirect
+pages that prepend the preferred locale. Preference order is: stored preferred locale, then the
+browser's language preferences (`navigator.languages`), then English.
+
+Card and model text lives inline as `{ ca, en }` records; component text uses the `Text` component
+(`src/lib/components/Text.svelte`) and `translate()` from `#lib/i18n/localized`. English rules live
+in `src/routes/[locale=locale]/rules/rules.en.md`.
+
+When serving the static build, map extensionless routes to their flat `.html` files for locale and
+unprefixed paths (for example `/ca/cards` → `/ca/cards.html`, `/en/cards/king` →
+`/en/cards/king.html`, `/cards/king` → `/cards/king.html`).
+
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

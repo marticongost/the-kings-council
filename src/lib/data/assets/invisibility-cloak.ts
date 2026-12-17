@@ -1,14 +1,17 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: "Capa d'invisibilitat",
+	title: { ca: "Capa d'invisibilitat", en: 'Invisibility cloak' },
 	properties: ['magic', 'object'],
 	hidden: true,
 	capabilities: [
 		{
-			title: 'Passar desapercebut',
+			title: { ca: 'Passar desapercebut', en: 'Go unnoticed' },
 			type: 'constant',
-			effects: '+1 a la {intrigue} als {plots} que iniciïs.'
+			effects: {
+				ca: '+1 a la {intrigue} als {plots} que iniciïs.',
+				en: '+1 to {intrigue} for the {plots} you initiate.'
+			}
 		}
 	]
 } satisfies AssetData;

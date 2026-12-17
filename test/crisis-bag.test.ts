@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { crisisBagForCrisis, crisisBagSize, type CrisisBag } from '#lib/models/crisis-tokens';
-import { SimulatorState } from '../src/routes/simulator/simulatorstate.svelte';
+import { SimulatorState } from '../src/routes/[locale=locale]/simulator/simulatorstate.svelte';
 
 /** The danger of the danger tokens a bag holds. */
 function dangerTokens(bag: CrisisBag): number {

@@ -1,19 +1,19 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: 'Taller',
+	title: { ca: 'Taller', en: 'Workshop' },
 	properties: ['land'],
 	capabilities: [
 		{
 			type: 'reaction',
 			trigger: 'turnStart',
-			effects: 'Guanyar {gold 1}.'
+			effects: { ca: 'Guanyar {gold 1}.', en: 'Gain {gold 1}.' }
 		},
 		{
-			title: 'Producció',
+			title: { ca: 'Producció', en: 'Production' },
 			type: 'action',
 			cost: { gold: '3 + {kingdom-stat-friction}' },
-			effects: 'El teu regne guanya {wealth 1}.'
+			effects: { ca: 'El teu regne guanya {wealth 1}.', en: 'Your kingdom gains {wealth 1}.' }
 		}
 	]
 } satisfies AssetData;

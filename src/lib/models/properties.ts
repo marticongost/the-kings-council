@@ -1,33 +1,36 @@
-const propertyData = {
+import { locales, type Locale } from '#lib/i18n/locales';
+import { translate, type LocalizedText } from '#lib/i18n/localized';
+
+export const propertyData = {
 	// Card types (implicit properties)
-	common: 'Accions comunes',
-	event: 'Esdeveniment',
-	crisis: 'Crisis',
-	office: 'Càrrec',
-	goal: 'Objectiu',
-	tactic: 'Tàctica',
-	asset: 'Actiu',
-	law: 'Llei',
-	house: 'Casa',
+	common: { ca: 'Accions comunes', en: 'Common actions' },
+	event: { ca: 'Esdeveniment', en: 'Event' },
+	crisis: { ca: 'Crisis', en: 'Crisis' },
+	office: { ca: 'Càrrec', en: 'Office' },
+	goal: { ca: 'Objectiu', en: 'Goal' },
+	tactic: { ca: 'Tàctica', en: 'Tactic' },
+	asset: { ca: 'Actiu', en: 'Asset' },
+	law: { ca: 'Llei', en: 'Law' },
+	house: { ca: 'Casa', en: 'House' },
 
 	// Card sub-types (explicit properties)
-	machination: 'Maquinació',
-	agression: 'Agressió',
-	object: 'Objecte',
-	magic: 'Màgia',
-	land: 'Terres',
-	retinue: 'Sèquit',
-	illicit: 'Il·lícit',
-	luxury: 'Luxe',
-	military: 'Militar',
-	knowledge: 'Coneixement',
-	maritime: 'Marítim',
-	selfishness: 'Egoïsme',
-	boost: 'Millora',
-	food: 'Menjar',
-	holy: 'Sagrat',
-	privilege: 'Privilegi'
-} as const;
+	machination: { ca: 'Maquinació', en: 'Machination' },
+	agression: { ca: 'Agressió', en: 'Aggression' },
+	object: { ca: 'Objecte', en: 'Object' },
+	magic: { ca: 'Màgia', en: 'Magic' },
+	land: { ca: 'Terres', en: 'Land' },
+	retinue: { ca: 'Sèquit', en: 'Retinue' },
+	illicit: { ca: 'Il·lícit', en: 'Illicit' },
+	luxury: { ca: 'Luxe', en: 'Luxury' },
+	military: { ca: 'Militar', en: 'Military' },
+	knowledge: { ca: 'Coneixement', en: 'Knowledge' },
+	maritime: { ca: 'Marítim', en: 'Maritime' },
+	selfishness: { ca: 'Egoïsme', en: 'Selfishness' },
+	boost: { ca: 'Millora', en: 'Boost' },
+	food: { ca: 'Menjar', en: 'Food' },
+	holy: { ca: 'Sagrat', en: 'Holy' },
+	privilege: { ca: 'Privilegi', en: 'Privilege' }
+} as const satisfies Record<string, LocalizedText>;
 
 export type PropertyId = keyof typeof propertyData;
 
@@ -41,17 +44,22 @@ export class Property {
 	}
 }
 
-const propertiesMap = {} as Record<PropertyId, Property>;
+const propertiesByLocale = Object.fromEntries(
+	locales.map((locale) => [
+		locale,
+		Object.fromEntries(
+			Object.entries(propertyData).map(([id, title]) => [
+				id,
+				new Property(id as PropertyId, translate(title, locale))
+			])
+		)
+	])
+) as Record<Locale, Record<PropertyId, Property>>;
 
-for (const [id, title] of Object.entries(propertyData)) {
-	const propertyId = id as PropertyId;
-	propertiesMap[propertyId] = new Property(propertyId, title);
+export function getProperty(id: PropertyId, locale: Locale): Property {
+	return propertiesByLocale[locale][id];
 }
 
-export function getProperty(id: PropertyId): Property {
-	return propertiesMap[id];
-}
-
-export function getProperties(): ReadonlyArray<Property> {
-	return Object.values(propertiesMap);
+export function getProperties(locale: Locale): ReadonlyArray<Property> {
+	return Object.values(propertiesByLocale[locale]);
 }

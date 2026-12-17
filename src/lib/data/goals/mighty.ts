@@ -2,7 +2,12 @@ import type { GoalData } from '#lib/models/cards';
 import { biggestHoarderGoalReaction } from '../reusable-definitions';
 
 export default {
-	title: 'Poderós',
+	title: { ca: 'Poderós', en: 'Mighty' },
 	goalType: 'personal',
-	capabilities: [biggestHoarderGoalReaction('{strength}')]
+	capabilities: [
+		biggestHoarderGoalReaction({
+			ca: '{strength}',
+			en: '{strength}'
+		})
+	]
 } satisfies GoalData;

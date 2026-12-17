@@ -1,14 +1,14 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: 'Poble coster',
+	title: { ca: 'Poble coster', en: 'Coastal village' },
 	properties: ['land', 'maritime', 'food'],
 	capabilities: [
 		{
 			type: 'action',
-			title: 'Pesca',
+			title: { ca: 'Pesca', en: 'Fishing' },
 			cost: { strength: 1 },
-			effects: 'Guanyar {gold 2}.'
+			effects: { ca: 'Guanyar {gold 2}.', en: 'Gain {gold 2}.' }
 		}
 	]
 } satisfies AssetData;

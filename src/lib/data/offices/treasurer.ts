@@ -1,32 +1,39 @@
 import type { OfficeData } from '#lib/models/cards';
-import { getOfficeName } from '#lib/models/offices';
 
 export default {
-	title: getOfficeName('treasurer'),
+	title: { ca: 'Tresorer', en: 'Treasurer' },
 	capabilities: [
 		{
-			title: 'Comptable del regne',
+			title: { ca: 'Comptable del regne', en: 'Accountant of the Kingdom' },
 			type: 'constant',
-			effects: 'Reparteixes els {gold-label} produits pel regne.'
+			effects: {
+				ca: 'Reparteixes els {gold-label} produits pel regne.',
+				en: 'You distribute the {gold-label} produced by the kingdom.'
+			}
 		},
 		{
-			title: 'Augmentar els ingressos',
+			title: { ca: 'Augmentar els ingressos', en: 'Increase Revenue' },
 			type: 'action',
 			cost: { gold: '3 + {kingdom-stat-friction}' },
-			effects: 'El teu regne guanya {wealth 1}.'
+			effects: { ca: 'El teu regne guanya {wealth 1}.', en: 'Your kingdom gains {wealth 1}.' }
 		},
 		{
-			title: 'Fixar impostos',
+			title: { ca: 'Fixar impostos', en: 'Set Taxes' },
 			type: 'action',
 			cost: { power: '1 + {kingdom-stat-friction}' },
-			effects:
-				'Moure {wealth} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.'
+			effects: {
+				ca: 'Moure {wealth} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.',
+				en: 'Move {wealth} one space in any direction. Change {stability} one space in the opposite direction.'
+			}
 		},
 		{
-			title: 'Inversió',
+			title: { ca: 'Inversió', en: 'Investment' },
 			type: 'action',
 			cost: { power: 1 },
-			effects: 'Descartar els {assets} de la segona fila, robar-ne de nous.'
+			effects: {
+				ca: 'Descartar els {assets} de la segona fila, robar-ne de nous.',
+				en: 'Discard the {assets} from the second row, draw new ones.'
+			}
 		}
 	]
 } satisfies OfficeData;

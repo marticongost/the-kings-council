@@ -2,6 +2,11 @@ import type { HouseData } from '#lib/models/cards';
 import { biggestHoarderHouseReward } from '../reusable-definitions';
 
 export default {
-	title: 'Casa Marwyn',
-	capabilities: [biggestHoarderHouseReward('Senyors de les ones', 'maritime', ['gold', 'strength'])]
+	title: { ca: 'Casa Marwyn', en: 'House Marwyn' },
+	capabilities: [
+		biggestHoarderHouseReward({ ca: 'Senyors de les ones', en: 'Lords of the waves' }, 'maritime', [
+			'gold',
+			'strength'
+		])
+	]
 } satisfies HouseData;

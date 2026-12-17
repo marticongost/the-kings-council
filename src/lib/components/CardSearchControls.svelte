@@ -175,12 +175,15 @@
 	import { cx } from '@emotion/css';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 	import {
-		filterEntries,
-		filterableProperties,
+		getFilterEntries,
+		getFilterableProperties,
 		findFilterOption,
 		type FilterEntry
 	} from '#lib/search';
 	import type { BrowserCardSearchState } from '#lib/browsercardsearchstate.svelte';
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
+	import Text from './Text.svelte';
 	import Button from './Button.svelte';
 
 	interface Props extends StandardAttributeProps {
@@ -188,6 +191,10 @@
 	}
 
 	let { searchState, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
+	const t = (ca: string, en: string) => translate({ ca, en }, locale);
+	const filterEntries = $derived(getFilterEntries(locale));
+	const filterableProperties = $derived(getFilterableProperties(locale));
 
 	let typeDropdown = $state<HTMLDetailsElement>();
 	let propertiesDropdown = $state<HTMLDetailsElement>();
@@ -242,7 +249,7 @@
 	);
 
 	const selectedFilterTitle = $derived(
-		findFilterOption(searchState.selectedFilter)?.title ?? searchState.selectedFilter
+		findFilterOption(searchState.selectedFilter, locale)?.title ?? searchState.selectedFilter
 	);
 
 	const selectedPropertyTitles = $derived(
@@ -252,26 +259,26 @@
 	);
 
 	const propertiesTitle = $derived(
-		selectedPropertyTitles.length ? selectedPropertyTitles.join(', ') : 'Qualsevol'
+		selectedPropertyTitles.length ? selectedPropertyTitles.join(', ') : t('Qualsevol', 'Any')
 	);
 </script>
 
 <div
 	{...standardAttributes(attributes, styles.controls)}
 	role="search"
-	aria-label="Cerca i filtres de cartes"
+	aria-label={t('Cerca i filtres de cartes', 'Search and filter cards')}
 >
 	<input
 		class={styles.search}
 		type="search"
-		placeholder="Cerca..."
-		aria-label="Cerca cartes"
+		placeholder={t('Cerca...', 'Search...')}
+		aria-label={t('Cerca cartes', 'Search cards')}
 		bind:value={searchState.search}
 	/>
 
 	<details class={styles.dropdown} bind:this={typeDropdown}>
 		<summary class={styles.trigger}>
-			<span class={styles.triggerLabel}>Tipus de carta:</span>
+			<span class={styles.triggerLabel}><Text ca="Tipus de carta:" en="Card type:" /></span>
 			<span class={styles.triggerValue}>{selectedFilterTitle}</span>
 			<span class={styles.caret} aria-hidden="true">▾</span>
 		</summary>
@@ -333,7 +340,7 @@
 
 	<details class={styles.dropdown} bind:this={propertiesDropdown}>
 		<summary class={styles.trigger}>
-			<span class={styles.triggerLabel}>Propietats:</span>
+			<span class={styles.triggerLabel}><Text ca="Propietats:" en="Properties:" /></span>
 			<span class={styles.triggerValue}>{propertiesTitle}</span>
 			<span class={styles.caret} aria-hidden="true">▾</span>
 		</summary>
@@ -364,5 +371,7 @@
 		</ul>
 	</details>
 
-	<Button class={styles.resetButton} onclick={clearFilters}>Neteja els filtres</Button>
+	<Button class={styles.resetButton} onclick={clearFilters}>
+		<Text ca="Neteja els filtres" en="Clear filters" />
+	</Button>
 </div>

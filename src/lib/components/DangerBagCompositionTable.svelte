@@ -67,6 +67,7 @@
 <script lang="ts">
 	import { cx } from '@emotion/css';
 	import CrisisTokenLabel from './CrisisTokenLabel.svelte';
+	import Text from './Text.svelte';
 	import Table, { type Props as TableProps } from './Table.svelte';
 	import { standardAttributes } from './utils';
 
@@ -84,8 +85,8 @@
 	</colgroup>
 	<thead>
 		<tr>
-			<th rowspan="2">Fitxa</th>
-			<th colspan={crises.length}>Crisi</th>
+			<th rowspan="2"><Text ca="Fitxa" en="Token" /></th>
+			<th colspan={crises.length}><Text ca="Crisi" en="Crisis" /></th>
 		</tr>
 		<tr>
 			{#each crises as crisis (crisis)}

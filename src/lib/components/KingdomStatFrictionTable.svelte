@@ -22,6 +22,7 @@
 </script>
 
 <script lang="ts">
+	import Text from './Text.svelte';
 	import Table, { type Props as TableProps } from './Table.svelte';
 	import { standardAttributes } from './utils';
 
@@ -33,8 +34,8 @@
 <Table {...standardAttributes(attributes, styles.kingdomStatFrictionTable)}>
 	<thead>
 		<tr>
-			<th>Nou valor de l'indicador</th>
-			<th>Fricció</th>
+			<th><Text ca="Nou valor de l'indicador" en="New stat value" /></th>
+			<th><Text ca="Fricció" en="Friction" /></th>
 		</tr>
 	</thead>
 	<tbody>

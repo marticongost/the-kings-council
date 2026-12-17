@@ -1,7 +1,7 @@
 import { type TacticData } from '#lib/models/cards';
 
 export default {
-	title: 'Anticipació',
+	title: { ca: 'Anticipació', en: 'Anticipation' },
 	copies: 2,
 	discardBonus: { power: 1 },
 	properties: [],
@@ -10,7 +10,10 @@ export default {
 			type: 'reaction',
 			trigger: 'actionActivated',
 			cost: { power: 1 },
-			effects: "Cancel·lar l'acció i tots els seus efectes."
+			effects: {
+				ca: "Cancel·lar l'acció i tots els seus efectes.",
+				en: 'Cancel the action and all its effects.'
+			}
 		}
 	]
 } satisfies TacticData;

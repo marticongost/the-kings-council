@@ -1,7 +1,7 @@
 import { type TacticData } from '#lib/models/cards';
 
 export default {
-	title: 'Inversió',
+	title: { ca: 'Inversió', en: 'Investment' },
 	copies: 2,
 	properties: ['boost'],
 	discardBonus: { gold: 1 },
@@ -9,7 +9,7 @@ export default {
 		{
 			type: 'action',
 			cost: { gold: '2 + {kingdom-stat-friction}' },
-			effects: 'El teu regne guanya {wealth 1}.'
+			effects: { ca: 'El teu regne guanya {wealth 1}.', en: 'Your kingdom gains {wealth 1}.' }
 		}
 	]
 } satisfies TacticData;

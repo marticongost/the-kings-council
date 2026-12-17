@@ -2,8 +2,9 @@ import { page, type ReadonlyURLSearchParams } from '$app/state';
 import { replaceState } from '$app/navigation';
 import type { ResolvedPathname } from '$app/types';
 import { SvelteSet, SvelteURL } from 'svelte/reactivity';
+import type { Locale } from '#lib/i18n/locales';
 import type { Card } from '#lib/models/cards';
-import { getProperties, type PropertyId } from '#lib/models/properties';
+import { propertyData, type PropertyId } from '#lib/models/properties';
 import {
 	countByOption,
 	countByProperty,
@@ -32,8 +33,12 @@ export type BrowserCardSearchState = {
  * `CardSearchControls` (binding `search`, `selectedFilter` and
  * `selectedProperties`) to render any kind of card listing.
  */
-export function getBrowserCardSearchState(getCards: () => Array<Card>): BrowserCardSearchState {
-	const validPropertyIds = new SvelteSet(getProperties().map((property) => property.id));
+export function getBrowserCardSearchState(
+	getCards: () => Array<Card>,
+	getLocale: () => Locale
+): BrowserCardSearchState {
+	const validPropertyIds = new SvelteSet(Object.keys(propertyData) as Array<PropertyId>);
+	const locale = $derived(getLocale());
 
 	// Pages are prerendered without a query string, so the server always renders
 	// the default (unfiltered) listing. Start from those same defaults here and
@@ -52,7 +57,7 @@ export function getBrowserCardSearchState(getCards: () => Array<Card>): BrowserC
 		const filterParam = params.get('filter');
 
 		search = params.get('q') ?? '';
-		selectedFilter = filterParam && findFilterOption(filterParam) ? filterParam : 'all';
+		selectedFilter = filterParam && findFilterOption(filterParam, locale) ? filterParam : 'all';
 		selectedProperties = params
 			.getAll('p')
 			.filter((id): id is PropertyId => validPropertyIds.has(id as PropertyId));
@@ -93,15 +98,15 @@ export function getBrowserCardSearchState(getCards: () => Array<Card>): BrowserC
 		replaceState(href, {});
 	});
 
-	const optionCounts = $derived(countByOption(getCards(), search, selectedProperties));
+	const optionCounts = $derived(countByOption(getCards(), search, selectedProperties, locale));
 	const propertyCounts = $derived(
-		countByProperty(getCards(), search, selectedFilter, selectedProperties)
+		countByProperty(getCards(), search, selectedFilter, selectedProperties, locale)
 	);
 	const filteredCards = $derived(
-		filterCards(getCards(), search, selectedFilter, selectedProperties)
+		filterCards(getCards(), search, selectedFilter, selectedProperties, locale)
 	);
-	const visibleOptionIds = $derived(getVisibleOptionIds(getCards()));
-	const visiblePropertyIds = $derived(getVisiblePropertyIds(getCards()));
+	const visibleOptionIds = $derived(getVisibleOptionIds(getCards(), locale));
+	const visiblePropertyIds = $derived(getVisiblePropertyIds(getCards(), locale));
 
 	return {
 		get search() {

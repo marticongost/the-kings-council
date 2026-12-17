@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { parse } from '#lib/models/effects';
+	import type { LocalizedText } from '#lib/i18n/localized';
 	import * as css from '#lib/styles';
 
 	const getStyles = css.declare({
@@ -18,16 +19,26 @@
 
 	interface Outcome {
 		successes: number;
-		label: string;
+		label: LocalizedText;
 	}
 
 	const outcomes: Outcome[] = [
-		{ successes: 2, label: 'La insurrecció fracassa, sense més efectes' },
-		{ successes: 1, label: 'El {king} és {exiled}' },
-		{ successes: 0, label: 'El {king} és {executed}' }
+		{
+			successes: 2,
+			label: {
+				ca: 'La insurrecció fracassa, sense més efectes',
+				en: 'The insurrection fails, with no further effects'
+			}
+		},
+		{
+			successes: 1,
+			label: { ca: 'El {king} és {exiled}', en: 'The {king} is {exiled}' }
+		},
+		{
+			successes: 0,
+			label: { ca: 'El {king} és {executed}', en: 'The {king} is {executed}' }
+		}
 	];
-
-	const percentFormat = new Intl.NumberFormat('ca', { maximumFractionDigits: 1 });
 
 	/**
 	 * Chance of rolling exactly `successes` successes with `dice` dice, where a die succeeds
@@ -52,28 +63,35 @@
 		...outcome,
 		chances: disarrayLevels.map((level) => probability(level, outcome.successes))
 	}));
+</script>
+
+<script lang="ts">
+	import EffectsChunks from './EffectsChunks.svelte';
+	import Text from './Text.svelte';
+	import Table, { type Props as TableProps } from './Table.svelte';
+	import { standardAttributes } from './utils';
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
+
+	export type Props = Omit<TableProps, 'children'>;
+
+	const { ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
+	const percentFormat = $derived(new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }));
 
 	function asPercent(value: number): string {
 		return `${percentFormat.format(value * 100)}%`;
 	}
 </script>
 
-<script lang="ts">
-	import EffectsChunks from './EffectsChunks.svelte';
-	import Table, { type Props as TableProps } from './Table.svelte';
-	import { standardAttributes } from './utils';
-
-	export type Props = Omit<TableProps, 'children'>;
-
-	const { ...attributes }: Props = $props();
-</script>
-
 <Table {...standardAttributes(attributes, styles.insurrectionTable)}>
 	<thead>
 		<tr>
-			<th rowspan="2">Èxits</th>
-			<th rowspan="2">Resultat</th>
-			<th colspan={disarrayLevels.length}>Probabilitat (indicadors amb valor 1)</th>
+			<th rowspan="2"><Text ca="Èxits" en="Successes" /></th>
+			<th rowspan="2"><Text ca="Resultat" en="Result" /></th>
+			<th colspan={disarrayLevels.length}>
+				<Text ca="Probabilitat (indicadors amb valor 1)" en="Probability (stats at value 1)" />
+			</th>
 		</tr>
 		<tr>
 			{#each disarrayLevels as level (level)}
@@ -85,7 +103,7 @@
 		{#each rows as row (row.successes)}
 			<tr>
 				<th class={styles.center}>{row.successes}</th>
-				<td><EffectsChunks chunks={parse(row.label)} /></td>
+				<td><EffectsChunks chunks={parse(translate(row.label, locale))} /></td>
 				{#each row.chances as chance, index (index)}
 					<td class={styles.center}>{asPercent(chance)}</td>
 				{/each}

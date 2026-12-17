@@ -17,6 +17,7 @@
 </script>
 
 <script lang="ts">
+	import { getLocale } from '#lib/context/locale';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 
 	interface Props extends StandardAttributeProps {
@@ -25,11 +26,12 @@
 	}
 
 	const { resource, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 </script>
 
 <span {...standardAttributes(attributes, styles.resourceDisplay)}>
 	<InlineSvg class={styles.icon} src="resources/{resource}.svg" />
 	<span class={styles.name}>
-		{getResource(resource).title}
+		{getResource(resource, locale).title}
 	</span>
 </span>

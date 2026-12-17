@@ -2,7 +2,7 @@ import type { GoalData } from '#lib/models/cards';
 import { biggestHoarderGoalReaction } from '../reusable-definitions';
 
 export default {
-	title: 'Avariciós',
+	title: { ca: 'Avariciós', en: 'Greedy' },
 	goalType: 'personal',
-	capabilities: [biggestHoarderGoalReaction('{gold}')]
+	capabilities: [biggestHoarderGoalReaction({ ca: '{gold}', en: '{gold}' })]
 } satisfies GoalData;

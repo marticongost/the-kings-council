@@ -90,7 +90,10 @@
 
 <script lang="ts">
 	import InlineSvg from '#lib/components/InlineSvg.svelte';
+	import Text from '#lib/components/Text.svelte';
 	import { standardAttributes, type StandardAttributeProps } from '#lib/components/utils';
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
 	import type { PlotOutcome, PlotResolutionCard } from '#lib/plot-cards';
 	import { cx } from '@emotion/css';
 
@@ -101,16 +104,21 @@
 	}
 
 	const { card, number, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 
 	const rows = $derived(
 		plotDifferences.map((difference, index) => ({ difference, outcome: card[index] }))
 	);
 
 	const successLabel = (outcome: PlotOutcome) =>
-		outcome.success ? 'El complot té èxit' : 'El complot fracassa';
+		outcome.success
+			? translate({ ca: 'El complot té èxit', en: 'The plot succeeds' }, locale)
+			: translate({ ca: 'El complot fracassa', en: 'The plot fails' }, locale);
 
 	const detectionLabel = (outcome: PlotOutcome) =>
-		outcome.detected ? "L'actor detecta el complot" : 'El complot passa desapercebut';
+		outcome.detected
+			? translate({ ca: "L'actor detecta el complot", en: 'The actor detects the plot' }, locale)
+			: translate({ ca: 'El complot passa desapercebut', en: 'The plot goes unnoticed' }, locale);
 
 	const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
 	const styles = getStyles();
@@ -118,7 +126,7 @@
 
 <div {...standardAttributes(attributes, styles.card)}>
 	<div class={styles.header}>
-		<span class={styles.title}>Complot</span>
+		<span class={styles.title}><Text ca="Complot" en="Plot" /></span>
 		<span class={styles.number}>{number}/{plotDeckSize}</span>
 	</div>
 

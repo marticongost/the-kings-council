@@ -132,7 +132,7 @@
 	}
 
 	/** Matches a trailing `#anchor-id` override at the end of a heading. */
-	const headingAnchor = '#([a-zA-Z][a-zA-Z0-9_-]*)';
+	const headingAnchor = '#([a-zA-Z0-9][a-zA-Z0-9_-]*)';
 
 	/** Extracts a heading's display title, raw effect label and optional `#anchor-id` override. */
 	function parseHeadingText(raw: string): {

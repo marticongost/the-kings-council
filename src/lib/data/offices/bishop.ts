@@ -1,32 +1,39 @@
 import type { OfficeData } from '#lib/models/cards';
-import { getOfficeName } from '#lib/models/offices';
 
 export default {
-	title: getOfficeName('bishop'),
+	title: { ca: 'Bisbe', en: 'Bishop' },
 	capabilities: [
 		{
-			title: 'Pastor del regne',
+			title: { ca: 'Pastor del regne', en: 'Shepherd of the Kingdom' },
 			type: 'constant',
-			effects: 'Reparteixes la {faith-label} produida pel regne.'
+			effects: {
+				ca: 'Reparteixes la {faith-label} produida pel regne.',
+				en: 'You distribute the {faith-label} produced by the kingdom.'
+			}
 		},
 		{
-			title: 'Sermó',
+			title: { ca: 'Sermó', en: 'Sermon' },
 			type: 'action',
 			cost: { faith: '3 + {kingdom-stat-friction}' },
-			effects: 'El teu regne guanya {grace 1}.'
+			effects: { ca: 'El teu regne guanya {grace 1}.', en: 'Your kingdom gains {grace 1}.' }
 		},
 		{
-			title: 'Doctrina religiosa',
+			title: { ca: 'Doctrina religiosa', en: 'Religious Doctrine' },
 			type: 'action',
 			cost: { power: '1 + {kingdom-stat-friction}' },
-			effects:
-				'Moure {grace} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.'
+			effects: {
+				ca: 'Moure {grace} un espai en qualsevol direcció. Canviar {stability} un espai en la direcció oposada.',
+				en: 'Move {grace} one space in any direction. Change {stability} one space in the opposite direction.'
+			}
 		},
 		{
-			title: 'Excomulgar',
+			title: { ca: 'Excomulgar', en: 'Excommunicate' },
 			type: 'action',
 			cost: { faith: 1 },
-			effects: '{duel} {faith} contra un {kingdom-member}. El perdedor és {exiled} del regne.'
+			effects: {
+				ca: '{duel} {faith} contra un {kingdom-member}. El perdedor és {exiled} del regne.',
+				en: '{duel} {faith} against a {kingdom-member}. The loser is {exiled} from the kingdom.'
+			}
 		}
 	]
 } satisfies OfficeData;

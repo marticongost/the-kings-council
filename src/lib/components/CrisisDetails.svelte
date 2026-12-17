@@ -27,18 +27,23 @@
 	import CardPanel from './CardPanel.svelte';
 	import type { Crisis } from '#lib/models/cards';
 	import { getCrisisToken } from '#lib/models/crisis-tokens';
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
+	import Text from './Text.svelte';
 
 	interface Props extends StandardAttributeProps {
 		crisis: Crisis;
 	}
 
 	const { crisis, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 	const challenge = getCrisisToken('challenge');
+	const challengeTitle = $derived(translate(challenge.title, locale));
 </script>
 
 <div {...standardAttributes(attributes, styles.crisis)}>
 	<CardPanel type="test">
-		<strong class={styles.heading}>Prova:</strong>
+		<strong class={styles.heading}><Text ca="Prova:" en="Test:" /></strong>
 		<EffectsText effects={crisis.test} />
 		<span class={styles.greaterEqual}>≥</span>
 		<CapabilityInput format="number" />
@@ -46,19 +51,19 @@
 			<InlineSvg
 				class={styles.challengeIcon}
 				src="crisis-tokens/challenge.svg"
-				title={challenge.title}
+				title={challengeTitle}
 				role="img"
-				aria-label={challenge.title}
+				aria-label={challengeTitle}
 			/>
 			<EffectsText effects={crisis.challenge.text} />
 		{/if}
 	</CardPanel>
 	<CardPanel type="reward">
-		<strong class={styles.heading}>Recompensa:</strong>
+		<strong class={styles.heading}><Text ca="Recompensa:" en="Reward:" /></strong>
 		<EffectsText effects={crisis.highestContributionReward} />
 	</CardPanel>
 	<CardPanel type="penalty">
-		<strong class={styles.heading}>Penalització:</strong>
+		<strong class={styles.heading}><Text ca="Penalització:" en="Penalty:" /></strong>
 		<EffectsText effects={crisis.penalty} />
 	</CardPanel>
 </div>

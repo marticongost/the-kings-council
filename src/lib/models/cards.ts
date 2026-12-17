@@ -1,5 +1,7 @@
-import type { SimulatorState } from '../../routes/simulator/simulatorstate.svelte';
-import type { KingdomState } from '../../routes/simulator/types';
+import type { Locale } from '#lib/i18n/locales';
+import { translate, type LocalizedText } from '#lib/i18n/localized';
+import type { SimulatorState } from '../../routes/[locale=locale]/simulator/simulatorstate.svelte';
+import type { KingdomState } from '../../routes/[locale=locale]/simulator/types';
 import { buildCapability, type Capability, type CapabilitySpec } from './capabilities';
 import { getProperty, type Property, type PropertyId } from './properties';
 import { ResourceSet, type ResourceSetProps } from './resourcesets';
@@ -19,9 +21,9 @@ export const cardTypes = [
 export type CardType = (typeof cardTypes)[number];
 
 export interface CardData {
-	title: string;
+	title: LocalizedText;
 	/** A short condition or reminder shown above the card's capabilities. */
-	notice?: string;
+	notice?: LocalizedText;
 	capabilities?: ReadonlyArray<CapabilitySpec>;
 	properties?: ReadonlyArray<PropertyId>;
 	/** Number of physical copies of this card included in its deck. */
@@ -36,12 +38,20 @@ export abstract class BaseCard {
 	readonly copies: number;
 	abstract readonly type: CardType;
 	private readonly ownProperties: ReadonlyArray<PropertyId>;
+	private readonly locale: Locale;
 
-	constructor(id: string, { title, notice, capabilities, properties, copies = 1 }: CardData) {
+	constructor(
+		id: string,
+		{ title, notice, capabilities, properties, copies = 1 }: CardData,
+		locale: Locale
+	) {
 		this.id = id;
-		this.title = title;
-		this.notice = notice;
-		this.capabilities = capabilities ? capabilities.map(buildCapability) : [];
+		this.locale = locale;
+		this.title = translate(title, locale);
+		this.notice = notice ? translate(notice, locale) : undefined;
+		this.capabilities = capabilities
+			? capabilities.map((capability) => buildCapability(capability, locale))
+			: [];
 		this.copies = copies;
 		this.ownProperties = properties ?? [];
 	}
@@ -55,7 +65,9 @@ export abstract class BaseCard {
 	}
 
 	get properties(): ReadonlySet<Property> {
-		return new Set([this.type, ...this.ownProperties].map(getProperty));
+		return new Set(
+			[this.type, ...this.ownProperties].map((property) => getProperty(property, this.locale))
+		);
 	}
 }
 
@@ -67,8 +79,8 @@ export class Common extends BaseCard {
 	override readonly type = 'common';
 	private readonly _hidden: boolean;
 
-	constructor(id: string, { hidden = false, ...base }: CommonData) {
-		super(id, base);
+	constructor(id: string, { hidden = false, ...base }: CommonData, locale: Locale) {
+		super(id, base, locale);
 		this._hidden = hidden;
 	}
 
@@ -83,19 +95,24 @@ export class Event extends BaseCard {
 	override readonly type = 'event';
 }
 
-export interface Crisischallenge {
+export interface CrisischallengeData {
 	/** Description shown on the card, in effect marks. */
-	text: string;
+	text: LocalizedText;
 	/** Danger the challenge token adds to the crisis, for the kingdom facing it. */
 	compute: (state: SimulatorState, kingdom: KingdomState) => number;
 }
 
+export interface Crisischallenge {
+	text: string;
+	compute: (state: SimulatorState, kingdom: KingdomState) => number;
+}
+
 export interface CrisisData extends CardData {
-	test: string;
+	test: LocalizedText;
 	/** What a challenge token adds to the difficulty of the crisis. */
-	challenge: Crisischallenge;
-	penalty: string;
-	highestContributionReward: string;
+	challenge: CrisischallengeData;
+	penalty: LocalizedText;
+	highestContributionReward: LocalizedText;
 }
 
 export class Crisis extends BaseCard {
@@ -108,13 +125,14 @@ export class Crisis extends BaseCard {
 
 	constructor(
 		id: string,
-		{ test, challenge, penalty, highestContributionReward, ...base }: CrisisData
+		{ test, challenge, penalty, highestContributionReward, ...base }: CrisisData,
+		locale: Locale
 	) {
-		super(id, base);
-		this.test = test;
-		this.challenge = challenge;
-		this.penalty = penalty;
-		this.highestContributionReward = highestContributionReward;
+		super(id, base, locale);
+		this.test = translate(test, locale);
+		this.challenge = { text: translate(challenge.text, locale), compute: challenge.compute };
+		this.penalty = translate(penalty, locale);
+		this.highestContributionReward = translate(highestContributionReward, locale);
 	}
 }
 
@@ -126,8 +144,8 @@ export class Office extends BaseCard {
 	override readonly type = 'office';
 	private readonly _hidden: boolean;
 
-	constructor(id: string, { hidden = false, ...base }: OfficeData) {
-		super(id, base);
+	constructor(id: string, { hidden = false, ...base }: OfficeData, locale: Locale) {
+		super(id, base, locale);
 		this._hidden = hidden;
 	}
 
@@ -146,8 +164,8 @@ export class Goal extends BaseCard {
 	override readonly type = 'goal';
 	readonly goalType: GoalType;
 
-	constructor(id: string, { goalType, ...base }: GoalData) {
-		super(id, base);
+	constructor(id: string, { goalType, ...base }: GoalData, locale: Locale) {
+		super(id, base, locale);
 		this.goalType = goalType;
 	}
 }
@@ -160,8 +178,8 @@ export class Tactic extends BaseCard {
 	override readonly type = 'tactic';
 	readonly discardBonus: ResourceSet;
 
-	constructor(id: string, { discardBonus, ...base }: TacticData) {
-		super(id, base);
+	constructor(id: string, { discardBonus, ...base }: TacticData, locale: Locale) {
+		super(id, base, locale);
 		this.discardBonus = new ResourceSet(discardBonus ?? {});
 	}
 }
@@ -174,8 +192,8 @@ export class Asset extends BaseCard {
 	override readonly type = 'asset';
 	private readonly _hidden: boolean;
 
-	constructor(id: string, { hidden = false, ...base }: AssetData) {
-		super(id, base);
+	constructor(id: string, { hidden = false, ...base }: AssetData, locale: Locale) {
+		super(id, base, locale);
 		this._hidden = hidden;
 	}
 

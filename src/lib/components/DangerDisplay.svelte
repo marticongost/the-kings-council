@@ -33,6 +33,8 @@
 </script>
 
 <script lang="ts">
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
 	import InlineSvg from './InlineSvg.svelte';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 
@@ -41,13 +43,18 @@
 	}
 
 	const { danger, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
+	const dangerTitle = $derived(translate({ ca: 'Perill', en: 'Danger' }, locale));
+	const dangerLabel = $derived(
+		translate({ ca: `Perill ${danger}`, en: `Danger ${danger}` }, locale)
+	);
 </script>
 
 <span
 	{...standardAttributes(attributes, styles.danger)}
-	title="Perill"
+	title={dangerTitle}
 	role="img"
-	aria-label={`Perill ${danger}`}
+	aria-label={dangerLabel}
 >
 	<InlineSvg class={styles.icon} src="keywords/danger.svg" aria-hidden="true" />
 	<span class={styles.value} aria-hidden="true">{danger}</span>

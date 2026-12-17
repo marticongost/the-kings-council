@@ -1,6 +1,10 @@
 import { assertNever } from '#lib/components/utils';
+import type { Locale } from '#lib/i18n/locales';
+import { translate, type LocalizedText } from '#lib/i18n/localized';
 import { type ResourceSetProps, ResourceSet } from './resourcesets';
 import { getTrigger, type Trigger, type TriggerType } from './triggers';
+
+const defaultActionTitle: LocalizedText = { ca: 'Aplicar', en: 'Apply' };
 
 export const capabilityTypes = ['indication', 'action', 'secret', 'reaction', 'constant'] as const;
 
@@ -11,12 +15,12 @@ export interface CapabilityCostFields {
 }
 
 export interface CapabilityEffectsFields {
-	effects: string;
+	effects: LocalizedText;
 }
 
 export type ConcreteCapabilityData = CapabilityCostFields &
 	CapabilityEffectsFields & {
-		restrictions?: string;
+		restrictions?: LocalizedText;
 	};
 
 export interface ReactionData extends ConcreteCapabilityData {
@@ -24,11 +28,11 @@ export interface ReactionData extends ConcreteCapabilityData {
 }
 
 export interface BaseActionData extends ConcreteCapabilityData {
-	title?: string;
+	title?: LocalizedText;
 }
 
 export interface ConstantData extends CapabilityEffectsFields {
-	title: string;
+	title: LocalizedText;
 }
 
 export type IndicationSpec = { type: 'indication' } & BaseActionData;
@@ -40,24 +44,24 @@ export type CapabilitySpec = IndicationSpec | ActionSpec | SecretSpec | Reaction
 
 export type Capability = Indication | Action | Secret | Reaction | Constant;
 
-export function buildCapability(spec: IndicationSpec): Indication;
-export function buildCapability(spec: ActionSpec): Action;
-export function buildCapability(spec: SecretSpec): Secret;
-export function buildCapability(spec: ReactionSpec): Reaction;
-export function buildCapability(spec: ConstantSpec): Constant;
-export function buildCapability(spec: CapabilitySpec): Capability;
-export function buildCapability(spec: CapabilitySpec): Capability {
+export function buildCapability(spec: IndicationSpec, locale: Locale): Indication;
+export function buildCapability(spec: ActionSpec, locale: Locale): Action;
+export function buildCapability(spec: SecretSpec, locale: Locale): Secret;
+export function buildCapability(spec: ReactionSpec, locale: Locale): Reaction;
+export function buildCapability(spec: ConstantSpec, locale: Locale): Constant;
+export function buildCapability(spec: CapabilitySpec, locale: Locale): Capability;
+export function buildCapability(spec: CapabilitySpec, locale: Locale): Capability {
 	switch (spec.type) {
 		case 'indication':
-			return new Indication(spec);
+			return new Indication(spec, locale);
 		case 'action':
-			return new Action(spec);
+			return new Action(spec, locale);
 		case 'secret':
-			return new Secret(spec);
+			return new Secret(spec, locale);
 		case 'reaction':
-			return new Reaction(spec);
+			return new Reaction(spec, locale);
 		case 'constant':
-			return new Constant(spec);
+			return new Constant(spec, locale);
 		default:
 			assertNever(spec, 'Unknown capability type');
 	}
@@ -72,20 +76,20 @@ export abstract class ConcreteCapability extends BaseCapability {
 	readonly effects: string;
 	readonly restrictions?: string;
 
-	constructor({ cost, effects, restrictions }: ConcreteCapabilityData) {
+	constructor({ cost, effects, restrictions }: ConcreteCapabilityData, locale: Locale) {
 		super();
 		this.cost = new ResourceSet(cost ?? {});
-		this.effects = effects;
-		this.restrictions = restrictions;
+		this.effects = translate(effects, locale);
+		this.restrictions = restrictions ? translate(restrictions, locale) : undefined;
 	}
 }
 
 export abstract class BaseAction extends ConcreteCapability {
 	readonly title: string;
 
-	constructor({ title = 'Aplicar', ...base }: BaseActionData) {
-		super(base);
-		this.title = title;
+	constructor({ title, ...base }: BaseActionData, locale: Locale) {
+		super(base, locale);
+		this.title = translate(title ?? defaultActionTitle, locale);
 	}
 }
 
@@ -104,9 +108,9 @@ export class Secret extends BaseAction {
 export class Reaction extends ConcreteCapability {
 	readonly trigger: Trigger;
 
-	constructor({ trigger, ...base }: ReactionData) {
-		super(base);
-		this.trigger = getTrigger(trigger);
+	constructor({ trigger, ...base }: ReactionData, locale: Locale) {
+		super(base, locale);
+		this.trigger = getTrigger(trigger, locale);
 	}
 
 	override readonly type = 'reaction';
@@ -116,10 +120,10 @@ export class Constant extends BaseCapability {
 	readonly title: string;
 	readonly effects: string;
 
-	constructor({ title, effects }: ConstantData) {
+	constructor({ title, effects }: ConstantData, locale: Locale) {
 		super();
-		this.title = title;
-		this.effects = effects;
+		this.title = translate(title, locale);
+		this.effects = translate(effects, locale);
 	}
 
 	override readonly type = 'constant';

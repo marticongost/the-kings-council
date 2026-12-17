@@ -23,6 +23,7 @@
 <script lang="ts">
 	import EffectsChunks from './EffectsChunks.svelte';
 	import ResourceLabel from './ResourceLabel.svelte';
+	import Text from './Text.svelte';
 	import Table, { type Props as TableProps } from './Table.svelte';
 	import { standardAttributes } from './utils';
 
@@ -34,8 +35,8 @@
 <Table {...standardAttributes(attributes, styles.resourceResponsibleTable)}>
 	<thead>
 		<tr>
-			<th>Recurs</th>
-			<th class={styles.responsible}>Responsable</th>
+			<th><Text ca="Recurs" en="Resource" /></th>
+			<th class={styles.responsible}><Text ca="Responsable" en="Responsible" /></th>
 		</tr>
 	</thead>
 	<tbody>

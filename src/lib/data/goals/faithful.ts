@@ -2,7 +2,7 @@ import type { GoalData } from '#lib/models/cards';
 import { highKingdomStatGoalReaction } from '../reusable-definitions';
 
 export default {
-	title: 'Creient',
+	title: { ca: 'Creient', en: 'Faithful' },
 	goalType: 'collective',
 	capabilities: [highKingdomStatGoalReaction('grace')]
 } satisfies GoalData;

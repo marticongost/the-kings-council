@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { locales } from '#lib/i18n/locales';
 import type { CardType } from '#lib/models/cards';
 import type { CapabilityType } from '#lib/models/capabilities';
+import { parse } from '#lib/models/effects';
 import { getCardIcon } from '#lib/cardattributes';
 import { svgs } from '#lib/assets/svg';
 import { cardsCatalog } from '#lib/data/catalog';
@@ -23,7 +25,7 @@ const hiddenAssetCapabilityTypes: ReadonlySet<CapabilityType> = new Set([
 	'constant'
 ]);
 
-const cards = cardsCatalog.all();
+const cards = cardsCatalog.all('ca');
 
 /** Card data files, whose names become the ids of the cards they define. */
 const cardDataFiles = Object.keys(import.meta.glob('/src/lib/data/**/*.ts')).filter(
@@ -44,6 +46,47 @@ function usesEphemeralInputMark(text: string): boolean {
 }
 
 describe('cards catalogue', () => {
+	it('has localized, parseable text in every locale', () => {
+		const problems: Array<string> = [];
+		for (const locale of locales) {
+			for (const card of cardsCatalog.all(locale)) {
+				if (!card.title.trim()) problems.push(`${locale}:${card.id}: empty title`);
+				if (card.notice && !card.notice.trim()) problems.push(`${locale}:${card.id}: empty notice`);
+				for (const [index, capability] of card.capabilities.entries()) {
+					if (!capability.effects.trim()) {
+						problems.push(`${locale}:${card.id}: capability ${index + 1} empty effects`);
+					}
+					for (const chunk of parse(capability.effects)) {
+						if (chunk.type === 'invalid') {
+							problems.push(`${locale}:${card.id}: capability ${index + 1}: ${chunk.message}`);
+						}
+					}
+					if (
+						'restrictions' in capability &&
+						capability.restrictions &&
+						parse(capability.restrictions).some((chunk) => chunk.type === 'invalid')
+					) {
+						problems.push(`${locale}:${card.id}: capability ${index + 1} invalid restrictions`);
+					}
+				}
+				if (card.type === 'crisis') {
+					for (const [field, text] of [
+						['test', card.test],
+						['challenge', card.challenge.text],
+						['penalty', card.penalty],
+						['reward', card.highestContributionReward]
+					] as const) {
+						if (!text.trim()) problems.push(`${locale}:${card.id}: empty ${field}`);
+						if (parse(text).some((chunk) => chunk.type === 'invalid')) {
+							problems.push(`${locale}:${card.id}: invalid markup in ${field}`);
+						}
+					}
+				}
+			}
+		}
+		expect(problems).toEqual([]);
+	});
+
 	it('has an icon for every card', () => {
 		const missing = cards.flatMap((card) => (svgs.has(getCardIcon(card)) ? [] : [card.id]));
 		expect(

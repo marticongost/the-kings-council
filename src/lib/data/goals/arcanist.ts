@@ -2,7 +2,12 @@ import type { GoalData } from '#lib/models/cards';
 import { biggestHoarderGoalReaction } from '../reusable-definitions';
 
 export default {
-	title: 'Arcanista',
+	title: { ca: 'Arcanista', en: 'Arcanist' },
 	goalType: 'personal',
-	capabilities: [biggestHoarderGoalReaction('cartes amb el tret {magic}')]
+	capabilities: [
+		biggestHoarderGoalReaction({
+			ca: 'cartes amb el tret {magic}',
+			en: 'cards with the {magic} trait'
+		})
+	]
 } satisfies GoalData;

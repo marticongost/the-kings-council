@@ -229,18 +229,22 @@
 	import { page } from '$app/state';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 	import { getTrail, type NavigationEntry } from '#lib/navigation';
+	import { getLocale } from '#lib/context/locale';
+	import { translate } from '#lib/i18n/localized';
 	import { cx } from '@emotion/css';
 	import { slide } from 'svelte/transition';
 	import InlineSvg from './InlineSvg.svelte';
 
 	interface Props extends StandardAttributeProps {
-		entries: Array<NavigationEntry>;
+		entries: ReadonlyArray<NavigationEntry>;
 		unfolded?: boolean;
 	}
 
 	let { entries, unfolded = $bindable(false), ...attributes }: Props = $props();
 
 	const pathname = $derived(page.url.pathname);
+	const locale = $derived(getLocale());
+	const menuLabel = $derived(translate({ ca: 'Menú', en: 'Menu' }, locale));
 
 	/** Entries leading to the current page, all of them unfolded in the small-screen menu. */
 	const defaultSections = $derived(getTrail(entries, pathname).slice(0, -1));
@@ -369,7 +373,7 @@
 	<button
 		class={styles.toggle}
 		type="button"
-		aria-label="Menú"
+		aria-label={menuLabel}
 		aria-expanded={unfolded}
 		aria-controls="navigation-menu"
 		onclick={() => (unfolded = !unfolded)}

@@ -1,3 +1,6 @@
+import { locales, type Locale } from '#lib/i18n/locales';
+import { translate, type LocalizedText } from '#lib/i18n/localized';
+
 export const resourceTypes = [
 	'prestige',
 	'power',
@@ -26,22 +29,30 @@ export class Resource {
 	}
 }
 
-const resources = {} as Record<ResourceType, Resource>;
+export const resourceTitles: Record<ResourceType, LocalizedText> = {
+	prestige: { ca: 'Prestigi', en: 'Prestige' },
+	power: { ca: 'Poder', en: 'Power' },
+	intrigue: { ca: 'Intriga', en: 'Intrigue' },
+	strength: { ca: 'Força', en: 'Strength' },
+	gold: { ca: 'Diners', en: 'Gold' },
+	faith: { ca: 'Fè', en: 'Faith' },
+	any: { ca: 'Qualsevol', en: 'Any' },
+	favour: { ca: 'Favor', en: 'Favour' },
+	infamy: { ca: 'Infàmia', en: 'Infamy' }
+};
 
-for (const [type, title] of Object.entries({
-	prestige: 'Prestigi',
-	power: 'Poder',
-	intrigue: 'Intriga',
-	strength: 'Força',
-	gold: 'Diners',
-	faith: 'Fè',
-	any: 'Qualsevol',
-	favour: 'Favor',
-	infamy: 'Infàmia'
-} as Record<ResourceType, string>) as Array<[ResourceType, string]>) {
-	resources[type] = new Resource(type, title);
-}
+const resourcesByLocale = Object.fromEntries(
+	locales.map((locale) => [
+		locale,
+		Object.fromEntries(
+			resourceTypes.map((type) => [
+				type,
+				new Resource(type, translate(resourceTitles[type], locale))
+			])
+		)
+	])
+) as Record<Locale, Record<ResourceType, Resource>>;
 
-export function getResource(type: ResourceType): Resource {
-	return resources[type];
+export function getResource(type: ResourceType, locale: Locale): Resource {
+	return resourcesByLocale[locale][type];
 }

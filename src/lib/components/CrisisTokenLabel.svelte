@@ -18,6 +18,7 @@
 </script>
 
 <script lang="ts">
+	import Text from './Text.svelte';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 
 	interface Props extends StandardAttributeProps {
@@ -30,6 +31,6 @@
 <span {...standardAttributes(attributes, styles.crisisTokenLabel)}>
 	<InlineSvg class={styles.icon} src={getCrisisTokenIcon(token)} />
 	<span class={styles.name}>
-		{token.title}
+		<Text {...token.title} />
 	</span>
 </span>

@@ -37,6 +37,7 @@
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 	import CapabilityDisplay from './CapabilityDisplay.svelte';
 	import CostDisplay from './CostDisplay.svelte';
+	import Text from './Text.svelte';
 	import type { CardCapability } from '#lib/models/cardcapabilities';
 
 	interface Props extends StandardAttributeProps {
@@ -55,7 +56,7 @@
 	<CapabilityDisplay capability={cardCapability.capability} {editable} {inputKey} markBox={false} />
 	{#if cardCapability.card.type === 'tactic' && !cardCapability.card.discardBonus.empty()}
 		<div class={styles.discard}>
-			<span>... o descartar per</span>
+			<span><Text ca="... o descartar per" en="... or discard for" /></span>
 			<CostDisplay cost={cardCapability.card.discardBonus} />
 		</div>
 	{/if}

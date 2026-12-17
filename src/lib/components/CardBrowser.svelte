@@ -24,7 +24,9 @@
 	import { cx } from '@emotion/css';
 	import { standardAttributes, type StandardAttributeProps } from './utils';
 	import type { Card } from '#lib/models/cards';
+	import { getLocale } from '#lib/context/locale';
 	import { getBrowserCardSearchState } from '#lib/browsercardsearchstate.svelte';
+	import Text from './Text.svelte';
 	import CardGrid from './CardGrid.svelte';
 	import CardSearchControls from './CardSearchControls.svelte';
 
@@ -33,8 +35,12 @@
 	}
 
 	const { cards, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 
-	const searchState = getBrowserCardSearchState(() => cards);
+	const searchState = getBrowserCardSearchState(
+		() => cards,
+		() => locale
+	);
 </script>
 
 <div {...standardAttributes(attributes, styles.browser)}>
@@ -45,7 +51,10 @@
 			<CardGrid cards={searchState.filteredCards} />
 		{:else}
 			<p class={styles.noResultsNotice}>
-				No s'ha trobat cap carta que coincideixi amb els filtres indicats.
+				<Text
+					ca="No s'ha trobat cap carta que coincideixi amb els filtres indicats."
+					en="No card matches the selected filters."
+				/>
 			</p>
 		{/if}
 	</section>

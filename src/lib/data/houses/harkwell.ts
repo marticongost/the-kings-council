@@ -2,8 +2,12 @@ import type { HouseData } from '#lib/models/cards';
 import { biggestHoarderHouseReward } from '../reusable-definitions';
 
 export default {
-	title: 'Casa Harkwell',
+	title: { ca: 'Casa Harkwell', en: 'House Harkwell' },
 	capabilities: [
-		biggestHoarderHouseReward('Guardians del coneixement', 'knowledge', ['power', 'intrigue'])
+		biggestHoarderHouseReward(
+			{ ca: 'Guardians del coneixement', en: 'Guardians of knowledge' },
+			'knowledge',
+			['power', 'intrigue']
+		)
 	]
 } satisfies HouseData;

@@ -1,14 +1,14 @@
 import type { AssetData } from '#lib/models/cards';
 
 export default {
-	title: 'Mausoleu',
+	title: { ca: 'Mausoleu', en: 'Mausoleum' },
 	properties: ['land', 'holy'],
 	capabilities: [
 		{
 			type: 'reaction',
 			trigger: 'kingdomMemberExecuted',
-			restrictions: 'Màxim un cop per torn.',
-			effects: 'Guanyar {prestige 1}.'
+			restrictions: { ca: 'Màxim un cop per torn.', en: 'Maximum once per turn.' },
+			effects: { ca: 'Guanyar {prestige 1}.', en: 'Gain {prestige 1}.' }
 		}
 	]
 } satisfies AssetData;

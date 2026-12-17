@@ -25,12 +25,14 @@
 	import CardFront from './CardFront.svelte';
 	import CardSheet from './CardSheet.svelte';
 	import { cardHref } from '#lib/cardroutes';
+	import { getLocale } from '#lib/context/locale';
 
 	interface Props extends StandardAttributeProps {
 		cards: Array<Card>;
 	}
 
 	const { cards, style, ...attributes }: Props = $props();
+	const locale = $derived(getLocale());
 
 	/** Cards of different types can have different widths, so the whole listing uses the widest. */
 	const columnWidth = $derived(
@@ -63,7 +65,7 @@
 	{#each sheets as sheetCards, index (index)}
 		<CardSheet layout={sheetLayout} cardCount={sheetCards.length}>
 			{#each sheetCards as card (card.id)}
-				<a class={styles.cardLink} href={cardHref(card)}>
+				<a class={styles.cardLink} href={cardHref(card, locale)}>
 					<CardFront {card} />
 				</a>
 			{/each}

@@ -1,18 +1,31 @@
-import type { RouteId, ResolvedPathname } from '$app/types';
+import type { ResolvedPathname } from '$app/types';
 import { resolve } from '$app/paths';
-import { cardBackTypes, cardBackTypeTitles, type CardBackType } from './cardbacks';
+import { cardBackTypes, getCardBackTitle, type CardBackType } from './cardbacks';
+import type { Locale } from './i18n/locales';
+import { translate, type LocalizedText } from './i18n/localized';
 
-/** A route that can be linked from the navigation, i.e. one that takes no parameters. */
-export type NavigationRouteId = Exclude<RouteId, `${string}[${string}]${string}`>;
+/** A static route that can be linked from the navigation, without locale or path parameters. */
+export type NavigationRouteId =
+	| '/cards'
+	| '/fate-cards'
+	| '/plot-cards'
+	| '/rules'
+	| '/simulator'
+	| '/kingdom-sheets'
+	| '/resources'
+	| '/card-backs';
 
 /**
  * `resolve` is typed per route id, with different arguments for each of them, so TypeScript
- * cannot resolve a union of ids. Navigation entries only hold routes that take no parameters.
+ * cannot resolve a union of ids. Every navigation page shares the same `locale` parameter.
  */
-const resolveRoute = resolve as unknown as (route: NavigationRouteId) => ResolvedPathname;
+const resolveRoute = resolve as unknown as (
+	route: string,
+	params: { locale: Locale }
+) => ResolvedPathname;
 
-const resolveCardBack = (type: CardBackType): ResolvedPathname =>
-	resolve('/card-backs/[type]', { type });
+const resolveCardBack = (locale: Locale, type: CardBackType): ResolvedPathname =>
+	resolve('/[locale=locale]/card-backs/[type]', { locale, type }) as ResolvedPathname;
 
 export interface NavigationEntryProps {
 	/** The page this entry links to. Group entries leave it out. */
@@ -23,6 +36,7 @@ export interface NavigationEntryProps {
 	/** Resolves the URL of pages that take parameters, instead of using `id`. */
 	url?: () => string;
 	children?: ReadonlyArray<NavigationEntry>;
+	locale: Locale;
 }
 
 export class NavigationEntry {
@@ -32,12 +46,12 @@ export class NavigationEntry {
 	readonly children: ReadonlyArray<NavigationEntry>;
 	private readonly getUrl: (() => string) | undefined;
 
-	constructor({ id, title, icon, url, children = [] }: NavigationEntryProps) {
+	constructor({ id, title, icon, url, children = [], locale }: NavigationEntryProps) {
 		this.id = id;
 		this.title = title;
 		this.icon = icon;
 		this.children = children;
-		this.getUrl = url ?? (id ? () => resolveRoute(id) : undefined);
+		this.getUrl = url ?? (id ? () => resolveRoute(`/[locale=locale]${id}`, { locale }) : undefined);
 	}
 
 	/** The page URL, or undefined for group entries that only group their child pages. */
@@ -80,54 +94,90 @@ export class NavigationEntry {
 	}
 }
 
-const cardBackEntries = cardBackTypes.map(
-	(type) =>
-		new NavigationEntry({
-			title: cardBackTypeTitles[type],
-			url: () => resolveCardBack(type)
-		})
-);
+const navTitles: Record<string, LocalizedText> = {
+	rules: { ca: 'Regles', en: 'Rules' },
+	cards: { ca: 'Cartes', en: 'Cards' },
+	'fate-cards': { ca: 'Cartes de destí', en: 'Fate cards' },
+	'plot-cards': { ca: 'Cartes de complot', en: 'Plot cards' },
+	simulator: { ca: 'Simulador', en: 'Simulator' },
+	resources: { ca: 'Recursos', en: 'Resources' },
+	'kingdom-sheets': { ca: 'Fitxes de regne', en: 'Kingdom sheets' },
+	'card-backs': { ca: 'Revers cartes', en: 'Card backs' }
+};
 
-export const entries = [
-	new NavigationEntry({ id: '/rules', title: 'Regles', icon: 'nav/rules.svg' }),
-	new NavigationEntry({
-		id: '/cards',
-		title: 'Cartes',
-		icon: 'nav/cards.svg',
-		children: [
-			new NavigationEntry({ id: '/cards', title: 'Cartes', icon: 'nav/cards.svg' }),
+export function navigationEntries(locale: Locale): ReadonlyArray<NavigationEntry> {
+	const title = (key: keyof typeof navTitles) => translate(navTitles[key], locale);
+	const cardBackEntries = cardBackTypes.map(
+		(type) =>
 			new NavigationEntry({
-				id: '/fate-cards',
-				title: 'Cartes de destí',
-				icon: 'nav/fate-cards.svg'
-			}),
-			new NavigationEntry({
-				id: '/plot-cards',
-				title: 'Cartes de complot',
-				icon: 'nav/cards.svg'
+				title: getCardBackTitle(type, locale),
+				url: () => resolveCardBack(locale, type),
+				locale
 			})
-		]
-	}),
-	new NavigationEntry({ id: '/simulator', title: 'Simulador', icon: 'nav/simulator.svg' }),
-	new NavigationEntry({
-		id: '/resources',
-		title: 'Recursos',
-		icon: 'nav/materials.svg',
-		children: [
-			new NavigationEntry({
-				id: '/kingdom-sheets',
-				title: 'Fitxes de regne',
-				icon: 'nav/kingdom-sheets.svg'
-			}),
-			new NavigationEntry({
-				id: '/card-backs',
-				title: 'Revers cartes',
-				icon: 'nav/cards.svg',
-				children: cardBackEntries
-			})
-		]
-	})
-];
+	);
+
+	return [
+		new NavigationEntry({
+			id: '/rules',
+			title: title('rules'),
+			icon: 'nav/rules.svg',
+			locale
+		}),
+		new NavigationEntry({
+			id: '/cards',
+			title: title('cards'),
+			icon: 'nav/cards.svg',
+			locale,
+			children: [
+				new NavigationEntry({
+					id: '/cards',
+					title: title('cards'),
+					icon: 'nav/cards.svg',
+					locale
+				}),
+				new NavigationEntry({
+					id: '/fate-cards',
+					title: title('fate-cards'),
+					icon: 'nav/fate-cards.svg',
+					locale
+				}),
+				new NavigationEntry({
+					id: '/plot-cards',
+					title: title('plot-cards'),
+					icon: 'nav/cards.svg',
+					locale
+				})
+			]
+		}),
+		new NavigationEntry({
+			id: '/simulator',
+			title: title('simulator'),
+			icon: 'nav/simulator.svg',
+			locale
+		}),
+		new NavigationEntry({
+			id: '/resources',
+			title: title('resources'),
+			icon: 'nav/materials.svg',
+			locale,
+			children: [
+				new NavigationEntry({
+					id: '/kingdom-sheets',
+					title: title('kingdom-sheets'),
+					icon: 'nav/kingdom-sheets.svg',
+					locale
+				}),
+				new NavigationEntry({
+					id: '/card-backs',
+					title: title('card-backs'),
+					icon: 'nav/cards.svg',
+					locale,
+					children: cardBackEntries
+				})
+			]
+		})
+	];
+}
 
 function findTrail(entry: NavigationEntry, pathname: string): Array<NavigationEntry> | undefined {
 	// Deeper entries win, so a parent whose path prefixes a child still resolves to the child.
@@ -151,11 +201,11 @@ export function getTrail(
 }
 
 /** Returns the entries from the top-level one down to the page matching the pathname. */
-export function getCurrentTrail(pathname: string): ReadonlyArray<NavigationEntry> {
-	return getTrail(entries, pathname);
+export function getCurrentTrail(pathname: string, locale: Locale): ReadonlyArray<NavigationEntry> {
+	return getTrail(navigationEntries(locale), pathname);
 }
 
 /** Returns the navigation entry matching the given pathname, if any. */
-export function getCurrentEntry(pathname: string): NavigationEntry | undefined {
-	return getCurrentTrail(pathname).at(-1);
+export function getCurrentEntry(pathname: string, locale: Locale): NavigationEntry | undefined {
+	return getCurrentTrail(pathname, locale).at(-1);
 }
