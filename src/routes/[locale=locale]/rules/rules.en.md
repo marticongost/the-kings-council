@@ -219,11 +219,9 @@ prestige, all players' infamy is revealed. Players with the most infamy receive 
 following prestige penalties, depending on the number of players in the game (not counting
 the game director):
 
-| Players | Penalized positions | Penalty                                           |
-| ------: | ------------------- | ------------------------------------------------- |
-|     4–7 | 1st                 | loses {prestige 3}                                |
-|    8–11 | 1st and 2nd         | loses {prestige 3} and {prestige 2}               |
-|     12+ | 1st, 2nd and 3rd    | loses {prestige 3}, {prestige 2} and {prestige 1} |
+```infamyPenaltyTable
+
+```
 
 Only players with at least 1 infamy point are taken into account. Players tied with the same
 infamy value share the same position and receive the same penalty; the next distinct value

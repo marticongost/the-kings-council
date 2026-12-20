@@ -231,11 +231,9 @@ abans de comparar el prestigi, es revela l'infàmia de tots els jugadors. Els ju
 amb més infàmia reben les penalitzacions de prestigi següents, segons el nombre de
 jugadors de la partida (sense comptar el director de joc):
 
-| Jugadors | Posicions penalitzades | Penalització                                   |
-| -------: | ---------------------- | ---------------------------------------------- |
-|      4–7 | 1a                     | perd {prestige 3}                              |
-|     8–11 | 1a i 2a                | perd {prestige 3} i {prestige 2}               |
-|      12+ | 1a, 2a i 3a            | perd {prestige 3}, {prestige 2} i {prestige 1} |
+```infamyPenaltyTable
+
+```
 
 Només es tenen en compte els jugadors amb com a mínim 1 punt d'infàmia. Els jugadors
 empatats amb el mateix valor d'infàmia comparteixen la mateixa posició i reben la

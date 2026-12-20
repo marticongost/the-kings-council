@@ -36,6 +36,7 @@
 	import KingdomProductionTable from '#lib/components/KingdomProductionTable.svelte';
 	import InsurrectionTable from '#lib/components/InsurrectionTable.svelte';
 	import KingdomStatFrictionTable from '#lib/components/KingdomStatFrictionTable.svelte';
+	import InfamyPenaltyTable from '#lib/components/InfamyPenaltyTable.svelte';
 	import DangerBagCompositionTable from '#lib/components/DangerBagCompositionTable.svelte';
 	import ResourceKingdomStatTable from '#lib/components/ResourceKingdomStatTable.svelte';
 	import ResourceResponsibleTable from '#lib/components/ResourceResponsibleTable.svelte';
@@ -65,6 +66,9 @@
 		{/snippet}
 		{#snippet kingdomStatFrictionTable()}
 			<KingdomStatFrictionTable />
+		{/snippet}
+		{#snippet infamyPenaltyTable()}
+			<InfamyPenaltyTable />
 		{/snippet}
 		{#snippet dangerBagComposition()}
 			<DangerBagCompositionTable />
