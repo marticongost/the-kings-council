@@ -3,6 +3,11 @@ import { translate, type LocalizedText } from '#lib/i18n/localized';
 
 export const kingdomStatTypes = ['stability', 'wealth', 'might', 'grace'] as const;
 
+/** Friction cost for changing a kingdom stat to the given value. */
+export function kingdomStatFriction(value: number): number {
+	return Math.abs(value - 3);
+}
+
 export type KingdomStatType = (typeof kingdomStatTypes)[number];
 
 export class KingdomStat {

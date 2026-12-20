@@ -1,5 +1,6 @@
 import type { Locale } from '#lib/i18n/locales';
 import { translate, type LocalizedText } from '#lib/i18n/localized';
+import type { ResourceType } from './resources';
 
 export const officeTypes = [
 	'king',
@@ -25,4 +26,19 @@ export const officeTitleData: Record<OfficeType, LocalizedText> = {
 
 export function getOfficeName(type: OfficeType, locale: Locale): string {
 	return translate(officeTitleData[type], locale);
+}
+
+/** Office responsible for distributing each resource. */
+export const resourceResponsibleOffice: Partial<Record<ResourceType, OfficeType>> = {
+	gold: 'treasurer',
+	power: 'chancellor',
+	strength: 'marshal',
+	faith: 'bishop',
+	intrigue: 'spy'
+};
+
+export function getResponsibleOffice(resource: ResourceType): OfficeType {
+	const office = resourceResponsibleOffice[resource];
+	if (!office) throw new Error(`No responsible office for resource: ${resource}`);
+	return office;
 }

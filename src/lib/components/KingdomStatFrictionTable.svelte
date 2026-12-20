@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import { kingdomStatFriction } from '#lib/models/kingdomstats';
 	import * as css from '#lib/styles';
 
 	const getStyles = css.declare({
@@ -12,13 +13,10 @@
 
 	const styles = getStyles();
 
-	const rows = [
-		{ value: 5, friction: 2 },
-		{ value: 4, friction: 1 },
-		{ value: 3, friction: 0 },
-		{ value: 2, friction: 1 },
-		{ value: 1, friction: 2 }
-	];
+	const rows = [5, 4, 3, 2, 1].map((value) => ({
+		value,
+		friction: kingdomStatFriction(value)
+	}));
 </script>
 
 <script lang="ts">
