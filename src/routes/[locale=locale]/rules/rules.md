@@ -284,9 +284,10 @@ Cada indicador es representa amb un valor numèric entre l'1 (desastre) i el 5
 (excel·lència). A l'inici del joc els indicadors comencen amb un valor neutre de 3, però
 diferents cartes i efectes poden moure'ls en una o altra direcció.
 
-Els indicadors no poden sortir d'aquest rang: els augments per sobre de 5 no tenen cap
-efecte, i les reduccions per sota d'1 desencadenen una {insurrection} (veure
-[](#insurreccions)).
+Els indicadors no poden sortir d'aquest rang: els intents d'augmentar-los per sobre de 5
+desencadenen una {celebration} i els intents de reduir-los per sota d'1 desencadenen una
+{insurrection}; en cap dels dos casos es modifica el valor de l'indicador (veure
+[](#celebracions) i [](#insurreccions)).
 
 ### Efectes sobre la producció
 
@@ -340,26 +341,34 @@ i {grace} a 4. El pas de {stability} de 4 a 5 l'allunya del centre i costa 2; el
 {grace} de 5 a 4 l'acosta i no costa res. La penalització total és de 2.
 ```
 
-Els indicadors tampoc no poden superar el valor màxim de 5. Si un efecte intenta
-augmentar un indicador que ja és a 5, el pas es descarta: l'indicador es manté a 5, no té
-lloc cap efecte i no es paga cap penalització per fricció. Això s'aplica pas a pas: si un
-efecte mou un indicador múltiples vegades o en mou més d'un, els passos que superin el
-màxim no tenen efecte ni cost, però la resta de passos s'apliquen amb normalitat, i el
-cost base de l'efecte es paga igualment.
+Els indicadors tampoc no poden superar el valor màxim de 5. Si un efecte intenta augmentar
+un indicador que ja és a 5, l'indicador es manté a 5 i el pas paga una penalització per
+fricció de 3. En comptes d'alterar el valor de l'indicador, es resoldrà una {celebration}
+tal com s'explica a [](#celebracions). Els increments addicionals del mateix indicador dins
+del mateix efecte s'ignoren: no paguen fricció addicional ni desencadenen cap celebració
+més.
 
 ```example
 El regne té {stability} 5 i {grace} 4. La Marta utilitza una acció que augmenta {stability}
-en 1 i {grace} en 1. L'augment de {stability} no té cap efecte ni comporta fricció, però
-{grace} augmenta a 5 pagant la fricció corresponent (2).
+en 1 i {grace} en 1. L'augment de {stability} paga una fricció de 3 i desencadena una
+{celebration}; {grace} augmenta a 5 pagant la fricció corresponent (2).
 ```
 
-Pel que fa al valor mínim, intentar reduir un indicador que ja és a 1 té la mateixa
-penalització per fricció que passar de 2 a 1 (2 recursos). En comptes d'alterar el valor de
-l'indicador, es resoldrà una {insurrection} tal com s'explica a [](#insurreccions).
+```example
+El regne té {grace} 4. La Marta utilitza un efecte que augmenta {grace} en 3. El pas de 4 a
+5 paga una fricció de 2 i apuja l'indicador a 5; el pas següent intenta superar el màxim,
+així que paga una fricció de 3 i desencadena una {celebration}. El tercer pas s'ignora: no
+té cap cost ni efecte addicionals.
+```
+
+Pel que fa al valor mínim, intentar reduir un indicador que ja és a 1 paga una penalització
+per fricció de 3. En comptes d'alterar el valor de l'indicador, es resoldrà una
+{insurrection} tal com s'explica a [](#insurreccions). Les reduccions addicionals del mateix
+indicador dins del mateix efecte s'ignoren, igual que en el cas del màxim.
 
 ```example
 El regne té {wealth} 1. La Dària utilitza un efecte que redueix {wealth} en 1. Com que
-intenta baixar per sota del mínim, haurà de pagar una penalització per fricció de 2
+intenta baixar per sota del mínim, haurà de pagar una penalització per fricció de 3
 recursos i, en comptes de reduir {wealth}, es resoldrà una {insurrection}.
 ```
 
@@ -1519,14 +1528,45 @@ Si el {king} era l'únic membre del regne no cal resoldre el duel: si el seu her
 forma part del regne, seguirà sent {king} automàticament; si ha estat expulsat, el regne
 es disol i deixa d'existir.
 
+### Celebracions
+
+Cada vegada que un {kingdom-stat} anés a augmentar-se per sobre el seu valor màxim (5), en
+comptes d'alterar el seu valor es produirà una {celebration} al regne. Si un mateix efecte
+intenta superar el màxim en més d'un indicador alhora, es produirà una única {celebration},
+que tindrà en compte tots els indicadors implicats.
+
+Quan es produeixi una {celebration}, el {king} perd {infamy 1}. Si el càrrec responsable del
+recurs vinculat a l'{kingdom-stat} que ha desencadenat la celebració està assignat, el seu
+titular també perd {infamy 1}. Si la celebració ha estat desencadenada per més d'un
+indicador, això s'aplica a cadascun dels càrrecs responsables implicats:
+
+- {stability-label} → {power-label} → {chancellor}
+- {wealth-label} → {gold-label} → {treasurer}
+- {might-label} → {strength-label} → {marshal}
+- {grace-label} → {faith-label} → {bishop}
+
+L'{spy} no perd infàmia per celebracions, ja que cap {kingdom-stat} no hi està vinculat.
+
+Els jugadors que no tinguin infàmia no es veuen afectats. Si el {king} també és el titular
+del càrrec responsable, o si un mateix jugador n'és responsable a través de més d'un
+indicador, perd {infamy 1} en total per la celebració.
+
+Si un mateix efecte desencadena una celebració i una {insurrection}, la celebració es resol
+primer, de manera que l'infàmia guanyada per la insurrecció no pot ser eliminada per la
+celebració.
+
 ### Insurreccions
 
 Cada vegada que un {kingdom-stat} anés a reduir-se per sota el seu valor mínim (1), en comptes
-d'alterar el seu valor es produirà una {insurrection} al regne.
+d'alterar el seu valor es produirà una {insurrection} al regne. Si un mateix efecte intenta
+reduir per sota del mínim més d'un indicador alhora, es produirà una única {insurrection},
+que tindrà en compte tots els indicadors implicats.
 
 Quan es produeixi una {insurrection}, el {king} guanya {infamy 1}. Si el càrrec
 responsable del recurs vinculat a l'{kingdom-stat} que ha desencadenat la insurrecció
-està assignat, el seu titular també guanya {infamy 1}:
+està assignat, el seu titular també guanya {infamy 1}. Si la insurrecció ha estat
+desencadenada per més d'un indicador, això s'aplica a cadascun dels càrrecs responsables
+implicats:
 
 - {stability-label} → {power-label} → {chancellor}
 - {wealth-label} → {gold-label} → {treasurer}
@@ -1536,7 +1576,8 @@ està assignat, el seu titular també guanya {infamy 1}:
 L'{spy} no rep infàmia per insurreccions, ja que cap {kingdom-stat} no hi està vinculat.
 
 Per resoldre-la, llançar 2 daus de 6 cares; considerar cada resultat per sobre del valor objectiu
-com un èxit. El valor objectiu és igual al número d'{kingdom-stats} amb valor 1. Determinar els
+com un èxit. El valor objectiu és igual al número d'{kingdom-stats} amb valor 1, de manera que una
+insurrecció desencadenada per més d'un indicador alhora pot ser més perillosa. Determinar els
 efectes de la insurrecció a la taula següent:
 
 ```insurrectionTable

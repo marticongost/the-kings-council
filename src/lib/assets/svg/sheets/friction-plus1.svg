@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   viewBox="0 0 1299.0684 1245.3988"
+   id="svg2"
+   sodipodi:docname="friction-plus1.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   width="1299.0682"
+   height="1245.3987"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2">
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#b5a796;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#8a7866;stop-opacity:1;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="radialGradient2"
+       cx="595.08398"
+       cy="599.55072"
+       fx="595.08398"
+       fy="599.55072"
+       r="595.08398"
+       gradientTransform="matrix(1.5023488,0,0,0.99781837,-243.93206,25.708701)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <sodipodi:namedview
+     id="namedview2"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.29934187"
+     inkscape:cx="-167.0331"
+     inkscape:cy="434.28606"
+     inkscape:window-width="3072"
+     inkscape:window-height="1227"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2"
+     showgrid="false" />
+  <path
+     id="path1"
+     style="fill:url(#radialGradient2);stroke:#b0a58c;stroke-width:55.323;stroke-dasharray:none;stroke-opacity:1"
+     d="M 652.41558,30.165801 27.661501,300.70578 V 1217.7372 H 1271.4067 V 300.70578 Z"
+     sodipodi:nodetypes="cccccc" />
+  <path
+     d="m 873.45999,875.71188 -91.821,-265.98258 c -1.77822,-4.74039 -5.92379,-7.70209 -11.25585,-7.70209 h -71.08635 c 17.18014,-14.21758 28.43561,-36.72736 27.84116,-61.01621 -1.18348,-40.28354 -33.76534,-73.4563 -74.04845,-75.2334 -43.83731,-1.77829 -79.97262,33.17316 -79.97262,77.0105 0,23.69597 10.66422,45.02113 27.84154,59.23911 h -71.67925 c -4.73993,0 -9.47802,2.9617 -11.25585,7.70169 l -92.41264,265.98298 c -2.9621,7.70198 2.9616,15.99337 11.25585,15.99337 h 425.33518 c 8.29425,-0.59248 14.21795,-8.29366 11.25585,-15.99337 z M 649.53606,510.20782 c 17.77177,0 32.58147,14.21759 32.58147,32.58146 0,18.36388 -14.8097,31.98936 -32.58147,31.98936 -17.77169,0 -32.58137,-14.21758 -32.58137,-32.58146 0,-18.36388 14.80968,-31.98936 32.58137,-31.98936"
+     style="fill:#ffffff;stroke-width:0.493657"
+     id="path2" />
+</svg>

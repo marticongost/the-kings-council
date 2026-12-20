@@ -271,8 +271,9 @@ Each stat is represented by a numeric value between 1 (disaster) and 5 (excellen
 start of the game the stats begin with a neutral value of 3, but different cards and effects
 can move them in one direction or another.
 
-Stats cannot leave this range: increases above 5 have no effect, and reductions below 1
-trigger an {insurrection} (see [](#insurreccions)).
+Stats cannot leave this range: attempts to increase them above 5 trigger a {celebration},
+and attempts to reduce them below 1 trigger an {insurrection}; in neither case does the
+stat's value change (see [](#celebracions) and [](#insurreccions)).
 
 ### Effects on production #efectes-sobre-la-produccio
 
@@ -326,24 +327,32 @@ penalty is 2.
 ```
 
 Stats also cannot exceed the maximum value of 5. If an effect tries to increase a stat that
-is already at 5, the step is discarded: the stat stays at 5, no effect takes place and no
-friction penalty is paid. This applies step by step: if an effect moves a stat multiple
-times or moves more than one, the steps that exceed the maximum have no effect and no cost,
-but the remaining steps apply normally, and the base cost of the effect is paid regardless.
+is already at 5, the stat stays at 5 and the step pays a friction penalty of 3. Instead of
+altering the stat's value, a {celebration} will be resolved as explained in
+[](#celebracions). Additional increases to the same stat within the same effect are ignored:
+they pay no additional friction and trigger no further celebration.
 
 ```example
-The kingdom has {stability} 5 and {grace} 4. Marta uses an action that increases
-{stability} by 1 and {grace} by 1. The increase in {stability} has no effect and incurs no
-friction, but {grace} increases to 5, paying the corresponding friction (2).
+The kingdom has {stability} 5 and {grace} 4. Marta uses an action that increases {stability}
+by 1 and {grace} by 1. The increase in {stability} pays a friction of 3 and triggers a
+{celebration}; {grace} increases to 5, paying the corresponding friction (2).
 ```
 
-As for the minimum value, trying to reduce a stat that is already at 1 has the same friction
-penalty as going from 2 to 1 (2 resources). Instead of altering the stat's value, an
-{insurrection} will be resolved as explained in [](#insurreccions).
+```example
+The kingdom has {grace} 4. Marta uses an effect that increases {grace} by 3. The step from 4
+to 5 pays a friction of 2 and raises the stat to 5; the next step attempts to exceed the
+maximum, so it pays a friction of 3 and triggers a {celebration}. The third step is ignored:
+it has no additional cost or effect.
+```
+
+As for the minimum value, trying to reduce a stat that is already at 1 pays a friction
+penalty of 3. Instead of altering the stat's value, an {insurrection} will be resolved as
+explained in [](#insurreccions). Additional reductions to the same stat within the same
+effect are ignored, as with the maximum.
 
 ```example
 The kingdom has {wealth} 1. Dària uses an effect that reduces {wealth} by 1. Since it tries
-to go below the minimum, she will have to pay a friction penalty of 2 resources and,
+to go below the minimum, she will have to pay a friction penalty of 3 resources and,
 instead of reducing {wealth}, an {insurrection} will be resolved.
 ```
 
@@ -1458,14 +1467,44 @@ If the {king} was the only member of the kingdom, there is no need to resolve th
 their heir is still part of the kingdom, they will automatically remain {king}; if they have
 been expelled, the kingdom dissolves and ceases to exist.
 
+### Celebrations #celebracions
+
+Every time a {kingdom-stat} would be increased above its maximum value (5), instead of
+altering its value a {celebration} will occur in the kingdom. If the same effect attempts to
+exceed the maximum in more than one stat at once, a single {celebration} will occur, taking
+all the stats involved into account.
+
+When a {celebration} occurs, the {king} loses {infamy 1}. If the office responsible for the
+resource linked to the {kingdom-stat} that triggered the celebration is assigned, its holder
+also loses {infamy 1}. If the celebration was triggered by more than one stat, this applies
+to each of the responsible offices involved:
+
+- {stability-label} → {power-label} → {chancellor}
+- {wealth-label} → {gold-label} → {treasurer}
+- {might-label} → {strength-label} → {marshal}
+- {grace-label} → {faith-label} → {bishop}
+
+The {spy} does not lose infamy for celebrations, since no {kingdom-stat} is linked to them.
+
+Players with no infamy are unaffected. If the {king} is also the holder of the responsible
+office, or if the same player is responsible through more than one stat, they lose {infamy 1}
+in total for the celebration.
+
+If the same effect triggers both a celebration and an {insurrection}, the celebration is
+resolved first, so that the infamy gained from the insurrection cannot be removed by the
+celebration.
+
 ### Insurrections #insurreccions
 
 Every time a {kingdom-stat} would be reduced below its minimum value (1), instead of altering
-its value an {insurrection} will occur in the kingdom.
+its value an {insurrection} will occur in the kingdom. If the same effect attempts to reduce
+more than one stat below the minimum at once, a single {insurrection} will occur, taking all
+the stats involved into account.
 
 When an {insurrection} occurs, the {king} gains {infamy 1}. If the office responsible for the
 resource linked to the {kingdom-stat} that triggered the insurrection is assigned, its holder
-also gains {infamy 1}:
+also gains {infamy 1}. If the insurrection was triggered by more than one stat, this applies
+to each of the responsible offices involved:
 
 - {stability-label} → {power-label} → {chancellor}
 - {wealth-label} → {gold-label} → {treasurer}
@@ -1475,8 +1514,9 @@ also gains {infamy 1}:
 The {spy} does not receive infamy for insurrections, since no {kingdom-stat} is linked to them.
 
 To resolve it, roll 2 six-sided dice; consider each result above the target value as a
-success. The target value is equal to the number of {kingdom-stats} with a value of 1.
-Determine the effects of the insurrection in the following table:
+success. The target value is equal to the number of {kingdom-stats} with a value of 1, so an
+insurrection triggered by more than one stat at once can be more dangerous. Determine the
+effects of the insurrection in the following table:
 
 ```insurrectionTable
 

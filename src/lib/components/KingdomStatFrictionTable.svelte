@@ -13,10 +13,14 @@
 
 	const styles = getStyles();
 
-	const rows = [5, 4, 3, 2, 1].map((value) => ({
-		value,
-		friction: kingdomStatFriction(value)
-	}));
+	const rows = [
+		{ value: '> 5', friction: kingdomStatFriction(6) },
+		...[5, 4, 3, 2, 1].map((value) => ({
+			value: String(value),
+			friction: kingdomStatFriction(value)
+		})),
+		{ value: '< 1', friction: kingdomStatFriction(0) }
+	];
 </script>
 
 <script lang="ts">

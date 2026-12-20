@@ -37,6 +37,7 @@ export const keywords = {
 	'succession-struggle': { ca: 'lluita per la successió', en: 'succession struggle' },
 	augments: { ca: 'Augmenta', en: 'Increase' },
 	insurrection: { ca: 'Insurrecció', en: 'Insurrection' },
+	celebration: { ca: 'Celebració', en: 'Celebration' },
 	'execution-phase': { ca: "Fase d'execució", en: 'Execution phase' },
 	'playing-order': { ca: 'Ordre de joc', en: 'Playing order' },
 	'kingdom-member': undefined,
