@@ -9,8 +9,8 @@ export default {
 			type: 'reaction',
 			trigger: 'whenRevealed',
 			effects: {
-				ca: 'El {king} escull una de les lleis de la {laws-pool} i la posa en joc (sense {vote}). Robar una nova {law} i afegir-la a la {laws-pool}.',
-				en: 'The {king} chooses one of the laws from the {laws-pool} and puts it into play (without {vote}). Draw a new {law} and add it to the {laws-pool}.'
+				ca: 'El {king} escull una de les lleis de la {laws-row} i la posa en joc (sense {vote}).',
+				en: 'The {king} chooses one of the laws from the {laws-row} and puts it into play (without {vote}).'
 			}
 		}
 	]

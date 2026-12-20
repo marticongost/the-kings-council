@@ -8,8 +8,8 @@ export default {
 			title: { ca: 'Proposar llei', en: 'Propose a law' },
 			cost: { power: 1 },
 			effects: {
-				ca: 'Sotmetre una llei de la fila a {vote}.',
-				en: 'Submit a law from the row to a {vote}.'
+				ca: 'Sotmetre una llei de la {laws-row} a {vote}.',
+				en: 'Submit a law from the {laws-row} to a {vote}.'
 			}
 		},
 		{

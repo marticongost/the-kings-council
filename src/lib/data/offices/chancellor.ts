@@ -31,8 +31,8 @@ export default {
 			type: 'action',
 			cost: { power: 1 },
 			effects: {
-				ca: 'Escull: a) Robar i afegir una {law} a la fila, descartar una carta de la fila b) Repetir la {vote} per una {law} en vigor, i descartar-la si fracassa.',
-				en: 'Choose: a) add a drawn {law} to the row, discard a row card; b) repeat the {vote} for an active {law}, discard it on failure.'
+				ca: "Escull: a) Robar una {law} i intercanviar-la per una de la fila (descartar-ne una); b) Repetir la {vote} d'una {law} en vigor; descartar-la si fracassa.",
+				en: "Choose: a) draw a {law} and swap it with one in the row (discard either); b) repeat a law's {vote}; discard on failure."
 			}
 		}
 	]

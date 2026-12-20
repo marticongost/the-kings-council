@@ -162,6 +162,7 @@
 	import IndependentPlayersPanel from './IndependentPlayersPanel.svelte';
 	import KeyboardCues from './KeyboardCues.svelte';
 	import KingdomPanel from './KingdomPanel.svelte';
+	import LawRow from './LawRow.svelte';
 	import { KeyboardController } from './keyboard.svelte';
 	import PlanModal from './PlanModal.svelte';
 	import { PlanController, providePlans } from './plans.svelte';
@@ -400,22 +401,7 @@
 							</Counter>
 						</div>
 						<TurnOrderList {simulator} />
-						<CardZone
-							{simulator}
-							cards={simulator.laws}
-							zone={{ kind: 'laws' }}
-							label={t('Lleis disponibles', 'Available laws')}
-							emptyLabel={t('No hi ha lleis disponibles', 'No laws available')}
-							columns={3}
-						>
-							{#snippet actions()}
-								<IconButton
-									src="ui/refill.svg"
-									label={t('Reomple les lleis', 'Refill the laws')}
-									onclick={() => simulator.refillLaws()}
-								/>
-							{/snippet}
-						</CardZone>
+						<LawRow {simulator} />
 						<CardZone
 							{simulator}
 							cards={simulator.market}

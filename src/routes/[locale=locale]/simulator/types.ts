@@ -113,6 +113,12 @@ export interface CardRef {
 	cardId: string;
 }
 
+/** A law in the law row, with its fixed slot until the row is renewed. */
+export interface LawRef extends CardRef {
+	/** Position in the row, from 0 (leftmost) to row size - 1 (rightmost). */
+	slot: number;
+}
+
 /**
  * A face-down pile: one per card type, except goals, which split between collective and
  * personal objectives. Visible and hidden assets share a single pile.
@@ -372,6 +378,8 @@ export interface SimulatorSnapshot {
 	players: Array<SerializedPlayer>;
 	kingdoms: Array<SerializedKingdom>;
 	laws: Array<string>;
+	/** Row slot of each law in `laws`. Older snapshots omit it and receive sequential slots. */
+	lawSlots?: Array<number>;
 	market: Array<string>;
 	decks: Record<DeckId, Array<string>>;
 	discards: Record<DeckId, Array<string>>;

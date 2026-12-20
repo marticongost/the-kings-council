@@ -134,8 +134,9 @@ preparar el mercat d'actius, robant d'aquest piló.
 
 ## 10. Preparar la fila de lleis
 
-Reunir les cartes de {law} en un piló. Remenar el piló, robar 3 cartes i disposar les
-cartes en fila a l'espai dedicat del taulell.
+Reunir les cartes de {law} en un piló i remenar-lo. Preparar l'única {laws-row} compartida
+per tots els jugadors i regnes, tal com s'explica a la secció [Lleis](#lleis): la seva mida
+depèn del nombre de jugadors i les seves caselles s'omplen d'esquerra a dreta.
 
 ## 11. Preparar les piles de destí #prepare-fate-deck
 
@@ -478,15 +479,71 @@ que ja tenia) i quedar-se'n només quatre.
 La forma principal d'adquirir actius és la {assets-bid}, que es descriu a una secció
 posterior.
 
-#### Lleis
+#### Lleis #lleis
 
 Les lleis són propostes legislatives que, de ser aprovades, canvien un o més aspectes del
 joc.
 
-Al principi del joc, les cartes de llei s'apilen i barregen en una baralla, i se'n
-roben 3, col·locant-les a la {laws-pool}. Durant el joc, els jugadors podran prendre part
-en {votes} per intentar instaurar una de les lleis de la fila, tal i com s'explica a
-la secció [](#voting).
+Al principi del joc, les cartes de llei s'apilen i barregen en una única baralla de lleis
+compartida per tots els regnes. També hi ha una única {laws-row}, compartida per tots els
+jugadors i regnes; conté un nombre de lleis que depèn del nombre de jugadors (excloent el
+director de joc):
+
+| Jugadors | Mida de la fila | Caselles de caducitat | Caselles amb recàrrec |
+| -------: | --------------: | --------------------: | --------------------- |
+|      4–5 |               3 |          1 (esquerra) | +1 (dreta)            |
+|      6–8 |               4 |          2 (esquerra) | +1, +2 (dreta)        |
+|     9–11 |               5 |          2 (esquerra) | +1, +2 (dreta)        |
+|      12+ |               6 |          3 (esquerra) | +1, +2, +3 (dreta)    |
+
+La fila es llegeix d'esquerra a dreta. Les caselles de l'esquerra són **caselles de
+caducitat**; les de la dreta tenen un **recàrrec de poder** per sotmetre la seva llei a
+{vote}. Si la fila té un nombre senar de caselles, la casella central no té ni caducitat ni
+recàrrec. Durant el joc, els jugadors podran prendre part en {votes} per intentar instaurar
+una de les lleis de la fila, tal com s'explica a la secció [](#voting). Qualsevol llei de la
+fila es pot proposar sigui quina sigui la seva casella; la casella només afecta el recàrrec i
+si la llei caduca al final del torn.
+
+```example
+En una partida de 6 jugadors la fila de lleis té 4 caselles:
+
+[caduca] [caduca] [+1 poder] [+2 poder]
+
+Una llei a la casella de més a la dreta costa 1 + 2 = 3 de poder per proposar; una llei en
+una casella de caducitat costa 1 de poder. Si no es proposa cap llei durant el torn, al final
+del torn es descarten les lleis de les dues caselles de l'esquerra, les dues lleis restants
+es mouen cap a l'esquerra i es roben dues lleis noves per a les dues caselles de la dreta.
+```
+
+##### Renovar la fila de lleis #renewing-laws
+
+- **Sense reompliment immediat.** Sotmetre una llei a votació o retirar-la de la fila no roba
+  cap substitució durant el torn. La seva casella roman buida fins al final del torn. Això
+  limita el ritme amb què entren lleis noves en joc i evita que una llei acabada de robar
+  sorprengui els jugadors durant el mateix torn. Un efecte que robi o intercanviï una llei
+  explícitament, com les _Maniobres polítiques_ del {chancellor}, es resol igualment tal com
+  s'indica i col·loca la llei intercanviada a la mateixa casella.
+- **Final del torn.** Descartar totes les lleis que encara ocupin una casella de caducitat. A
+  continuació, compactar les lleis restants cap a l'esquerra, conservant-ne l'ordre relatiu, i
+  robar lleis noves de la baralla de lleis per afegir-les a l'extrem dret de la fila fins que
+  assoleixi la seva mida. Les lleis noves entren, doncs, a les caselles més cares sempre que
+  la fila encara tingui prou lleis antigues; si la fila està molt buida, omplen les caselles
+  restants fins a assolir-ne la mida.
+- **Reciclatge de la baralla de lleis.** Les votacions fracassades, les lleis vetades, les
+  lleis descartades de la fila, les lleis revocades i les lleis descartades per les crisis
+  van a la pila de descarts de lleis. Quan la baralla de lleis s'esgota, es barreja la pila
+  de descarts de lleis per formar-ne una de nova. Les lleis en vigor no formen part de la
+  pila de descarts de lleis. Si encara no hi ha prou cartes, es deixen buides les caselles
+  restants.
+
+##### Lleis en vigor #laws-in-force
+
+Cada regne té la seva pròpia **àrea de lleis en vigor** al taulell, separada de la
+{laws-row} compartida. Quan una llei s'aprova, col·locar la seva carta boca amunt a l'àrea de
+lleis en vigor del regne del jugador que l'ha proposada (el regne dels membres del qual han
+votat). La carta hi roman mentre la llei estigui en vigor; no es col·loca mai al cofre d'un
+jugador ni torna a la fila de lleis. Si una llei es revoca o es descarta de l'àrea de lleis
+en vigor, col·locar la seva carta a la pila de descarts de lleis.
 
 ##### Lleis de privilegi {augments}
 
@@ -496,7 +553,7 @@ capacitat constant no té cap efecte per si sola: la resta de capacitats de la l
 consideren una extensió de la carta d'aquest càrrec.
 
 És el jugador que ostenta el càrrec indicat al regne qui pot activar aquestes
-capacitats. La carta de la llei, però, roman a l'espai de lleis en vigor del regne i no
+capacitats. La carta de la llei, però, roman a l'àrea de lleis en vigor del regne i no
 es trasllada al cofre del jugador: així es pot revocar o comptar per objectius, i només
 el càrrec del regne que va aprovar la llei en rep els beneficis (el mateix càrrec en un
 altre regne no obté les seves capacitats).
@@ -662,8 +719,8 @@ les seves possessions, incloent:
 dels demés jugadors en tot moment, incloent les cartes de casa, els càrrecs i els actius
 amb fons clar.
 
-Les cartes d'esdeveniment en curs i les lleis en vigor o a la fila de lleis es situen
-als espais comuns (davant de la pantalla), i com a tal, són visibles.
+Les cartes d'esdeveniment en curs, la {laws-row} i l'àrea de lleis en vigor de cada regne es
+situen als espais comuns (davant de les pantalles) i, com a tal, són visibles.
 
 Els jugadors són lliures de preguntar als demés sobre les seves possessions, i de
 respondre amb la veritat, mentir o guardar silenci - però no poden ensenyar físicament
@@ -823,16 +880,25 @@ per decidir si una {law} concreta entra en vigor.
 ### Sotmetre una llei a votació
 
 Diferents capacitats i efectes del joc permeten "sotmetre una llei a {vote}" - incloent la
-capacitat comuna _Proposar llei_. La votació es resol en el mateix moment en què s'executa
-la capacitat que la sotmet a votació.
+capacitat comuna _Proposar llei_. Només un jugador que pertanyi a un regne pot proposar una
+llei; un jugador sense regne no pot usar _Proposar llei_ ni sotmetre una llei a votació,
+llevat que una carta ho indiqui explícitament. El {jester} no pot proposar ni votar lleis.
+Quan una llei es proposa des de la {laws-row}, cal afegir el recàrrec de la casella que ocupa
+al cost de la capacitat, en {power}. Una llei en una casella de caducitat, o a la casella
+central d'una fila de mida senar, no té recàrrec. La votació es resol en el mateix moment en
+què s'executa la capacitat que la sotmet a votació.
 
 ### Votar una llei
 
 Quan s'executi una capacitat que sotmeti una llei a {vote}, cal seguir els següents passos:
 
+- La votació té lloc entre els membres del regne del jugador que proposa la llei. Només
+  aquests jugadors hi poden prendre part; els jugadors d'altres regnes i els jugadors sense
+  regne no són elegibles per votar.
 - El jugador actiu escull una de les lleis de la fila i en llegeix el títol i els efectes en veu alta:
   aquesta serà la llei que serà sotmesa a votació
-- Els jugadors s'alternen en ordre invers de joc per prendre part en la votació:
+- Els membres del regne del jugador que proposa la llei s'alternen en ordre invers de joc per
+  prendre part en la votació:
   - Si vol participar-hi, el jugador gasta una quantitat de {power} i
     l'assigna a una pila corresponent a la seva opció preferida ("a favor" o
     "en contra")
@@ -845,7 +911,8 @@ Un cop recollits els vots de tots els jugadors elegibles es determina el resulta
 votació:
 
 - **A favor**: si l'opció "a favor" ha acumulat més {power} que l'opció "en contra", la
-  carta de llei entra en joc i s'apliquen els seus efectes. Moure-la a la fila de lleis vigents, per recordar que està en vigor.
+  carta de llei entra en joc i s'apliquen els seus efectes. Col·locar-la a l'àrea de lleis en
+  vigor del regne del jugador que l'ha proposada (vegeu [](#laws-in-force)).
   Una mateixa llei no pot estar en vigor més d'un cop en un mateix regne: si ja hi és, la
   còpia addicional es descarta sense efecte.
 - **En contra**: Si l'opció "en contra" supera els vots de l'opció "a favor", la votació fracassa
@@ -853,11 +920,12 @@ votació:
 - **Empat**: si les opcions "a favor" i "en contra" tenen exactament els mateixos vots, el {king}
   decideix quina de les opcions guanya.
 
-Independentment de quina opció hagi guanyat), tot el {power} gastat pels jugadors es perd i torna
+Independentment de quina opció hagi guanyat, tot el {power} gastat pels jugadors es perd i torna
 a la reserva.
 
-A continuació, desplaçar totes les lleis de la fila cap a l'esquerra, robar una nova carta de llei
-i situar-la a l'extrem dret de la fila.
+Quan la llei s'aprova, col·locar-la a l'àrea de lleis en vigor del regne del jugador que
+l'ha proposada; quan fracassa, descartar-la. En tots dos casos, la seva casella roman buida
+fins al final del torn i no es roba cap substitució ara (vegeu [](#lleis)).
 
 ## Complots
 
@@ -1491,7 +1559,8 @@ d'acceptar els daus tal com hagin quedat i aplicar el resultat de la insurrecci�
 
 Els jugadors que no pertanyen a cap regne es tracten conjuntament com un regne anònim a
 efectes de l'[ordre de joc](#kingdom-playing-order) i de la [fase de destí](#fate-phase),
-però no tenen {king} ni {kingdom-stats}.
+però no tenen {king} ni {kingdom-stats}. No poden proposar lleis ni prendre part en les
+votacions de lleis (vegeu [](#voting)).
 
 Les crisis que depenen d'un {kingdom-stat} per establir el seu repte no es poden resoldre
 sense regne: en revelar-se per a aquest grup, la carta es descarta i se substitueix per
@@ -1838,6 +1907,10 @@ Jordi, per la seva banda, escull guanyar {power 2} i {faith 1}.
 Abans de tancar el torn, cada jugador retorna a la reserva general l'excés de recursos
 per sobre de 8 de cada tipus, excepte el {prestige} i l'{infamy} (vegeu
 [](#resource-cap)).
+
+A continuació, renovar la {laws-row}: descartar les lleis de les seves caselles de
+caducitat, compactar les lleis restants cap a l'esquerra i robar lleis noves fins que la
+fila assoleixi la seva mida (vegeu [](#lleis)).
 
 Si el torn actual no és l'últim, la partida continua:
 

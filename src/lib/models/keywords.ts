@@ -32,7 +32,7 @@ export const keywords = {
 	'kingdom-stats': { ca: 'indicadors del regne', en: 'kingdom stats' },
 	'assets-bid': { ca: "subhasta d'actius", en: 'assets bid' },
 	'assets-market': { ca: "mercat d'actius", en: 'assets market' },
-	'laws-pool': { ca: 'fila de lleis', en: 'law row' },
+	'laws-row': { ca: 'fila de lleis', en: 'law row' },
 	exhausted: { ca: 'exhaurida', en: 'exhausted' },
 	'succession-struggle': { ca: 'lluita per la successió', en: 'succession struggle' },
 	augments: { ca: 'Augmenta', en: 'Increase' },

@@ -11,6 +11,7 @@ import { ConcreteCapability, type CapabilityType } from '#lib/models/capabilitie
 import { CardCapability } from '#lib/models/cardcapabilities';
 import { type Card, type Crisis, type CardType } from '#lib/models/cards';
 import { maxTurn, minTurn } from '#lib/models/turns';
+import { lawExpirationSlotCount, lawRowSize } from '#lib/models/lawrow';
 import { getKingdomStat, kingdomStatTypes, type KingdomStatType } from '#lib/models/kingdomstats';
 import { officeTypes, type OfficeType } from '#lib/models/offices';
 import { getResource } from '#lib/models/resources';
@@ -72,6 +73,7 @@ import {
 	type DrawnCrisisToken,
 	type DeckId,
 	type KingdomState,
+	type LawRef,
 	type LawVote,
 	type PlanListId,
 	type PlayerPlan,
@@ -88,7 +90,7 @@ import {
 
 export const simulatorStorageKey = 'the-kings-council:simulator:v1';
 
-const snapshotVersion = 11;
+const snapshotVersion = 12;
 
 /** Snapshot version in which the crisis bag became per crisis instead of per turn. */
 const crisisBagVersion = 11;
@@ -106,7 +108,7 @@ const maxHistoryEntries = 50;
 interface GameStateCopy {
 	players: Array<PlayerState>;
 	kingdoms: Array<KingdomState>;
-	laws: Array<CardRef>;
+	laws: Array<LawRef>;
 	market: Array<CardRef>;
 	decks: Record<DeckId, Array<CardRef>>;
 	discards: Record<DeckId, Array<CardRef>>;
@@ -151,6 +153,8 @@ function copyProduction(production: ProductionState): ProductionState {
 function copyGameState(state: GameStateCopy): GameStateCopy {
 	const copyRefs = (refs: ReadonlyArray<CardRef>) =>
 		refs.map((ref) => ({ uid: ref.uid, cardId: ref.cardId }));
+	const copyLawRefs = (refs: ReadonlyArray<LawRef>) =>
+		refs.map((ref) => ({ uid: ref.uid, cardId: ref.cardId, slot: ref.slot }));
 	const copyDecks = (decks: Readonly<Record<DeckId, Array<CardRef>>>) => {
 		const copy = {} as Record<DeckId, Array<CardRef>>;
 		for (const deckId of deckIds) copy[deckId] = copyRefs(decks[deckId]);
@@ -199,7 +203,7 @@ function copyGameState(state: GameStateCopy): GameStateCopy {
 			cards: copyRefs(kingdom.cards),
 			fateDeck: copyRefs(kingdom.fateDeck)
 		})),
-		laws: copyRefs(state.laws),
+		laws: copyLawRefs(state.laws),
 		market: copyRefs(state.market),
 		decks: copyDecks(state.decks),
 		discards: copyDecks(state.discards),
@@ -441,6 +445,20 @@ function normalizeRefs(
 		refs.push({ uid: makeUid(), cardId: card.id });
 	}
 	return refs;
+}
+
+/** Restores law cards together with their row slots, assigning sequential slots if missing. */
+function normalizeLawRefs(value: unknown, slots: unknown, locale: Locale): Array<LawRef> {
+	const refs = normalizeRefs(value, locale, 'law');
+	const rawSlots = Array.isArray(slots) ? slots : [];
+	const used: Array<number> = [];
+	const laws = refs.map((ref, index) => {
+		let slot = Math.max(0, Math.floor(asNumber(rawSlots[index], index)));
+		while (used.includes(slot)) slot += 1;
+		used.push(slot);
+		return { uid: ref.uid, cardId: ref.cardId, slot };
+	});
+	return laws.sort((a, b) => a.slot - b.slot);
 }
 
 /** Builds one pile per deck, merging the split asset piles of older snapshots. */
@@ -708,7 +726,7 @@ export class SimulatorState {
 	ready = $state(false);
 	players = $state<Array<PlayerState>>([]);
 	kingdoms = $state<Array<KingdomState>>([]);
-	laws = $state<Array<CardRef>>([]);
+	laws = $state<Array<LawRef>>([]);
 	market = $state<Array<CardRef>>([]);
 	decks = $state<Record<DeckId, Array<CardRef>>>(emptyDeckRecord(() => []));
 	discards = $state<Record<DeckId, Array<CardRef>>>(emptyDeckRecord(() => []));
@@ -977,6 +995,7 @@ export class SimulatorState {
 	private changeTurn(turn: number): void {
 		this.turn = turn;
 		for (const kingdom of this.kingdoms) this.returnCrisisTokens(kingdom);
+		this.advanceLawRow();
 	}
 
 	// Players
@@ -2378,7 +2397,14 @@ export class SimulatorState {
 			}
 
 			sourceCards.splice(index, 1);
-			targetCards.push(ref);
+			if (target.kind === 'laws') {
+				let slot = 0;
+				while (this.laws.some((law) => law.slot === slot)) slot += 1;
+				this.laws.push({ uid: ref.uid, cardId: ref.cardId, slot });
+				this.laws.sort((a, b) => a.slot - b.slot);
+			} else {
+				targetCards.push({ uid: ref.uid, cardId: ref.cardId });
+			}
 		});
 	}
 
@@ -2566,24 +2592,66 @@ export class SimulatorState {
 	}
 
 	/**
-	 * Fills the available laws back up to two laws plus one more for every
-	 * three players, drawing from the laws deck. When the deck runs out, its
-	 * discard pile is shuffled back into the deck first.
+	 * Compacts and fills the law row to its target size without expiring any law.
+	 * Unlike end-of-turn renewal, this is a manual sandbox helper and setup routine.
 	 */
 	refillLaws(): void {
-		const target = 2 + Math.floor(this.players.length / 3);
-		const missing = Math.max(0, target - this.laws.length);
-		if (missing === 0) return;
+		const target = lawRowSize(this.players.length);
 
 		this.transaction(this.text('Reomple les lleis', 'Refill the laws'), () => {
-			this.laws.push(...this.drawFromDeck('law', missing));
+			this.fillLawRow(target);
 		});
+	}
+
+	/**
+	 * Renews the law row at the end of the turn: discards expiration slots, compacts the
+	 * remaining laws to the left and fills the right end with newly drawn laws.
+	 */
+	advanceLawRow(): void {
+		const target = lawRowSize(this.players.length);
+		const expirationCount = lawExpirationSlotCount(target);
+
+		this.transaction(this.text('Avança la fila de lleis', 'Advance the law row'), () => {
+			const remaining: Array<LawRef> = [];
+			for (const ref of this.laws) {
+				if (ref.slot < expirationCount) {
+					this.discards.law.push({ uid: ref.uid, cardId: ref.cardId });
+				} else {
+					remaining.push(ref);
+				}
+			}
+			this.laws = remaining.sort((a, b) => a.slot - b.slot);
+			this.fillLawRow(target);
+		});
+	}
+
+	/**
+	 * Compacts the laws to the left and fills the row to `target`, discarding any excess
+	 * from the right if the row shrank. New laws are added on the right end.
+	 */
+	private fillLawRow(target: number): void {
+		const sorted = [...this.laws].sort((a, b) => a.slot - b.slot);
+		const kept = sorted
+			.slice(0, target)
+			.map((ref, index) => ({ uid: ref.uid, cardId: ref.cardId, slot: index }));
+		for (const ref of sorted.slice(target)) {
+			this.discards.law.push({ uid: ref.uid, cardId: ref.cardId });
+		}
+
+		const missing = Math.max(0, target - kept.length);
+		const drawn = this.drawFromDeck('law', missing).map((ref, offset) => ({
+			uid: ref.uid,
+			cardId: ref.cardId,
+			slot: kept.length + offset
+		}));
+		this.laws = [...kept, ...drawn];
 	}
 
 	/**
 	 * Resolves a vote on a law from the laws row. Every member of the kingdom spends the
 	 * power and favour committed, and the law either joins the kingdom's cards or is
-	 * discarded. Returns whether the law passed.
+	 * discarded. Its slot is left empty until the end of the turn. Returns whether the
+	 * law passed.
 	 */
 	resolveLawVote(kingdomId: string, lawUid: string, votes: Array<LawVote>): boolean {
 		const kingdom = this.kingdoms.find((candidate) => candidate.id === kingdomId);
@@ -2627,8 +2695,8 @@ export class SimulatorState {
 					player.resources.favour -= vote.favour;
 				}
 
-				if (passed) kingdom.cards.push(ref);
-				else this.discards[deckIdOf(card)].push(ref);
+				if (passed) kingdom.cards.push({ uid: ref.uid, cardId: ref.cardId });
+				else this.discards[deckIdOf(card)].push({ uid: ref.uid, cardId: ref.cardId });
 			}
 		);
 
@@ -2889,6 +2957,7 @@ export class SimulatorState {
 				};
 			}),
 			laws: cardIds(this.laws),
+			lawSlots: this.laws.map((ref) => ref.slot),
 			market: cardIds(this.market),
 			decks: emptyDeckRecord((deckId) => cardIds(this.decks[deckId])),
 			discards: emptyDeckRecord((deckId) => cardIds(this.discards[deckId])),
@@ -3017,7 +3086,7 @@ export class SimulatorState {
 			if (!this.turnOrder.includes(player.id)) this.turnOrder.push(player.id);
 		}
 
-		this.laws = normalizeRefs(snapshot.laws, this.locale, 'law');
+		this.laws = normalizeLawRefs(snapshot.laws, snapshot.lawSlots, this.locale);
 		this.market = normalizeRefs(snapshot.market, this.locale, 'asset');
 
 		this.decks = normalizeDeckRefs(snapshot.decks, this.locale);

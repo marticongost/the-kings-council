@@ -125,8 +125,9 @@ prepare the asset market, drawing from this pile.
 
 ## 10. Preparing the law row #10-preparar-la-fila-de-lleis
 
-Gather the {law} cards into a pile. Shuffle the pile, draw 3 cards and place the cards in a
-row in the dedicated space on the board.
+Gather the {law} cards into a pile and shuffle it. Prepare the single {laws-row} shared by
+all players and kingdoms, as explained in the [Laws](#lleis) section: its size depends on
+the number of players, and its slots are filled from left to right.
 
 ## 11. Preparing the fate decks #prepare-fate-deck
 
@@ -460,9 +461,61 @@ The main way to acquire assets is the {assets-bid}, which is described in a late
 
 Laws are legislative proposals that, if passed, change one or more aspects of the game.
 
-At the beginning of the game, the law cards are stacked and shuffled into a deck, and 3 are
-drawn, placing them in the {laws-pool}. During the game, players can take part in {votes}
-to try to enact one of the laws in the row, as explained in the [](#voting) section.
+At the beginning of the game, the law cards are stacked and shuffled into a single law deck
+shared by all kingdoms. There is also a single {laws-row}, shared by all players and
+kingdoms; it holds a number of laws that depends on the number of players (excluding the
+game director):
+
+| Players | Row size | Expiration slots | Cost slots         |
+| ------: | -------: | ---------------: | ------------------ |
+|     4–5 |        3 |         1 (left) | +1 (right)         |
+|     6–8 |        4 |         2 (left) | +1, +2 (right)     |
+|    9–11 |        5 |         2 (left) | +1, +2 (right)     |
+|     12+ |        6 |         3 (left) | +1, +2, +3 (right) |
+
+The row is read from left to right. The slots on the left are **expiration slots**; the slots
+on the right carry a **power surcharge** for submitting their law to a vote. If the row has an
+odd number of slots, its central slot has neither an expiration marker nor a surcharge.
+During the game, players can take part in {votes} to try to enact one of the laws in the row,
+as explained in the [](#voting) section. Any law in the row can be proposed regardless of its
+slot; the slot only affects the surcharge and whether the law expires at the end of the turn.
+
+```example
+In a 6-player game the law row has 4 slots:
+
+[expires] [expires] [+1 power] [+2 power]
+
+A law in the rightmost slot costs 1 + 2 = 3 power to propose; a law in an expiration slot
+costs 1 power. If no law is proposed during the turn, at the end of the turn the laws in the
+two left slots are discarded, the two remaining laws move to the left, and two new laws are
+drawn into the two right slots.
+```
+
+##### Renewing the law row #renewing-laws
+
+- **No immediate refill.** Submitting a law to a vote or removing it from the row does not draw
+  a replacement during the turn. Its slot remains empty until the end of the turn. This limits
+  how quickly new laws enter play and prevents newly drawn laws from surprising players during
+  the same turn. An effect that explicitly draws or swaps a law, such as the {chancellor}'s
+  _Manoeuvres_, still resolves as stated and places a swapped law in the same slot.
+- **End of the turn.** Discard every law still in an expiration slot. Then compact the
+  remaining laws to the left, keeping their relative order, and draw new laws from the law
+  deck into the right end of the row until it reaches its size. New laws therefore enter the
+  most expensive slots whenever the row still has enough older laws; if the row is very
+  depleted, they fill the remaining slots up to the row size.
+- **Law deck recycling.** Failed votes, vetoed laws, laws discarded from the row, revoked laws
+  and laws discarded by crises all go to the law discard pile. When the law deck runs out,
+  shuffle the law discard pile to form a new law deck. Laws in force are not included in the
+  law discard pile. If there still are not enough cards, leave the remaining slots empty.
+
+##### Laws in force #laws-in-force
+
+Each kingdom has its own **laws in force area** on the table, separate from the shared
+{laws-row}. When a law passes, place its card face up in the laws in force area of the
+kingdom of the player who proposed it (the kingdom whose members voted). The card remains
+there for as long as the law is in force; it is never placed in a player's coffer or returned
+to the law row. If a law is revoked or discarded from the laws in force area, place its card
+in the law discard pile.
 
 ##### Privilege laws {augments} #lleis-de-privilegi
 
@@ -472,7 +525,7 @@ capability has no effect on its own: the other capabilities of the law are consi
 extension of that office's card.
 
 It is the player holding the indicated office in the kingdom who can activate these
-capabilities. The law card, however, remains in the kingdom's active laws space and is not
+capabilities. The law card, however, remains in the kingdom's laws in force area and is not
 moved to the player's coffer: thus it can be revoked or count towards goals, and only the
 kingdom office that passed the law receives its benefits (the same office in another kingdom
 does not gain its capabilities).
@@ -629,8 +682,8 @@ Each player has a screen they must use to keep most of their possessions secret,
 Only those cards marked with the {visible} icon must remain in view of the other players at
 all times, including house cards, offices and assets with a light background.
 
-Event cards in progress and laws in force or in the law row are placed in the common spaces
-(in front of the screen), and as such, they are visible.
+Event cards in progress, the {laws-row}, and each kingdom's laws in force area are placed in
+the common spaces (in front of the screens), and as such, they are visible.
 
 Players are free to ask others about their possessions, and to answer truthfully, lie or
 remain silent - but they cannot physically show components designated as non-visible.
@@ -780,17 +833,26 @@ decide whether a specific {law} comes into force.
 ### Submitting a law to a vote #sotmetre-una-llei-a-votacio
 
 Different capabilities and game effects allow "submitting a law to a {vote}" - including the
-common capability _Propose law_. The vote is resolved at the same moment in which the
-capability that submits it to a vote is executed.
+common capability _Propose law_. Only a player who belongs to a kingdom can propose a law;
+a kingdomless player cannot use _Propose law_ or otherwise submit a law to a vote, unless a
+card explicitly states otherwise. The {jester} cannot propose or vote on laws. When a law is
+proposed from the {laws-row}, add the surcharge of the slot it occupies to the capability's
+cost, in {power}. A law in an expiration slot, or in the central slot of an odd-sized row,
+has no surcharge. The vote is resolved at the same moment in which the capability that
+submits it to a vote is executed.
 
 ### Voting on a law #votar-una-llei
 
 When a capability that submits a law to a {vote} is executed, the following steps must be
 followed:
 
+- The vote is held among the members of the proposing player's kingdom. Only those players
+  may take part in it; players from other kingdoms and kingdomless players are not eligible
+  to vote.
 - The active player chooses one of the laws in the row and reads its title and effects aloud:
   this will be the law that will be submitted to a vote
-- Players take turns in reverse playing order to take part in the vote:
+- The members of the proposing player's kingdom take turns in reverse playing order to take
+  part in the vote:
   - If they wish to participate, the player spends an amount of {power} and assigns it to a
     pile corresponding to their preferred option ("in favour" or "against")
   - Alternatively, they can withdraw and spend no resource
@@ -802,19 +864,21 @@ Once the votes of all eligible players have been collected, the result of the vo
 determined:
 
 - **In favour**: if the "in favour" option has accumulated more {power} than the "against"
-  option, the law card enters play and its effects are applied. Move it to the active laws
-  row, to remember that it is in force. The same law cannot be in force more than once in the
-  same kingdom: if it is already there, the additional copy is discarded without effect.
+  option, the law card enters play and its effects are applied. Place it in the laws in force
+  area of the kingdom of the player who proposed it (see [](#laws-in-force)). The same law
+  cannot be in force more than once in the same kingdom: if it is already there, the
+  additional copy is discarded without effect.
 - **Against**: If the "against" option exceeds the votes of the "in favour" option, the vote
   fails and the law is discarded with no further effects.
 - **Tie**: if the "in favour" and "against" options have exactly the same votes, the {king}
   decides which of the options wins.
 
-Regardless of which option has won), all the {power} spent by the players is lost and returns
+Regardless of which option has won, all the {power} spent by the players is lost and returns
 to the reserve.
 
-Next, shift all the laws in the row to the left, draw a new law card and place it at the
-right end of the row.
+When the law passes, place it in the laws in force area of the proposing player's kingdom;
+when it fails, discard it. In either case, its slot remains empty until the end of the turn
+and no replacement is drawn now (see [](#lleis)).
 
 ## Plots #complots
 
@@ -1434,7 +1498,8 @@ must accept the dice as they have ended up and apply the result of the insurrect
 
 Players who do not belong to any kingdom are treated together as an anonymous kingdom for the
 purposes of the [playing order](#kingdom-playing-order) and the [fate phase](#fate-phase),
-but they have no {king} or {kingdom-stats}.
+but they have no {king} or {kingdom-stats}. They cannot propose laws or take part in law
+votes (see [](#voting)).
 
 Crises that depend on a {kingdom-stat} to establish their challenge cannot be resolved without
 a kingdom: when revealed for this group, the card is discarded and replaced by another crisis
@@ -1766,6 +1831,9 @@ part, chooses to gain {power 2} and {faith 1}.
 
 Before closing the turn, each player returns to the general reserve any excess resources over
 8 of each type, except {prestige} and {infamy} (see [](#resource-cap)).
+
+Then renew the {laws-row}: discard the laws in its expiration slots, compact the remaining
+laws to the left, and draw new laws to fill the row to its size (see [](#lleis)).
 
 If the current turn is not the last one, the game continues:
 
