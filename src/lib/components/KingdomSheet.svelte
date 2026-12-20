@@ -110,12 +110,14 @@
 				flex: `${boundaryRowRatio} 1 0`
 			},
 			'&[data-row="celebration"]': {
-				backgroundColor: css.text.positiveColor,
-				color: css.palette.white
+				backgroundColor: css.palette.white,
+				color: css.text.positiveColor,
+				borderBottom: `1px solid ${css.palette.moonMist}`
 			},
 			'&[data-row="insurrection"]': {
-				backgroundColor: css.text.negativeColor,
-				color: css.palette.white
+				backgroundColor: css.palette.white,
+				color: css.text.negativeColor,
+				borderTop: `1px solid ${css.palette.moonMist}`
 			},
 			'&:nth-child(odd) > [data-column="value"]': {
 				backgroundColor: css.palette.ivory
@@ -161,7 +163,6 @@
 			fontSize: '3mm',
 			fontWeight: 700,
 			lineHeight: 1,
-			color: css.palette.white,
 			whiteSpace: 'nowrap'
 		},
 		frictionArrow: {
