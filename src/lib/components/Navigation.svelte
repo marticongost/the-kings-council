@@ -83,7 +83,7 @@
 		link: {
 			...css.column(),
 			...css.vpadding('sm'),
-			...css.hpadding('sm'),
+			...css.hpadding('lg'),
 			width: '100%',
 			height: '100%',
 			alignItems: 'center',
@@ -91,7 +91,8 @@
 			fontSize: '1.2em',
 			border: `1px dotted ${css.palette.gurkha}`,
 			...css.viewport.md.exactly().then({
-				fontSize: '1em'
+				fontSize: '1em',
+				...css.hpadding('md')
 			})
 		},
 		icon: {
@@ -219,6 +220,10 @@
 			'li:not(:first-child)': {
 				borderTop: `1px dotted ${css.palette.moonMist}`
 			}
+		},
+		menuLanguage: {
+			padding: `${css.spacing.xs} ${css.spacing.sm}`,
+			borderBottom: css.separators.regularBorder
 		}
 	});
 
@@ -234,6 +239,7 @@
 	import { cx } from '@emotion/css';
 	import { slide } from 'svelte/transition';
 	import InlineSvg from './InlineSvg.svelte';
+	import LanguageSwitcher from './LanguageSwitcher.svelte';
 
 	interface Props extends StandardAttributeProps {
 		entries: ReadonlyArray<NavigationEntry>;
@@ -425,6 +431,9 @@
 	</ul>
 
 	<div id="navigation-menu" class={cx(styles.treePanel, { [styles.treePanelOpen]: unfolded })}>
+		<div class={styles.menuLanguage}>
+			<LanguageSwitcher onSelect={() => (unfolded = false)} />
+		</div>
 		<ul class={styles.treeList}>
 			{@render treeItems(entries, 0)}
 		</ul>

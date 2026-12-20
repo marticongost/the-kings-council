@@ -6,19 +6,16 @@
 			...css.row('xs'),
 			alignItems: 'center',
 			gap: css.spacing.xs,
-			marginRight: css.spacing.md,
 			fontSize: '0.85em',
 			color: css.palette.sandal
 		},
 		link: {
 			padding: '0.15em 0.4em',
-			border: `1px solid ${css.palette.gurkha}`,
-			borderRadius: '0.2em',
 			color: 'inherit',
 			textDecoration: 'none',
 			fontWeight: 600,
 			'&:hover': {
-				backgroundColor: css.palette.ivory
+				color: css.palette.tobacco
 			},
 			'&:focus-visible': {
 				outline: css.focus.outline,
@@ -26,7 +23,6 @@
 			}
 		},
 		active: {
-			backgroundColor: css.palette.carrara,
 			color: css.palette.buccaneer,
 			fontWeight: 900
 		}
@@ -43,6 +39,14 @@
 	import { translate } from '#lib/i18n/localized';
 	import { switchLocalePath } from '#lib/i18n/paths';
 	import { storeLocale } from '#lib/i18n/preferred-locale';
+	import { cx } from '@emotion/css';
+	import { standardAttributes, type StandardAttributeProps } from './utils';
+
+	interface Props extends StandardAttributeProps {
+		onSelect?: () => void;
+	}
+
+	let { onSelect, ...attributes }: Props = $props();
 
 	const locale = $derived(getLocale());
 	const label = $derived(translate({ ca: 'Idioma', en: 'Language' }, locale));
@@ -54,14 +58,14 @@
 
 	function selectLocale(target: Locale) {
 		storeLocale(target);
+		onSelect?.();
 	}
 </script>
 
-<nav class={styles.switcher} aria-label={label}>
+<nav {...standardAttributes(attributes, styles.switcher)} aria-label={label}>
 	{#each locales as target (target)}
 		<a
-			class={styles.link}
-			class:active={target === locale}
+			class={cx(styles.link, { [styles.active]: target === locale })}
 			href={`${switchLocalePath(page.url.pathname, target)}${search}`}
 			hreflang={target}
 			lang={target}

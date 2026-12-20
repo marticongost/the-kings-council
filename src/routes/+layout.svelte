@@ -38,14 +38,29 @@
 				...css.hpadding('md')
 			})
 		},
+		headerContentLayout: {
+			...css.viewport.md.orLarger().then({
+				display: 'grid',
+				gridTemplateColumns: 'auto auto minmax(0, 1fr)'
+			}),
+			...css.viewport.xl.orLarger().then({
+				gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)'
+			})
+		},
 		logoWrapper: {
-			marginRight: 'auto',
+			paddingRight: css.spacing.lg,
 			...css.vpadding('sm'),
-			paddingRight: css.spacing.xl,
 			...css.viewport.sm.orSmaller().then({
 				width: 'auto',
 				flex: '1 1 auto',
-				paddingRight: css.spacing.lg
+				marginRight: 'auto'
+			})
+		},
+		languageSwitcher: {
+			...css.viewport.sm.orSmaller().hide(),
+			...css.viewport.md.orLarger().then({
+				justifySelf: 'end',
+				alignSelf: 'center'
 			})
 		},
 		logo: {
@@ -154,7 +169,7 @@
 	import { storeLocale } from '#lib/i18n/preferred-locale';
 	import { getCurrentTrail, navigationEntries } from '#lib/navigation';
 	import { globalStyles } from '#lib/styles';
-	import { injectGlobal } from '@emotion/css';
+	import { cx, injectGlobal } from '@emotion/css';
 	import { page } from '$app/state';
 
 	injectGlobal(globalStyles);
@@ -262,12 +277,12 @@
 {#if hasLocale}
 	<div class={styles.layout} style="--scrollbar-width: {scrollbarWidth}px">
 		<header class={styles.header}>
-			<div class={styles.headerContent}>
+			<div class={cx(styles.headerContent, styles.headerContentLayout)}>
 				<div class={styles.logoWrapper}>
 					<img class={styles.logo} src={logoUrl} alt={siteName} />
 				</div>
-				<LanguageSwitcher />
 				<Navigation {entries} bind:unfolded />
+				<LanguageSwitcher class={styles.languageSwitcher} />
 			</div>
 		</header>
 
