@@ -579,6 +579,13 @@ These cross-outs are made with the same marker as the box data, and are erased a
 the next turn. Indications are not marked: they are only filled in. Reactions are governed
 by their trigger, and secrets are erased when they are executed or aborted.
 
+### Disabled cards #disabled-cards
+
+When a card is _disabled_, its title is struck out. No capability of a disabled card can be
+executed while its disabled marking remains; the marking is removed at the end of the turn.
+
+If a disabled card had a secret _planned_ for that turn, the secret has no effect.
+
 ### Temporary and permanent marks #input-marks
 
 Some capabilities include boxes for players to write values in with the marker: player names,
@@ -1878,7 +1885,8 @@ If the current turn is not the last one, the game continues:
 - The game director returns the coffers to the players, with all their cards and resources
   inside, plus any paper note that has been added during the resolution of capabilities
 - Players erase the marks from the used capabilities, as explained in
-  [](#marking-capabilities)
+  [](#marking-capabilities), along with the temporary marks ([](#input-marks)) and the
+  disabled markings ([](#disabled-cards))
 - A new turn begins
 
 On the other hand, if the current turn was the last one, the game concludes and the winner is

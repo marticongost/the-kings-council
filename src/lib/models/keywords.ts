@@ -21,7 +21,6 @@ export const keywords = {
 	executed: { ca: 'executat', en: 'executed' },
 	discard: { ca: 'Descartar', en: 'Discard' },
 	reveal: { ca: 'Revelar', en: 'Reveal' },
-	exhaust: { ca: 'Exhaurir', en: 'Exhaust' },
 	disable: { ca: 'Inhabilitar', en: 'Disable' },
 	assets: { ca: 'actius', en: 'assets' },
 	actions: { ca: 'accions', en: 'actions' },

@@ -609,6 +609,15 @@ s'esborren en començar el torn següent. Les indicacions no es marquen: només 
 reaccions es regeixen pel seu disparador, i els secrets s'esborren quan s'executen o
 s'aborten.
 
+### Cartes inhabilitades #disabled-cards
+
+Quan una carta és _inhabilitada_, el seu títol es ratlla. No es pot executar cap de les
+capacitats d'una carta inhabilitada mentre duri la marca d'inhabilitació; la marca
+s'esborra al final del torn.
+
+Si un secret d'una carta inhabilitada havia estat _planificat_ per a aquell torn, el secret
+no té cap efecte.
+
 ### Marques temporals i permanents #input-marks
 
 Algunes capacitats inclouen caselles perquè els jugadors hi escriguin valors amb el
@@ -1957,7 +1966,8 @@ Si el torn actual no és l'últim, la partida continua:
   recursos a dins, més qualsevol nota de paper que s'hagi afegit durant la resolució
   de les capacitats
 - Els jugadors esborren les marques de les capacitats utilitzades, tal com s'explica a
-  [](#marking-capabilities)
+  [](#marking-capabilities), així com les marques temporals ([](#input-marks)) i les
+  marques d'inhabilitació ([](#disabled-cards))
 - Es comença un nou torn
 
 Per contra, si el torn actual era l'últim, la partida conclou i es determina el
