@@ -58,6 +58,7 @@ export const keywords = {
 	secret: undefined,
 	indication: undefined,
 	reaction: undefined,
+	reactions: { ca: 'reaccions', en: 'reactions' },
 	constant: undefined,
 	vigilance: undefined,
 	...propertyData,
