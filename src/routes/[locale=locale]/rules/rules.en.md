@@ -326,6 +326,19 @@ costs 2; the step of {grace} from 5 to 4 moves it closer and costs nothing. The 
 penalty is 2.
 ```
 
+Each step is paid in order, one at a time. If a player cannot afford the cost of a step,
+that step is ignored, but the rest of the effect is not cancelled: the steps that have
+already been paid for still take effect, and only the steps that cannot be paid for are
+ignored.
+
+```example
+A player has {power 5} and triggers an effect that costs {power 3} +
+{kingdom-stat-friction} and increases {stability} by 2, from 3 to 5. The first step costs
+{power 3} plus a friction of {power 1}, leaving the player with {power 1}. The second step
+would cost a friction of {power 2}, which is more than the player has left, so it is
+ignored. {stability} ends at 4.
+```
+
 Stats also cannot exceed the maximum value of 5. If an effect tries to increase a stat that
 is already at 5, the stat stays at 5 and the step pays a friction penalty of 3. Instead of
 altering the stat's value, a {celebration} will be resolved as explained in

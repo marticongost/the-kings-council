@@ -341,6 +341,17 @@ i {grace} a 4. El pas de {stability} de 4 a 5 l'allunya del centre i costa 2; el
 {grace} de 5 a 4 l'acosta i no costa res. La penalització total és de 2.
 ```
 
+Cada pas es paga per ordre, d'un en un. Si un jugador no pot pagar el cost d'un pas,
+aquell pas s'ignora, però la resta de l'efecte no es cancel·la: els passos ja pagats
+continuen tenint efecte i només els passos que no es poden pagar s'ignoren.
+
+```example
+Un jugador té {power 5} i activa un efecte que costa {power 3} + {kingdom-stat-friction}
+i augmenta {stability} en 2, de 3 a 5. El primer pas costa {power 3} més una fricció de
+{power 1}, i li'n queden {power 1}. El segon pas costaria una fricció de {power 2}, més
+del que li queda, així que s'ignora. {stability} acaba a 4.
+```
+
 Els indicadors tampoc no poden superar el valor màxim de 5. Si un efecte intenta augmentar
 un indicador que ja és a 5, l'indicador es manté a 5 i el pas paga una penalització per
 fricció de 3. En comptes d'alterar el valor de l'indicador, es resoldrà una {celebration}
