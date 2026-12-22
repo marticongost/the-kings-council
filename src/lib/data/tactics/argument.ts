@@ -2,7 +2,7 @@ import { type TacticData } from '#lib/models/cards';
 
 export default {
 	title: { ca: 'Argumentació', en: 'Argumentation' },
-	copies: 2,
+	copies: 4,
 	discardBonus: { power: 1 },
 	properties: [],
 	capabilities: [

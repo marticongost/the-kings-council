@@ -2,7 +2,7 @@ import { type TacticData } from '#lib/models/cards';
 
 export default {
 	title: { ca: 'Incursió', en: 'Raid' },
-	copies: 2,
+	copies: 3,
 	discardBonus: { strength: 1 },
 	properties: ['agression'],
 	capabilities: [

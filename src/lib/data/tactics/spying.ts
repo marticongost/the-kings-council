@@ -2,7 +2,7 @@ import { type TacticData } from '#lib/models/cards';
 
 export default {
 	title: { ca: 'Espiar', en: 'Spy' },
-	copies: 2,
+	copies: 3,
 	discardBonus: { intrigue: 1 },
 	properties: ['machination'],
 	capabilities: [

@@ -2,7 +2,7 @@ import { type TacticData } from '#lib/models/cards';
 
 export default {
 	title: { ca: 'Confessió', en: 'Confession' },
-	copies: 2,
+	copies: 4,
 	discardBonus: { faith: 1 },
 	capabilities: [
 		{

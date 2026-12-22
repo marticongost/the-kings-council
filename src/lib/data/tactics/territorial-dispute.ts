@@ -2,7 +2,7 @@ import { type TacticData } from '#lib/models/cards';
 
 export default {
 	title: { ca: 'Disputa territorial', en: 'Territorial dispute' },
-	copies: 2,
+	copies: 3,
 	discardBonus: { strength: 1 },
 	properties: ['agression'],
 	capabilities: [

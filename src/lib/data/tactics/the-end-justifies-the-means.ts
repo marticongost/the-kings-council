@@ -2,7 +2,7 @@ import { type TacticData } from '#lib/models/cards';
 
 export default {
 	title: { ca: 'El fi justifica els mitjans', en: 'The end justifies the means' },
-	copies: 2,
+	copies: 4,
 	discardBonus: { gold: 1 },
 	capabilities: [
 		{
