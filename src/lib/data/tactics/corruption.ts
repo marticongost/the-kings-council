@@ -3,7 +3,7 @@ import { type TacticData } from '#lib/models/cards';
 export default {
 	title: { ca: 'Corrupció', en: 'Corruption' },
 	copies: 2,
-	discardBonus: { power: 1 },
+	discardBonus: { gold: 1 },
 	properties: ['machination', 'selfishness'],
 	capabilities: [
 		{

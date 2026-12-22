@@ -4,7 +4,7 @@ export default {
 	title: { ca: 'Penitència', en: 'Penance' },
 	copies: 2,
 	properties: ['boost'],
-	discardBonus: { gold: 1 },
+	discardBonus: { faith: 1 },
 	capabilities: [
 		{
 			type: 'action',

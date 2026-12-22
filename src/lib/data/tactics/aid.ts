@@ -3,7 +3,7 @@ import { type TacticData } from '#lib/models/cards';
 export default {
 	title: { ca: 'Ajuda', en: 'Aid' },
 	copies: 2,
-	discardBonus: { intrigue: 1 },
+	discardBonus: { faith: 1 },
 	capabilities: [
 		{
 			type: 'reaction',

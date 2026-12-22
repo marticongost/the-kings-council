@@ -3,7 +3,7 @@ import { type TacticData } from '#lib/models/cards';
 export default {
 	title: { ca: 'Devastar', en: 'Devastate' },
 	copies: 2,
-	discardBonus: { power: 1 },
+	discardBonus: { strength: 1 },
 	properties: ['agression'],
 	capabilities: [
 		{

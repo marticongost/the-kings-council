@@ -3,7 +3,7 @@ import { type TacticData } from '#lib/models/cards';
 export default {
 	title: { ca: 'Replegament', en: 'Withdrawal' },
 	copies: 2,
-	discardBonus: { power: 1 },
+	discardBonus: { strength: 1 },
 	properties: ['machination', 'selfishness'],
 	capabilities: [
 		{

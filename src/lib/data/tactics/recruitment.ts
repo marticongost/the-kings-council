@@ -4,7 +4,7 @@ export default {
 	title: { ca: 'Reclutament', en: 'Recruitment' },
 	copies: 2,
 	properties: ['boost'],
-	discardBonus: { gold: 1 },
+	discardBonus: { strength: 1 },
 	capabilities: [
 		{
 			type: 'action',
