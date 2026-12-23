@@ -24,8 +24,7 @@
 	const cellGap = '1.5mm';
 
 	/** Floating friction arrows, positioned on the row boundaries in the value column. */
-	const frictionArrowHeight = 10;
-	const frictionArrowWidth = '10.43mm';
+	const frictionArrowHeight = 8;
 	const frictionArrowTop = (boundary: number): string =>
 		`${headerHeightMm + boundaryRowHeightMm + (boundary - 1) * statRowHeightMm - frictionArrowHeight / 2}mm`;
 
@@ -375,7 +374,7 @@
 		<div class={styles.frictionArrow} data-friction={arrow.key}>
 			<InlineSvg
 				src={`sheets/friction-${arrow.key}.svg`}
-				style={`--svg-width: ${frictionArrowWidth}; --svg-height: ${frictionArrowHeight}mm`}
+				style={`--svg-height: ${frictionArrowHeight}mm`}
 				role="img"
 				aria-label={`${frictionLabel}: ${arrow.cost}`}
 			/>
