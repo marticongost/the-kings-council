@@ -39,3 +39,43 @@ export function lawSlotLayout(size: number): Array<LawSlot> {
 export function lawExpirationSlotCount(size: number): number {
 	return Math.floor(Math.max(0, size) / 2);
 }
+
+/** A player count bracket that shares the same law row layout. */
+export interface LawRowBracket {
+	/** Lowest player count in the bracket, including the game director's exclusion. */
+	readonly minPlayers: number;
+	/** Highest player count in the bracket, or undefined when the bracket is open-ended. */
+	readonly maxPlayers?: number;
+	readonly size: number;
+}
+
+/** Player count brackets from the manual, each with its law row size. */
+export const lawRowBrackets: ReadonlyArray<LawRowBracket> = [
+	{ minPlayers: 4, maxPlayers: 5, size: lawRowSize(4) },
+	{ minPlayers: 6, maxPlayers: 8, size: lawRowSize(6) },
+	{ minPlayers: 9, maxPlayers: 11, size: lawRowSize(9) },
+	{ minPlayers: 12, size: lawRowSize(12) }
+];
+
+/** Maximum number of full-size law cards that fit in a row on one A4 board page. */
+export const lawSlotsPerBoard = 4;
+
+/**
+ * Splits the slots of a law row into balanced pages of at most `lawSlotsPerBoard` slots,
+ * preserving their order and original layout.
+ */
+export function splitLawSlots(slots: ReadonlyArray<LawSlot>): Array<Array<LawSlot>> {
+	if (slots.length === 0) return [];
+
+	const pageCount = Math.ceil(slots.length / lawSlotsPerBoard);
+	const pageSize = Math.floor(slots.length / pageCount);
+	const extra = slots.length % pageCount;
+	let start = 0;
+
+	return Array.from({ length: pageCount }, (_, page) => {
+		const count = pageSize + (page < extra ? 1 : 0);
+		const pageSlots = slots.slice(start, start + count);
+		start += count;
+		return pageSlots;
+	});
+}

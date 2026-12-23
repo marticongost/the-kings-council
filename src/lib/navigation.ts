@@ -12,6 +12,7 @@ export type NavigationRouteId =
 	| '/rules'
 	| '/simulator'
 	| '/kingdom-sheets'
+	| '/law-row-boards'
 	| '/resources'
 	| '/card-backs';
 
@@ -102,6 +103,7 @@ const navTitles: Record<string, LocalizedText> = {
 	simulator: { ca: 'Simulador', en: 'Simulator' },
 	resources: { ca: 'Recursos', en: 'Resources' },
 	'kingdom-sheets': { ca: 'Fitxes de regne', en: 'Kingdom sheets' },
+	'law-row-boards': { ca: 'Taulers de la fila de lleis', en: 'Law row boards' },
 	'card-backs': { ca: 'Revers cartes', en: 'Card backs' }
 };
 
@@ -165,6 +167,12 @@ export function navigationEntries(locale: Locale): ReadonlyArray<NavigationEntry
 					id: '/kingdom-sheets',
 					title: title('kingdom-sheets'),
 					icon: 'nav/kingdom-sheets.svg',
+					locale
+				}),
+				new NavigationEntry({
+					id: '/law-row-boards',
+					title: title('law-row-boards'),
+					icon: 'nav/rules.svg',
 					locale
 				}),
 				new NavigationEntry({

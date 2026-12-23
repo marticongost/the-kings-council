@@ -9,6 +9,7 @@ const staticPaths = [
 	'fate-cards',
 	'plot-cards',
 	'kingdom-sheets',
+	'law-row-boards',
 	'resources',
 	'card-backs',
 	'simulator'

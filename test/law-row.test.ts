@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { lawExpirationSlotCount, lawRowSize, lawSlotLayout } from '#lib/models/lawrow';
+import {
+	lawExpirationSlotCount,
+	lawRowBrackets,
+	lawRowSize,
+	lawSlotLayout,
+	lawSlotsPerBoard,
+	splitLawSlots
+} from '#lib/models/lawrow';
 
 describe('law row size', () => {
 	it('scales with the number of players', () => {
@@ -28,5 +35,48 @@ describe('law row slots', () => {
 
 	it('counts expiration slots', () => {
 		expect([3, 4, 5, 6].map(lawExpirationSlotCount)).toEqual([1, 2, 2, 3]);
+	});
+});
+
+describe('law row player brackets', () => {
+	it('lists the player brackets from the manual in order', () => {
+		expect(
+			lawRowBrackets.map(({ minPlayers, maxPlayers, size }) => [minPlayers, maxPlayers, size])
+		).toEqual([
+			[4, 5, 3],
+			[6, 8, 4],
+			[9, 11, 5],
+			[12, undefined, 6]
+		]);
+	});
+
+	it('assigns every player count to a bracket with its row size', () => {
+		for (let players = 4; players <= 20; players++) {
+			const bracket = lawRowBrackets.find(
+				({ minPlayers, maxPlayers }) =>
+					players >= minPlayers && (maxPlayers === undefined || players <= maxPlayers)
+			);
+
+			expect(bracket, `player count ${players}`).toBeDefined();
+			expect(lawRowSize(players), `player count ${players}`).toBe(bracket?.size);
+		}
+	});
+});
+
+describe('law row board pages', () => {
+	it('keeps rows up to four slots on one page and balances larger rows', () => {
+		expect(
+			[3, 4, 5, 6].map((size) => splitLawSlots(lawSlotLayout(size)).map((page) => page.length))
+		).toEqual([[3], [4], [3, 2], [3, 3]]);
+	});
+
+	it('preserves the original slot layout across pages', () => {
+		for (const size of [3, 4, 5, 6]) {
+			const slots = lawSlotLayout(size);
+			const pages = splitLawSlots(slots);
+
+			expect(pages.flat()).toEqual(slots);
+			expect(pages.every((page) => page.length <= lawSlotsPerBoard)).toBe(true);
+		}
 	});
 });

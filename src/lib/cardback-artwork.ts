@@ -26,6 +26,17 @@ function innerSvg(raw: string): string {
 	return raw.slice(opening.index + opening[0].length, close);
 }
 
+/** The `viewBox` of a card back's SVG artwork, for sizing containers that inline it. */
+export function getCardBackViewBox(type: CardBackType): string {
+	const raw = rawCardBackSvgs.get(type);
+	const viewBox = raw && /\bviewBox="([^"]+)"/.exec(raw)?.[1];
+	if (viewBox) return viewBox;
+
+	const width = raw && /\bwidth="([\d.]+)/.exec(raw)?.[1];
+	const height = raw && /\bheight="([\d.]+)/.exec(raw)?.[1];
+	return width && height ? `0 0 ${width} ${height}` : '0 0 63 88';
+}
+
 function escapeXml(text: string): string {
 	return text
 		.replace(/&/g, '&amp;')
