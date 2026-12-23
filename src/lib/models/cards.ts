@@ -64,6 +64,13 @@ export abstract class BaseCard {
 		return true;
 	}
 
+	/**
+	 * Indicates whether the card is non-transferable and cannot take part in a trade.
+	 */
+	get permanent(): boolean {
+		return false;
+	}
+
 	get properties(): ReadonlySet<Property> {
 		return new Set(
 			[this.type, ...this.ownProperties].map((property) => getProperty(property, this.locale))
@@ -86,6 +93,10 @@ export class Common extends BaseCard {
 
 	override get hidden(): boolean {
 		return this._hidden;
+	}
+
+	override get permanent(): boolean {
+		return true;
 	}
 }
 
@@ -152,6 +163,10 @@ export class Office extends BaseCard {
 	override get hidden(): boolean {
 		return this._hidden;
 	}
+
+	override get permanent(): boolean {
+		return true;
+	}
 }
 
 export type GoalType = 'collective' | 'personal';
@@ -167,6 +182,10 @@ export class Goal extends BaseCard {
 	constructor(id: string, { goalType, ...base }: GoalData, locale: Locale) {
 		super(id, base, locale);
 		this.goalType = goalType;
+	}
+
+	override get permanent(): boolean {
+		return true;
 	}
 }
 
@@ -215,6 +234,10 @@ export class House extends BaseCard {
 
 	override get hidden(): boolean {
 		return false;
+	}
+
+	override get permanent(): boolean {
+		return true;
 	}
 }
 

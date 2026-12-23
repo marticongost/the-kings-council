@@ -756,6 +756,10 @@ trade:
 - {prestige} prestige
 - House cards
 - Goal cards
+- Office cards
+- Common cards
+
+As a reminder, these cards are marked with a {permanent} icon.
 
 ### When a trade can be made #trading-timing
 

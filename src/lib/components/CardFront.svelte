@@ -144,7 +144,12 @@
 				content: '", "'
 			}
 		},
-		visibilityIcon: {
+		statusIcons: {
+			display: 'flex',
+			alignItems: 'center',
+			gap: css.spacing.xs
+		},
+		statusIcon: {
 			opacity: '0.8'
 		}
 	});
@@ -204,10 +209,16 @@
 		{/each}
 	</div>
 	<div class={styles.footer}>
-		<InlineSvg
-			class={styles.visibilityIcon}
-			src="keywords/{card.hidden ? 'hidden' : 'visible'}.svg"
-		/>
+		{#if card.hidden || card.permanent}
+			<div class={styles.statusIcons}>
+				{#if card.hidden}
+					<InlineSvg class={styles.statusIcon} src="keywords/hidden.svg" />
+				{/if}
+				{#if card.permanent}
+					<InlineSvg class={styles.statusIcon} src="keywords/permanent.svg" />
+				{/if}
+			</div>
+		{/if}
 		<ul class={styles.properties}>
 			{#each card.properties as property (property.id)}
 				<li class={styles.propertyEntry}>{property.title}</li>

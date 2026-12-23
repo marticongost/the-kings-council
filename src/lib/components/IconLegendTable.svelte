@@ -29,6 +29,13 @@
 				en: 'Card visible only to its owner'
 			}
 		},
+		{
+			icon: 'permanent',
+			description: {
+				ca: 'La carta no es pot donar o descartar',
+				en: "This card can't be traded or discarded"
+			}
+		},
 		{ icon: 'player', description: { ca: 'Un jugador', en: 'A player' } },
 		{ icon: 'players', description: { ca: 'Múltiples jugadors', en: 'Multiple players' } },
 		{ icon: 'kingdom', description: { ca: 'Regne', en: 'Kingdom' } },

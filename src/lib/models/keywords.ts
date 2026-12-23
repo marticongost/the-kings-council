@@ -54,6 +54,7 @@ export const keywords = {
 	players: undefined,
 	visible: undefined,
 	hidden: undefined,
+	permanent: undefined,
 	action: undefined,
 	secret: undefined,
 	indication: undefined,

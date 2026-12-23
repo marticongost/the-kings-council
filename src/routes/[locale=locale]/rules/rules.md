@@ -796,6 +796,10 @@ intercanvi:
 - {prestige} prestigi
 - Cartes de casa
 - Cartes d'objectiu
+- Cartes de càrrec
+- Cartes comunes
+
+Com a recordatori, aquestes cartes estan marcades amb el símbol {permanent}.
 
 ### Quan es pot fer un intercanvi #trading-timing
 
